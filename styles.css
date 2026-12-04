@@ -1,0 +1,1599 @@
+/* ==========================================================================
+   HSS TECNOLOGIA INTEGRADA — FOLHA DE ESTILOS
+   ==========================================================================
+
+
+/* ==========================================================================
+   1. VARIÁVEIS
+   Para mudar uma cor no site inteiro, altere apenas aqui.
+   ========================================================================== */
+:root {
+  /* Fundos (do mais escuro ao mais claro) */
+  --cor-rodape: #17191B;
+  --cor-fundo: #1C1E21;          /* fundo principal das páginas */
+  --cor-campo: #1F2124;          /* fundo dos campos do formulário */
+  --cor-fundo-alt: #24272B;      /* fundo alternado de seções e do cabeçalho */
+  --cor-icone-fundo: #26292D;    /* círculo dos ícones da linha do tempo */
+  --cor-card: #2A2D32;           /* fundo dos cards */
+  --cor-icone-caixa: #2E3237;    /* caixinha dos ícones das especialidades */
+  --cor-card-hover: #30343A;     /* card com o mouse em cima */
+
+  /* Bordas */
+  --cor-borda: #383C42;          /* divisórias e bordas dos cards */
+  --cor-borda-icone: #42464D;
+  --cor-borda-forte: #4A4F56;    /* botões secundários, campos, chips */
+  --cor-borda-hover: #5A5F66;
+
+  /* Textos */
+  --cor-branco: #FFFFFF;         /* títulos */
+  --cor-texto: #ECEDEF;          /* texto padrão */
+  --cor-texto-claro: #D4D7DB;    /* menu, listas */
+  --cor-texto-medio: #C4C8CD;    /* parágrafos do hero */
+  --cor-texto-suave: #B4B8BE;    /* parágrafos e descrições */
+  --cor-texto-apagado: #9CA1A8;  /* marcas, rodapé */
+
+  /* Cor de destaque da marca (cobre) */
+  --cor-destaque: #E4A773;
+  --cor-destaque-hover: #F0BE92;
+  --cor-destaque-fundo: rgba(228, 167, 115, .12);
+
+  /* WhatsApp */
+  --cor-whatsapp: #25D366;
+  --cor-whatsapp-icone: #0B2E17;
+
+  /* Fontes */
+  --fonte-titulo: 'Sora', sans-serif;
+  --fonte-texto: Inter, sans-serif;
+  --fonte-mono: 'JetBrains Mono', ui-monospace, monospace;   /* cabeçalho */
+
+  /* Cabeçalho "tecnológico" (seção 6) */
+  --cab-borda: #2A2F36;          /* cápsula do menu e botões */
+  --cab-linha: #22262C;          /* linhas finas (status e varredura) */
+  --cab-capsula: #181B20;        /* fundo da cápsula do menu */
+  --cab-chip: #23262C;           /* fundo do indicador deslizante */
+  --cab-numero: #5C636D;         /* seta do "← Site residencial" */
+  /* Altura do cabeçalho no topo da página: o hero desce esse tanto
+     para o conteúdo não ficar por baixo do cabeçalho fixo */
+  --altura-cabecalho: 89px;
+
+  /* Medidas */
+  --largura-maxima: 1240px;      /* largura máxima do conteúdo */
+  --espaco-lateral: 24px;        /* margem lateral das seções */
+  --raio-card: 18px;             /* arredondamento dos cards */
+  --raio-foto: 20px;             /* arredondamento das fotos grandes */
+}
+
+
+/* ==========================================================================
+   2. BASE
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;       /* rolagem suave ao clicar no menu */
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte-texto);
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+}
+
+a { color: var(--cor-destaque); }
+a:hover { color: var(--cor-branco); }
+
+h1, h2, h3 { font-family: var(--fonte-titulo); }
+
+/* Ao clicar num link do menu, a seção para abaixo do cabeçalho fixo */
+section { scroll-margin-top: 100px; }
+
+
+/* ==========================================================================
+   3. ESTRUTURA
+   ========================================================================== */
+
+/* Centraliza o conteúdo e limita a largura */
+.container {
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+}
+.container--estreito { max-width: 900px; }   /* usado no FAQ */
+
+/* Seção padrão: espaçamento vertical generoso */
+.secao {
+  padding: 104px var(--espaco-lateral);
+  background: var(--cor-fundo);
+}
+/* Seção com linha divisória no topo */
+.secao--borda { border-top: 1px solid var(--cor-borda); }
+/* Seção com fundo um tom mais claro, para alternar com a anterior */
+.secao--alt {
+  background: var(--cor-fundo-alt);
+  border-top: 1px solid var(--cor-borda);
+}
+
+/* Empilha os blocos da seção na vertical */
+.layout-coluna {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+.layout-coluna--compacto { gap: 40px; }
+.layout-coluna--medio { gap: 52px; }
+.layout-coluna--amplo { gap: 56px; }
+
+/* Duas colunas lado a lado (texto + foto); vira uma coluna em telas estreitas */
+.layout-lado-a-lado {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 56px;
+  align-items: center;
+}
+.layout-lado-a-lado--topo { align-items: flex-start; }
+
+/* Coluna de texto dentro do layout lado a lado */
+.coluna-texto {
+  flex: 1 1 480px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.coluna-texto--larga { flex-basis: 500px; }
+
+/* Empilha título e descrição curtos (usado em cards e listas) */
+.pilha-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+
+/* ==========================================================================
+   4. TIPOGRAFIA
+   ========================================================================== */
+
+/* Texto pequeno em maiúsculas acima dos títulos (ex.: "SOLUÇÕES") */
+.sobretitulo {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--cor-destaque);
+}
+.sobretitulo--neutro { color: var(--cor-texto-apagado); }
+
+/* Bloco com sobretítulo + título (+ descrição) */
+.titulo-bloco {
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.titulo-bloco--largo { max-width: 760px; gap: 16px; }
+.titulo-bloco--centro {
+  max-width: none;
+  align-items: center;
+  text-align: center;
+}
+
+/* Título principal de cada seção (h2) */
+.titulo-secao {
+  margin: 0;
+  font-size: 44px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -.015em;
+}
+.titulo-secao--medio { font-size: 46px; line-height: 1.08; }
+.titulo-secao--grande { font-size: 52px; line-height: 1.05; }
+
+/* Cabeçalho de seção com título à esquerda e texto à direita */
+.cabecalho-secao {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+.cabecalho-secao__descricao {
+  margin: 0;
+  max-width: 440px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--cor-texto-suave);
+}
+
+/* Parágrafo de introdução das seções */
+.texto-lead {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--cor-texto-suave);
+}
+
+/* Texto pequeno de apoio (descrição abaixo de um título curto) */
+.texto-apoio {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--cor-texto-suave);
+}
+
+/* Trecho do título pintado na cor de destaque */
+.texto-destaque { color: var(--cor-destaque); }
+
+/* Número de etapa/benefício (01, 02, 03...) */
+.numero {
+  font-family: var(--fonte-titulo);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--cor-destaque);
+}
+
+
+/* ==========================================================================
+   5. COMPONENTES
+   ========================================================================== */
+
+/* ---------- Botões ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: fit-content;
+  min-height: 52px;
+  padding: 0 26px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  font-family: var(--fonte-titulo);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all .2s ease;
+}
+/* Botão principal (preenchido em cobre) */
+.btn-pri { background: var(--cor-destaque); color: var(--cor-fundo); }
+.btn-pri:hover { background: var(--cor-destaque-hover); color: var(--cor-fundo); }
+/* Botão secundário (só contorno) */
+.btn-sec {
+  background: transparent;
+  color: var(--cor-texto);
+  border: 1px solid var(--cor-borda-forte);
+}
+.btn-sec:hover { border-color: var(--cor-texto); color: var(--cor-branco); }
+
+/* Grupo de botões lado a lado */
+.grupo-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 6px;
+}
+
+/* ---------- Chips (etiquetas arredondadas) ---------- */
+.grupo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+/* Chip de navegação entre "Residencial" e "Corporativo" */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(228, 167, 115, .45);
+  background: rgba(228, 167, 115, .08);
+  color: var(--cor-destaque);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+/* Chip da página em que o visitante está */
+.chip--ativo {
+  background: var(--cor-destaque);
+  border-color: var(--cor-destaque);
+  color: var(--cor-fundo);
+}
+
+/* ---------- Cards ---------- */
+.grade-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 18px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px;
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-card);
+}
+/* Quadrado com fundo cobre claro atrás do ícone (cards corporativos) */
+.card__icone {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--cor-destaque-fundo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.card__titulo {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--cor-branco);
+}
+.card__texto {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--cor-texto-suave);
+}
+
+/* ---------- Foto grande ao lado do texto ---------- */
+.foto-destaque {
+  flex: 1 1 440px;
+  min-width: 0;
+  height: 460px;
+  object-fit: cover;
+  border-radius: var(--raio-foto);
+}
+
+/* ---------- Foto com etiqueta no canto ----------
+   O enquadramento de cada foto é ajustado no HTML com a variável --foco
+   (ex.: style="--foco: 50% 30%" mostra mais a parte de cima da imagem). */
+.foto-legendada {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--raio-card);
+}
+.foto-legendada__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--foco, 50% 50%);
+}
+/* Etiqueta escura arredondada sobre a foto */
+.etiqueta-foto {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(28, 30, 33, .82);
+  color: var(--cor-texto);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ---------- Lista com ícone de "check" ---------- */
+.lista-check {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 16px;
+  color: var(--cor-texto-claro);
+}
+.lista-check__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.lista-check__item svg { flex: 0 0 auto; }
+
+
+/* ==========================================================================
+   6. CABEÇALHO
+   De cima para baixo:
+     .cabecalho__conteudo logo | menu em cápsula | Instagram + WhatsApp (+ hambúrguer)
+     .cabecalho__scan     linha de baixo com um feixe cobre passando em loop
+   Fica fixo no topo. No início da página é transparente; depois de rolar
+   50px o script adiciona .cabecalho--rolado (vidro fosco, mais baixo).
+   Abaixo de 1080px o menu vira um painel de tela cheia (seção 22).
+   ========================================================================== */
+.cabecalho {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+}
+/* Fundo de vidro fosco num pseudo-elemento: assim ele entra só com opacidade
+   e o backdrop-filter não "prende" o painel do menu do celular */
+.cabecalho::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(19, 21, 25, .75);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+.cabecalho--rolado::before { opacity: 1; }
+
+/* Foco visível com teclado em tudo que é clicável no cabeçalho */
+.cabecalho a:focus-visible,
+.cabecalho button:focus-visible {
+  outline: 2px solid var(--cor-destaque);
+  outline-offset: 2px;
+}
+
+/* ---------- Barra principal: logo | menu | botões ---------- */
+.cabecalho__conteudo {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  max-width: 1400px;             /* um pouco mais largo que o resto, para caber tudo */
+  padding: 14px var(--espaco-lateral);
+  transition: padding .35s ease;
+}
+.cabecalho--rolado .cabecalho__conteudo { padding-top: 6px; padding-bottom: 6px; }
+
+/* Logo e botões ficam por cima do painel do menu no celular */
+.cabecalho__logo {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+}
+.cabecalho__logo-img {
+  height: 60px;
+  width: auto;
+  transform-origin: left center;
+  transition: transform .35s ease;
+}
+.cabecalho--rolado .cabecalho__logo-img { transform: scale(.8); }
+
+/* ---------- Menu em cápsula ---------- */
+.menu {
+  position: relative;            /* referência para o indicador deslizante */
+  justify-self: center;
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  background: var(--cab-capsula);
+  border: 1px solid var(--cab-borda);
+  border-radius: 16px;
+}
+/* Cada item do menu (só o nome; a seta do "← Site residencial" usa .menu__num) */
+.menu__link {
+  position: relative;
+  z-index: 1;                    /* acima do indicador */
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 13px 20px;
+  border-radius: 11px;
+  color: var(--cor-texto-suave);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .2s ease;
+}
+/* Seta do "← Site residencial" (menu corporativo) */
+.menu__num {
+  font-family: var(--fonte-mono);
+  font-size: 14px;
+  color: var(--cab-numero);
+  transition: color .2s ease;
+}
+/* Mouse em cima, foco ou item ativo: texto branco */
+.menu__link:hover,
+.menu__link:focus-visible,
+.menu__link--ativo { color: var(--cor-branco); }
+.menu__link:hover .menu__num,
+.menu__link:focus-visible .menu__num,
+.menu__link--ativo .menu__num { color: var(--cor-destaque); }
+/* Link "← Site residencial" no menu corporativo */
+.menu__link--voltar,
+.menu__link--voltar .menu__num { color: var(--cor-destaque); }
+
+/* Indicador deslizante: um único chip atrás dos itens.
+   O script define --ind-x (posição) e --ind-largura (largura). */
+.menu__indicador {
+  position: absolute;
+  top: 6px;                      /* igual ao padding da cápsula */
+  bottom: 6px;
+  left: 0;
+  width: var(--ind-largura, 0px);
+  box-sizing: border-box;
+  transform: translateX(var(--ind-x, 0px));
+  background: var(--cab-chip);
+  border: 1px solid rgba(228, 167, 115, .33);
+  border-radius: 11px;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform .3s cubic-bezier(.2, .8, .2, 1),
+    width .3s cubic-bezier(.2, .8, .2, 1),
+    opacity .2s ease;
+}
+/* Traço cobre de 2px embaixo, centralizado */
+.menu__indicador::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  width: 22px;
+  height: 2px;
+  margin-left: -11px;
+  border-radius: 2px;
+  background: var(--cor-destaque);
+}
+.menu__indicador--visivel { opacity: 1; }
+/* Quando o chip reaparece, ele surge no lugar em vez de deslizar do canto */
+.menu__indicador--sem-deslize { transition: opacity .2s ease; }
+
+/* WhatsApp dentro do menu: só existe no painel do celular (seção 22) */
+.menu__whatsapp { display: none; }
+
+/* ---------- Linha de varredura (borda de baixo) ---------- */
+.cabecalho__scan {
+  position: relative;
+  height: 1px;
+  overflow: hidden;
+  background: var(--cab-linha);
+}
+.cabecalho__scan::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 120px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cor-destaque), transparent);
+  animation: varredura 4s linear infinite;
+}
+@keyframes varredura {
+  from { transform: translateX(-120px); }
+  to   { transform: translateX(100vw); }
+}
+
+/* Ao chegar numa seção pelo menu, o sobretítulo e o título dão um "brilho" rápido */
+@keyframes chegada-secao {
+  0%   { opacity: .25; transform: translateY(10px); text-shadow: 0 0 0 transparent; }
+  45%  { opacity: 1;   transform: translateY(0);    text-shadow: 0 0 22px rgba(228, 167, 115, .75); }
+  100% { opacity: 1;   transform: translateY(0);    text-shadow: 0 0 0 transparent; }
+}
+.secao--chegou .sobretitulo,
+.secao--chegou .titulo-secao {
+  animation: chegada-secao .9s ease both;
+}
+.secao--chegou .titulo-secao { animation-delay: .08s; }
+
+/* ---------- Área da direita: Instagram + WhatsApp + hambúrguer ---------- */
+.cabecalho__acoes {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+/* Instagram: botão quadrado só com ícone */
+.botao-instagram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  border: 1px solid var(--cab-borda);
+  background: var(--cab-capsula);   /* fundo próprio: fica visível sobre a foto do hero */
+  text-decoration: none;
+  transition: border-color .2s ease, background .2s ease;
+}
+.botao-instagram:hover {
+  border-color: var(--cor-destaque);
+  background: var(--cab-chip);
+}
+/* WhatsApp: fundo cobre, ícone + "WhatsApp" + seta ↗ */
+.botao-whatsapp,
+.menu__whatsapp {
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 16px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: var(--cor-destaque);
+  color: #131519;
+  font-family: var(--fonte-titulo);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: box-shadow .25s ease;
+}
+.botao-whatsapp { display: inline-flex; }
+.botao-whatsapp:hover,
+.menu__whatsapp:hover {
+  color: #131519;
+  box-shadow: 0 0 20px rgba(228, 167, 115, .33);   /* brilho sutil */
+}
+.seta {
+  font-family: var(--fonte-mono);
+  transition: transform .2s ease;
+}
+.botao-whatsapp:hover .seta,
+.menu__whatsapp:hover .seta { transform: translate(2px, -2px); }
+
+/* Hambúrguer: só aparece em telas menores (seção 22) */
+.cabecalho__hamburguer {
+  display: none;
+  position: relative;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 10px;
+  border: 1px solid var(--cab-borda);
+  background: var(--cab-capsula);   /* mesmo fundo do Instagram, visível sobre o hero */
+  cursor: pointer;
+}
+.cabecalho__hamburguer span {
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 2px;
+  background: var(--cor-texto);
+  transition: transform .3s ease, opacity .2s ease;
+}
+.cabecalho__hamburguer span:nth-child(1) { transform: translateY(-6px); }
+.cabecalho__hamburguer span:nth-child(3) { transform: translateY(6px); }
+/* Aberto: as três linhas viram um "×" */
+.cabecalho--menu-aberto .cabecalho__hamburguer span:nth-child(1) { transform: rotate(45deg); }
+.cabecalho--menu-aberto .cabecalho__hamburguer span:nth-child(2) { opacity: 0; }
+.cabecalho--menu-aberto .cabecalho__hamburguer span:nth-child(3) { transform: rotate(-45deg); }
+
+/* Página não rola por trás do painel aberto */
+body.menu-aberto { overflow: hidden; }
+
+
+/* ==========================================================================
+   7. HERO (primeira dobra)
+   ========================================================================== */
+/* O cabeçalho é fixo e transparente no topo: a foto do hero passa por trás
+   dele, e o texto desce a altura do cabeçalho */
+.hero {
+  padding: calc(120px + var(--altura-cabecalho)) var(--espaco-lateral) 128px;
+}
+.hero__texto {
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.hero__titulo {
+  margin: 0;
+  font-size: 64px;
+  line-height: 1.04;
+  font-weight: 700;
+  letter-spacing: -.025em;
+  color: var(--cor-branco);
+}
+.hero__descricao {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--cor-texto-medio);
+}
+
+/* Hero residencial: foto à direita, que se funde ao fundo escuro pela esquerda */
+.hero--residencial {
+  background-color: var(--cor-fundo);
+  background-image:
+    linear-gradient(90deg,
+      #1C1E21 0%,
+      #1C1E21 calc(62vw - 340px),
+      rgba(28, 30, 33, .6) calc(62vw - 190px),
+      rgba(28, 30, 33, 0) calc(62vw - 50px)),
+    url(img/hero-residencial.jpg);
+  background-repeat: no-repeat;
+  background-position: 0 0, calc(62vw - 345px) center;
+  background-size: 100% 100%, auto 100%;
+}
+
+/* Hero corporativo: foto de fundo inteira, escurecida à esquerda */
+.hero--corporativo {
+  background-color: var(--cor-fundo);
+  background-image:
+    linear-gradient(90deg,
+      rgba(28, 30, 33, .97) 0%,
+      rgba(28, 30, 33, .88) 45%,
+      rgba(28, 30, 33, .4) 100%),
+    url(img/hero-corporativo-switch.jpg);
+  background-size: cover;
+  background-position: center;
+}
+.hero--corporativo .hero__texto { max-width: 660px; }
+.hero__titulo--corporativo { font-size: 60px; line-height: 1.05; }
+
+
+/* ==========================================================================
+   8. ESPECIALIDADES (faixa com 4 serviços)
+   ========================================================================== */
+.especialidades {
+  background: var(--cor-fundo-alt);
+  border-top: 1px solid var(--cor-borda);
+  border-bottom: 1px solid var(--cor-borda);
+}
+.especialidades__grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.especialidade {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 36px 28px;
+  border-right: 1px solid var(--cor-borda);
+  text-decoration: none;
+  transition: background .25s ease;
+}
+/* Faixa cobre que cresce no topo ao passar o mouse */
+.especialidade::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 3px;
+  width: 100%;
+  background: var(--cor-destaque);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s ease;
+}
+.especialidade:hover { background: var(--cor-card); }
+.especialidade:hover::before { transform: scaleX(1); }
+.especialidade:hover .icone-caixa {
+  background: var(--cor-destaque-fundo);
+  border-color: var(--cor-destaque);
+  transform: translateY(-3px);
+}
+/* Botãozinho "Ver mais →" de cada especialidade */
+.especialidade__acao {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  margin-top: 10px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(228, 167, 115, .45);
+  color: var(--cor-destaque);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background .2s ease, color .2s ease, gap .2s ease;
+}
+.especialidade:hover .especialidade__acao {
+  background: var(--cor-destaque);
+  color: var(--cor-fundo);
+  gap: 10px;                     /* a seta "anda" para a direita */
+}
+/* Caixinha arredondada com o ícone */
+.icone-caixa {
+  flex: 0 0 52px;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--cor-icone-caixa);
+  border: 1px solid var(--cor-borda-icone);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .25s ease, border-color .25s ease, transform .25s ease;
+}
+.especialidade__titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 19px;
+  color: var(--cor-branco);
+}
+
+
+/* ==========================================================================
+   9. WI-FI
+   ========================================================================== */
+.wifi__foto {
+  flex-basis: 420px;
+}
+/* Grade com os 3 benefícios numerados */
+.wifi__beneficios {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px;
+}
+.beneficio {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px;
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: 16px;
+}
+.beneficio .numero { flex: 0 0 auto; padding-top: 2px; }
+.beneficio__titulo {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--cor-branco);
+}
+
+
+/* ==========================================================================
+   10. CABEAMENTO (linha do tempo)
+   ========================================================================== */
+.cabeamento__foto { height: 520px; }
+
+.linha-tempo {
+  position: relative;
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+/* Linha vertical cobre que liga os ícones */
+.linha-tempo__trilho {
+  position: absolute;
+  left: 23px;
+  top: 24px;
+  bottom: 24px;
+  width: 2px;
+  background: linear-gradient(180deg, #E4A773 0%, rgba(228, 167, 115, .15) 100%);
+}
+.linha-tempo__item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+/* Círculo do ícone; a sombra "recorta" a linha atrás dele */
+.linha-tempo__icone {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--cor-icone-fundo);
+  border: 1px solid var(--cor-destaque);
+  box-shadow: 0 0 0 6px var(--cor-fundo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.linha-tempo__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 3px;
+}
+.linha-tempo__titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--cor-branco);
+}
+
+
+/* ==========================================================================
+   11. OBRAS (galeria de projetos)
+   ========================================================================== */
+.galeria-obras {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
+  gap: 18px;
+}
+.obra {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-card);
+}
+.obra__foto {
+  display: block;
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+}
+.obra__legenda {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 22px 24px;
+}
+.obra__titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 18px;
+  color: var(--cor-branco);
+}
+.obra__tags {
+  font-size: 14px;
+  color: var(--cor-texto-suave);
+}
+
+
+/* ==========================================================================
+   12. PAINÉIS DE LED
+   ========================================================================== */
+/* Título à esquerda, texto à direita */
+.led__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+.led__titulo {
+  flex: 1 1 380px;
+  min-width: 0;
+}
+.led__descricao {
+  flex: 1 1 520px;
+  min-width: 0;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--cor-texto-suave);
+}
+/* Galeria em duas linhas de 3 fotos */
+.galeria-led {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.galeria-led__linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.galeria-led .foto-legendada {
+  flex: 1 1 300px;
+  min-width: 0;
+  background: var(--cor-fundo);
+}
+.galeria-led .foto-legendada__img { height: 320px; }
+
+
+/* ==========================================================================
+   13. PROJETO EXECUTIVO (faixa com imagem de fundo)
+   ========================================================================== */
+.projeto-executivo {
+  padding: 0 var(--espaco-lateral);
+  border-top: 1px solid var(--cor-borda);
+  background-color: #0D1014;
+  background-image:
+    linear-gradient(90deg,
+      rgba(13, 16, 20, .97) 0%,
+      rgba(13, 16, 20, .86) 42%,
+      rgba(13, 16, 20, .35) 100%),
+    url(img/projeto-executivo.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center right;
+}
+.projeto-executivo__conteudo {
+  min-height: 560px;
+  display: flex;
+  align-items: center;
+}
+.projeto-executivo__texto {
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 96px 0;
+}
+.projeto-executivo__titulo {
+  line-height: 1.06;
+  color: var(--cor-branco);
+}
+.projeto-executivo__descricao {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--cor-texto-medio);
+}
+/* Frase de efeito em itálico */
+.projeto-executivo__lema {
+  margin: 8px 0 0;
+  font-family: var(--fonte-titulo);
+  font-size: 24px;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--cor-destaque);
+}
+
+
+/* ==========================================================================
+   14. ARQUITETOS
+   ========================================================================== */
+.arquitetos__foto { height: 440px; }
+.arquitetos__botao { margin-top: 6px; }
+
+
+/* ==========================================================================
+   15. MARCAS
+   ========================================================================== */
+.marcas {
+  padding: 36px var(--espaco-lateral);
+  background: var(--cor-fundo-alt);
+  border-top: 1px solid var(--cor-borda);
+  border-bottom: 1px solid var(--cor-borda);
+}
+.marcas__conteudo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.marcas__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: var(--fonte-titulo);
+  font-size: 17px;
+  font-weight: 600;
+}
+/* Cada marca é um botão que abre o site do fabricante */
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: 12px;
+  color: var(--cor-texto-apagado);
+  text-decoration: none;
+  transition: color .2s ease, border-color .2s ease, background .2s ease;
+}
+.marca .seta {
+  font-size: 13px;
+  color: var(--cab-numero);
+  transition: color .2s ease, transform .2s ease;
+}
+.marca:hover,
+.marca:focus-visible {
+  color: var(--cor-branco);
+  border-color: var(--cor-destaque);
+  background: var(--cor-destaque-fundo);
+}
+.marca:hover .seta,
+.marca:focus-visible .seta {
+  color: var(--cor-destaque);
+  transform: translate(2px, -2px);
+}
+.marca:focus-visible {
+  outline: 2px solid var(--cor-destaque);
+  outline-offset: 2px;
+}
+
+
+/* ==========================================================================
+   16. DÚVIDAS (FAQ)
+   Usa <details>/<summary>: abre e fecha sem JavaScript.
+   ========================================================================== */
+.faq-lista {
+  display: flex;
+  flex-direction: column;
+}
+.faq {
+  border-bottom: 1px solid var(--cor-borda);
+}
+.faq__pergunta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 26px 0;
+  font-family: var(--fonte-titulo);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--cor-branco);
+  list-style: none;              /* remove a setinha padrão */
+  cursor: pointer;
+}
+.faq__pergunta::-webkit-details-marker { display: none; }  /* setinha no Safari */
+/* Sinal de "+" que gira e vira "×" quando a pergunta está aberta */
+.faq__icone {
+  flex: 0 0 auto;
+  display: inline-block;
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--cor-destaque);
+  transition: transform .2s ease;
+}
+.faq[open] .faq__icone { transform: rotate(45deg); }
+.faq__resposta {
+  margin: 0 0 26px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--cor-texto-suave);
+}
+
+
+/* ==========================================================================
+   17. CONTATO
+   ========================================================================== */
+/* Coluna da esquerda: título, texto e dados */
+.contato__info {
+  flex: 1 1 460px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.contato__dados {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 8px;
+  font-size: 16px;
+  color: var(--cor-texto-claro);
+}
+
+/* Coluna da direita: formulário */
+.formulario {
+  flex: 1 1 440px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 32px;
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-foto);
+}
+.formulario__campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--cor-texto-claro);
+}
+.formulario__entrada {
+  font: inherit;
+  font-size: 16px;
+  color: var(--cor-texto);
+  background: var(--cor-campo);
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.formulario__enviar {
+  width: 100%;
+  border: 0;
+  cursor: pointer;
+}
+
+
+/* ==========================================================================
+   18. PÁGINA CORPORATIVA
+   ========================================================================== */
+
+/* ---------- Nossos racks: mosaico de fotos ----------
+   4 colunas x 2 linhas. As duas primeiras fotos ocupam 2 linhas (altas)
+   e a terceira ocupa 2 colunas (larga). */
+.galeria-racks {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: 320px 320px;
+  gap: 18px;
+}
+.galeria-racks .foto-legendada { border-radius: var(--raio-foto); }
+.galeria-racks__item--alto { grid-row: span 2; }
+.galeria-racks__item--largo { grid-column: span 2; }
+
+/* ---------- Contrato de TI ---------- */
+.contrato__foto { height: 500px; }
+.contrato__lista {
+  padding-top: 4px;
+  color: var(--cor-texto);
+}
+.contrato__botoes { padding-top: 10px; }
+
+/* ---------- Segmentos atendidos ---------- */
+.segmentos {
+  padding: 40px var(--espaco-lateral);
+  background: var(--cor-fundo-alt);
+  border-top: 1px solid var(--cor-borda);
+}
+.segmentos__conteudo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+}
+.segmento {
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda-forte);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--cor-texto);
+}
+
+/* ---------- Como trabalhamos (etapas) ---------- */
+.etapas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+.etapa {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 22px;
+  border-top: 2px solid var(--cor-destaque);
+}
+
+
+/* ==========================================================================
+   19. RODAPÉ
+   ========================================================================== */
+.rodape {
+  padding: 52px var(--espaco-lateral) 36px;
+  background: var(--cor-rodape);
+  border-top: 1px solid var(--cor-borda);
+}
+.rodape__conteudo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+}
+.rodape__marca {
+  flex: 1 1 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.rodape__logo {
+  height: 68px;
+  width: auto;
+  align-self: flex-start;
+}
+.rodape__descricao {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--cor-texto-apagado);
+}
+.rodape__atendimento {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15px;
+  color: var(--cor-texto-suave);
+}
+.rodape__atendimento strong { color: var(--cor-texto); }
+.rodape__copyright {
+  margin-top: 36px;
+  padding-top: 22px;
+  border-top: 1px solid var(--cor-borda);
+  font-size: 13px;
+  color: var(--cor-texto-apagado);
+}
+
+
+/* ==========================================================================
+   20. WHATSAPP FLUTUANTE (botão verde no canto inferior direito)
+   ========================================================================== */
+.whatsapp-flutuante {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 999px;
+  background: var(--cor-whatsapp);
+  color: var(--cor-whatsapp-icone);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+  transition: transform .2s ease;
+}
+.whatsapp-flutuante:hover {
+  transform: translateY(-3px);   /* sobe um pouco com o mouse em cima */
+  color: var(--cor-whatsapp-icone);
+}
+.whatsapp-flutuante svg { width: 28px; height: 28px; }
+
+
+/* ==========================================================================
+   21. TROCA DE PÁGINA (residencial ↔ corporativa)
+   As duas páginas estão no mesmo arquivo; só uma aparece por vez.
+   - Por padrão aparece a residencial.
+   - Se o endereço abrir direto numa âncora da corporativa (ex.: #corp-racks),
+     o :has() mostra a corporativa mesmo sem JavaScript.
+   - Ao clicar nos links, o script no fim do HTML adiciona a classe
+     "mostrar-corporativo" ou "mostrar-residencial" no <body>.
+     O !important garante que a escolha do clique vença a regra do :has().
+   ========================================================================== */
+#pagina-corporativa { display: none; }
+
+body:has(#pagina-corporativa :target) #pagina-corporativa { display: block; }
+body:has(#pagina-corporativa :target) #pagina-residencial { display: none; }
+
+body.mostrar-corporativo #pagina-corporativa { display: block !important; }
+body.mostrar-corporativo #pagina-residencial { display: none !important; }
+body.mostrar-residencial #pagina-residencial { display: block !important; }
+body.mostrar-residencial #pagina-corporativa { display: none !important; }
+
+
+/* ==========================================================================
+   22. RESPONSIVO
+   ========================================================================== */
+
+/* O menu vai ficando mais compacto conforme a tela estreita,
+   para logo, menu e botões continuarem na mesma linha */
+@media (max-width: 1440px) {
+  .menu__link { padding: 12px 16px; font-size: 15px; }
+}
+@media (max-width: 1320px) {
+  .cabecalho__conteudo { column-gap: 16px; }
+  .menu__link { padding: 11px 13px; font-size: 14px; }
+}
+@media (max-width: 1200px) {
+  .menu { gap: 2px; padding: 5px; }
+  .menu__indicador { top: 5px; bottom: 5px; }
+  .menu__link { padding: 10px; font-size: 13px; }
+}
+
+/* Abaixo de 1080px: o menu vira um painel de tela cheia aberto pelo hambúrguer
+   (o valor 1080px também está no script do cabeçalho, no fim do HTML) */
+@media (max-width: 1080px) {
+  /* Tablets: hero residencial com a foto no fundo inteiro e camada escura,
+     como no celular (a versão de computador deixava o título sobre a foto clara) */
+  .hero--residencial {
+    background-image:
+      linear-gradient(180deg, rgba(28, 30, 33, .78) 0%, rgba(28, 30, 33, .92) 100%),
+      url(img/hero-residencial.jpg);
+    background-size: 100% 100%, cover;
+    background-position: 0 0, 22% center;
+  }
+
+  .cabecalho__hamburguer { display: block; }
+  .botao-whatsapp,
+  .menu__indicador { display: none; }
+  .cabecalho__acoes { grid-column: 3; justify-self: end; }
+
+  /* O próprio <nav> vira o painel */
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 1;                  /* abaixo do logo e do hambúrguer */
+    flex-direction: column;
+    gap: 0;
+    padding: 110px var(--espaco-lateral) 28px;
+    background: #0F1114;
+    border: 0;
+    border-radius: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;   /* iPhone: a página de trás não rola junto */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s ease, visibility 0s linear .3s;
+  }
+  .cabecalho--menu-aberto .menu {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .3s ease, visibility 0s;
+  }
+
+  /* Itens empilhados, um embaixo do outro */
+  .menu__link,
+  .menu__link:hover {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 18px;
+    padding: 16px 4px;
+    border-bottom: 1px solid var(--cab-linha);
+    border-radius: 0;
+    font-family: var(--fonte-titulo);
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--cor-texto);
+  }
+  .menu__num { font-size: 22px; }
+
+  /* WhatsApp preso no fim do painel */
+  .menu__whatsapp {
+    display: flex;
+    flex: 0 0 auto;
+    margin-top: auto;
+    height: 54px;
+    font-size: 16px;
+  }
+  /* Espaço entre o último item e o WhatsApp (depois dele vêm o WhatsApp e o indicador) */
+  .menu > .menu__link:nth-last-child(3) { margin-bottom: 32px; }
+
+  /* Entrada em cascata: cada item chega um pouco depois do anterior */
+  .menu__link,
+  .menu__whatsapp {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .45s ease, transform .45s cubic-bezier(.2, .8, .2, 1), color .2s ease;
+  }
+  .cabecalho--menu-aberto .menu__link,
+  .cabecalho--menu-aberto .menu__whatsapp {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(80ms + var(--i, 0) * 45ms);
+  }
+  .menu > :nth-child(2)  { --i: 1; }
+  .menu > :nth-child(3)  { --i: 2; }
+  .menu > :nth-child(4)  { --i: 3; }
+  .menu > :nth-child(5)  { --i: 4; }
+  .menu > :nth-child(6)  { --i: 5; }
+  .menu > :nth-child(7)  { --i: 6; }
+  .menu > :nth-child(8)  { --i: 7; }
+  .menu > :nth-child(9)  { --i: 8; }
+  .menu > :nth-child(10) { --i: 9; }
+}
+
+/* Telas de até 760px (celulares) */
+@media (max-width: 760px) {
+
+  /* Cabeçalho mais baixo no celular (logo menor) */
+  :root { --altura-cabecalho: 67px; }
+  section { scroll-margin-top: 90px; }
+
+  /* Títulos menores */
+  .hero__titulo,
+  .hero__titulo--corporativo { font-size: 40px; line-height: 1.08; }
+  .titulo-secao,
+  .titulo-secao--medio,
+  .titulo-secao--grande { font-size: 32px; line-height: 1.12; }
+
+  /* Cabeçalho: logo menor */
+  .cabecalho__conteudo { padding-top: 10px; padding-bottom: 10px; }
+  .cabecalho__logo-img { height: 46px; }
+  .menu { padding-top: 100px; }
+
+  /* Hero residencial: foto ocupa todo o fundo, com camada escura por cima */
+  .hero--residencial {
+    background-image:
+      linear-gradient(180deg, rgba(28, 30, 33, .78) 0%, rgba(28, 30, 33, .92) 100%),
+      url(img/hero-residencial.jpg);
+    background-size: 100% 100%, cover;
+    background-position: 0 0, 22% center;
+  }
+
+  /* Hero corporativo: camada escura de cima para baixo */
+  .hero--corporativo {
+    background-image:
+      linear-gradient(180deg, rgba(28, 30, 33, .85) 0%, rgba(28, 30, 33, .95) 100%),
+      url(img/hero-corporativo-switch.jpg);
+  }
+
+  /* Projeto executivo: camada escura de cima para baixo */
+  .projeto-executivo {
+    background-image:
+      linear-gradient(180deg, rgba(13, 16, 20, .75) 0%, rgba(13, 16, 20, .92) 100%),
+      url(img/projeto-executivo.jpg);
+    background-size: 100% 100%, cover;
+    background-position: 0 0, center right;
+  }
+
+  /* Galeria de racks: uma foto por linha */
+  .galeria-racks {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+  .galeria-racks .foto-legendada { grid-row: auto; grid-column: auto; height: 280px; }
+  .galeria-racks .galeria-racks__item--alto { height: 460px; }
+}
+
+
+/* ==========================================================================
+   TESTE — MENU "VIDRO" (botões separados com fundo desfocado)
+   Ligado pela classe menu--vidro no <nav class="menu ..."> do index.html.
+   Para voltar ao menu em cápsula: apague "menu--vidro" dos dois <nav>
+   (ou apague este bloco inteiro).
+   Só vale em telas grandes; abaixo de 1080px continua o painel do hambúrguer.
+   ========================================================================== */
+@media (min-width: 1081px) {
+
+  /* Sem a cápsula em volta: cada opção vira um botão próprio */
+  .menu--vidro {
+    gap: 8px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+  }
+
+  /* Botão de vidro: fundo transparente que desfoca a imagem de trás */
+  .menu--vidro .menu__link {
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 12px;
+    -webkit-backdrop-filter: blur(10px) saturate(140%);
+    backdrop-filter: blur(10px) saturate(140%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+    transition: color .2s ease, background .2s ease, border-color .2s ease;
+  }
+  .menu--vidro .menu__link:hover {
+    background: rgba(255, 255, 255, .11);
+    border-color: rgba(228, 167, 115, .5);
+  }
+
+  /* Item ativo: vidro com tom cobre + traço cobre embaixo */
+  .menu--vidro .menu__link--ativo {
+    background: rgba(228, 167, 115, .14);
+    border-color: rgba(228, 167, 115, .65);
+  }
+  .menu--vidro .menu__link--ativo::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -1px;
+    width: 22px;
+    height: 2px;
+    margin-left: -11px;
+    border-radius: 2px;
+    background: var(--cor-destaque);
+  }
+
+  /* Com botões separados, o chip deslizante não é usado */
+  .menu--vidro .menu__indicador { display: none; }
+}
+/* Telas médias: botões mais próximos para caber na linha */
+@media (min-width: 1081px) and (max-width: 1200px) {
+  .menu--vidro { gap: 5px; }
+}
+
+
+/* ==========================================================================
+   23. MOVIMENTO REDUZIDO
+   Para quem pediu ao sistema menos animações: sem varredura, sem pulsar,
+   sem deslizes longos. As mudanças continuam acontecendo, só que na hora.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .cabecalho__scan::after { animation: none; display: none; }
+
+  .cabecalho::before,
+  .cabecalho__conteudo,
+  .cabecalho__logo-img,
+  .menu,
+  .menu__indicador,
+  .menu__link,
+  .menu__whatsapp,
+  .cabecalho__hamburguer span {
+    transition-duration: .01ms !important;
+    transition-delay: 0s !important;
+  }
+
+  .secao--chegou .sobretitulo,
+  .secao--chegou .titulo-secao { animation: none; }
+}
