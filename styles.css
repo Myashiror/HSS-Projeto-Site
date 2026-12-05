@@ -667,6 +667,8 @@ section { scroll-margin-top: 100px; }
 
 /* Página não rola por trás do painel aberto */
 body.menu-aberto { overflow: hidden; }
+/* Com o menu aberto, o WhatsApp flutuante sai da frente (o painel já tem o seu botão de WhatsApp) */
+body.menu-aberto .whatsapp-flutuante { display: none; }
 
 
 /* ==========================================================================
@@ -1255,49 +1257,298 @@ body.menu-aberto { overflow: hidden; }
 
 /* ==========================================================================
    19. RODAPÉ
+   De cima para baixo:
+     .rodape__chamada    faixa de orçamento: texto | botão do WhatsApp
+     .rodape__principal  quatro colunas: marca | serviços | contato | atendimento
+     .rodape__inferior   copyright | "Voltar ao topo"
+   Cada faixa tem o próprio espaço lateral; dentro dela, o .container limita
+   a largura. As regras de tela menor ficam no fim desta seção.
    ========================================================================== */
 .rodape {
-  padding: 52px var(--espaco-lateral) 36px;
   background: var(--cor-rodape);
   border-top: 1px solid var(--cor-borda);
+  color: var(--cor-texto-suave);
 }
-.rodape__conteudo {
+
+/* Foco visível com teclado em todos os links do rodapé */
+.rodape a:focus-visible {
+  outline: 2px solid var(--cor-destaque);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------- 1. Faixa de chamada (orçamento) ---------- */
+.rodape__chamada {
+  padding: 40px var(--espaco-lateral);
+  background: var(--cor-fundo-alt);
+  border-bottom: 2px solid var(--cor-destaque);   /* linha cobre embaixo da faixa */
+}
+.rodape__chamada-conteudo {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: 40px;
+  gap: 20px 32px;
 }
-.rodape__marca {
-  flex: 1 1 300px;
+.rodape__chamada-texto {
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 8px;
 }
+.rodape__chamada-titulo {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: var(--cor-branco);
+}
+.rodape__chamada-subtitulo {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--cor-texto-suave);
+}
+/* Botão: usa o .btn .btn-pri do site (fundo cobre, texto escuro) */
+.rodape__chamada-botao { flex: 0 0 auto; }
+.rodape__chamada-botao svg { flex: 0 0 auto; }
+
+/* ---------- 2. Quatro colunas ---------- */
+.rodape__principal {
+  padding: 56px var(--espaco-lateral) 48px;
+}
+/* Marca com largura limitada; as outras colunas ocupam só o que precisam
+   e o espaço que sobra é dividido igualmente entre elas (space-between),
+   deixando a última coluna alinhada à borda direita do conteúdo. */
+.rodape__colunas {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) auto auto auto;
+  justify-content: space-between;
+  gap: 40px 48px;
+}
+.rodape__coluna {
+  min-width: 0;                    /* deixa o e-mail quebrar em vez de estourar */
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Marca: logo, descrição e ícones redondos */
 .rodape__logo {
-  height: 68px;
-  width: auto;
-  align-self: flex-start;
+  display: block;
+  width: 72px;
+  height: auto;
 }
 .rodape__descricao {
+  margin: 0;
+  max-width: 300px;
   font-size: 14px;
   line-height: 1.6;
   color: var(--cor-texto-apagado);
 }
-.rodape__atendimento {
+.rodape__redes {
+  display: flex;
+  gap: 10px;
+  padding-top: 4px;
+}
+.rodape__rede {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;                     /* área de toque mínima de 44px */
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--cor-borda);
+  background: var(--cor-fundo-alt);
+  color: var(--cor-destaque);
+  transition: border-color .2s ease, background .2s ease, color .2s ease;
+}
+.rodape__rede:hover,
+.rodape__rede:focus-visible {
+  border-color: var(--cor-destaque);
+  background: var(--cor-destaque-fundo);
+  color: var(--cor-destaque-hover);
+}
+.rodape__rede:focus-visible { border-radius: 50%; }
+
+/* Título de cada coluna, com um traço cobre embaixo */
+.rodape__titulo {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--cor-branco);
+}
+.rodape__titulo::after {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 2px;
+  margin-top: 10px;
+  border-radius: 2px;
+  background: var(--cor-destaque);
+}
+
+/* Listas de links (serviços e contato) */
+.rodape__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 2px;
+}
+.rodape__contato {
+  font-style: normal;              /* <address> vem em itálico por padrão */
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.rodape__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  min-height: 32px;
   font-size: 15px;
+  line-height: 1.4;
+  color: var(--cor-texto-suave);
+  text-decoration: none;
+  transition: color .2s ease;
+}
+.rodape__link:hover,
+.rodape__link:focus-visible { color: var(--cor-destaque-hover); }
+.rodape__link svg {
+  flex: 0 0 auto;
+  color: var(--cor-destaque);
+}
+/* Texto do link de contato: pode quebrar linha (e-mail longo no celular) */
+.rodape__link-texto {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Atendimento: relógio + horário */
+.rodape__horario {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  font-size: 15px;
+  line-height: 1.4;
   color: var(--cor-texto-suave);
 }
-.rodape__atendimento strong { color: var(--cor-texto); }
-.rodape__copyright {
-  margin-top: 36px;
-  padding-top: 22px;
+.rodape__horario svg {
+  flex: 0 0 auto;
+  color: var(--cor-destaque);
+}
+
+/* ---------- 3. Barra inferior ---------- */
+.rodape__inferior {
+  padding: 18px var(--espaco-lateral);
   border-top: 1px solid var(--cor-borda);
+}
+.rodape__inferior-conteudo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+.rodape__copyright {
+  margin: 0;
   font-size: 13px;
+  line-height: 1.5;
   color: var(--cor-texto-apagado);
+}
+.rodape__topo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cor-texto-suave);
+  text-decoration: none;
+  transition: color .2s ease;
+}
+.rodape__topo:hover,
+.rodape__topo:focus-visible { color: var(--cor-destaque-hover); }
+.rodape__topo-seta {
+  color: var(--cor-destaque);
+  transition: transform .2s ease;
+}
+.rodape__topo:hover .rodape__topo-seta { transform: translateY(-3px); }
+
+/* ---------- Telas médias: o "Voltar ao topo" não fica atrás dos botões flutuantes ----------
+   (WhatsApp e Agaessi ficam a 24px da direita e têm 60px; acima de 1440px
+   a margem do .container já é larga o bastante) */
+@media (min-width: 761px) and (max-width: 1440px) {
+  .rodape__inferior-conteudo {
+    box-sizing: border-box;        /* o espaço extra fica dentro da largura máxima */
+    padding-right: 84px;
+  }
+}
+
+/* ---------- Até 1080px: marca numa linha só em cima, 3 colunas embaixo ---------- */
+@media (max-width: 1080px) {
+  .rodape__colunas {
+    grid-template-columns: repeat(3, auto);
+    gap: 40px 32px;
+  }
+  .rodape__marca {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 340px) 1fr;
+    align-items: center;
+    gap: 16px 28px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--cor-borda);
+  }
+  .rodape__marca .rodape__redes { padding-top: 0; justify-self: end; }
+}
+
+/* ---------- Até 760px (celular): 1 coluna, tudo centralizado ---------- */
+@media (max-width: 760px) {
+  /* Faixa de chamada empilhada, botão em largura total */
+  .rodape__chamada { padding: 36px var(--espaco-lateral); }
+  .rodape__chamada-conteudo {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+  .rodape__chamada-titulo { font-size: 24px; }
+  .rodape__chamada-botao { width: 100%; }
+
+  /* Colunas */
+  .rodape__principal { padding: 44px var(--espaco-lateral) 36px; }
+  .rodape__colunas {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    text-align: center;
+  }
+  .rodape__coluna { align-items: center; }
+  .rodape__marca { display: flex; }   /* desfaz a linha única das telas médias */
+  .rodape__logo { width: 72px; }
+  .rodape__descricao { max-width: 340px; }
+  .rodape__titulo::after { margin-left: auto; margin-right: auto; }
+  .rodape__lista,
+  .rodape__contato { align-items: center; }
+
+  /* Áreas de toque com no mínimo 44px */
+  .rodape__link,
+  .rodape__horario { min-height: 44px; }
+  .rodape__link { justify-content: center; }
+  .rodape__horario { justify-content: center; }
+
+  /* Barra inferior empilhada. O espaço extra embaixo deixa o fim da
+     página acima do WhatsApp e do Agaessi, que ocupam ~160px no canto. */
+  .rodape__inferior { padding: 22px var(--espaco-lateral) 176px; }
+  .rodape__inferior-conteudo {
+    flex-direction: column;
+    text-align: center;
+  }
 }
 
 
@@ -1389,6 +1640,7 @@ body.mostrar-residencial #pagina-corporativa { display: none !important; }
   .menu {
     position: fixed;
     inset: 0;
+    justify-self: stretch;       /* o "center" da cápsula encolhia o painel e deixava faixas nas laterais */
     z-index: 1;                  /* abaixo do logo e do hambúrguer */
     flex-direction: column;
     gap: 0;

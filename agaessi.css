@@ -1,0 +1,618 @@
+/* ==========================================================================
+   AGAESSI — ASSISTENTE VIRTUAL DA HARD SYSTEM SANTOS (HSS)
+   Versão de teste, sem inteligência artificial: respostas prontas por
+   palavras-chave (a lógica está em agaessi.js).
+
+   Todas as classes começam com "agaessi-" para não interferir no site.
+   Os elementos do chat ficam com position: fixed, então não ocupam espaço
+   nem mudam o layout das páginas.
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. VARIÁVEIS — troque as cores e medidas do chat aqui
+   (os valores são os mesmos da paleta do styles.css do site)
+   ========================================================================== */
+:root {
+  /* Cor de destaque (cobre da marca) */
+  --agaessi-destaque: #E4A773;
+  --agaessi-destaque-hover: #F0BE92;
+  --agaessi-destaque-brilho: rgba(228, 167, 115, .28);  /* anel em volta do botão */
+  --agaessi-texto-sobre-destaque: #131519;              /* texto/ícone em cima do cobre */
+
+  /* Janela */
+  --agaessi-fundo-janela: #24272B;                      /* faixa do campo de texto */
+  --agaessi-fundo-mensagens: #1C1E21;                   /* área das mensagens */
+  --agaessi-borda-janela: rgba(228, 167, 115, .55);     /* contorno cobre da janela */
+  --agaessi-borda: #4A4F56;                             /* divisórias e campo de texto */
+
+  /* Balões de mensagem */
+  --agaessi-bolha-robo: #30343A;
+  --agaessi-texto-bolha-robo: #ECEDEF;
+  --agaessi-bolha-cliente: #E4A773;
+  --agaessi-texto-bolha-cliente: #131519;
+
+  /* Textos */
+  --agaessi-texto: #ECEDEF;
+  --agaessi-texto-suave: #B4B8BE;
+
+  /* Botões de atalho */
+  --agaessi-atalho-fundo: rgba(228, 167, 115, .08);
+  --agaessi-atalho-borda: rgba(228, 167, 115, .5);
+
+  /* Balãozinho "Precisa de ajuda?" (claro, para destacar do fundo escuro) */
+  --agaessi-balao-fundo: #FFFFFF;
+  --agaessi-balao-texto: #1C1E21;
+
+  /* WhatsApp */
+  --agaessi-whatsapp: #25D366;
+  --agaessi-whatsapp-hover: #3BE07A;
+  --agaessi-texto-whatsapp: #0B2E17;
+
+  /* Sombra forte, para o chat não "sumir" no fundo */
+  --agaessi-sombra: 0 18px 50px rgba(0, 0, 0, .6);
+
+  /* Fontes (as mesmas do site; se não carregarem, usa a do sistema) */
+  --agaessi-fonte: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --agaessi-fonte-titulo: Sora, Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Posição e tamanho do botão redondo.
+     A distância de baixo (98px) deixa o Agaessi logo ACIMA do botão verde do
+     WhatsApp que já existe no site. Numa página sem esse botão, use 24px. */
+  --agaessi-distancia-direita: 24px;
+  --agaessi-distancia-base: 98px;
+  --agaessi-tamanho-botao: 60px;
+
+  /* Camada: acima do cabeçalho (40) e do WhatsApp flutuante (50) do site */
+  --agaessi-camada: 60;
+}
+
+
+/* ==========================================================================
+   2. BASE
+   ========================================================================== */
+.agaessi,
+.agaessi *,
+.agaessi *::before,
+.agaessi *::after {
+  box-sizing: border-box;
+}
+
+/* Texto só para leitores de tela */
+.agaessi-oculto {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+
+/* ==========================================================================
+   3. BOTÃO FLUTUANTE (robozinho)
+   ========================================================================== */
+.agaessi-lancador {
+  position: fixed;
+  right: var(--agaessi-distancia-direita);
+  bottom: var(--agaessi-distancia-base);
+  z-index: var(--agaessi-camada);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--agaessi-tamanho-botao);
+  height: var(--agaessi-tamanho-botao);
+  margin: 0;
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, .85);   /* borda clara: destaca do fundo */
+  border-radius: 50%;
+  background: var(--agaessi-destaque);
+  color: var(--agaessi-texto-sobre-destaque);
+  box-shadow: 0 0 0 5px var(--agaessi-destaque-brilho), var(--agaessi-sombra);
+  cursor: pointer;
+  transition: transform .2s ease, background .2s ease;
+}
+.agaessi-lancador:hover {
+  transform: translateY(-3px);
+  background: var(--agaessi-destaque-hover);
+}
+.agaessi-lancador:focus-visible {
+  outline: 3px solid #FFFFFF;
+  outline-offset: 4px;
+}
+.agaessi-lancador svg {
+  width: 32px;
+  height: 32px;
+}
+
+/* Anel que "pulsa" em volta do botão enquanto o chat está fechado */
+.agaessi-lancador::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid var(--agaessi-destaque);
+  animation: agaessi-pulso 2.6s ease-out infinite;
+  pointer-events: none;
+}
+.agaessi--aberto .agaessi-lancador::after { animation: none; opacity: 0; }
+
+@keyframes agaessi-pulso {
+  0%   { transform: scale(1);    opacity: .8; }
+  70%  { transform: scale(1.45); opacity: 0; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+/* Ícones do botão: robô (fechado) e "×" (aberto) */
+.agaessi-lancador__fechar { display: none; }
+.agaessi--aberto .agaessi-lancador__robo { display: none; }
+.agaessi--aberto .agaessi-lancador__fechar { display: flex; }
+.agaessi-lancador__robo,
+.agaessi-lancador__fechar {
+  align-items: center;
+  justify-content: center;
+}
+.agaessi-lancador__robo { display: flex; }
+.agaessi-lancador__fechar svg { width: 26px; height: 26px; }
+
+
+/* ==========================================================================
+   4. BALÃOZINHO "Precisa de ajuda?"
+   ========================================================================== */
+.agaessi-balao {
+  position: fixed;
+  right: calc(var(--agaessi-distancia-direita) + var(--agaessi-tamanho-botao) + 16px);
+  bottom: calc(var(--agaessi-distancia-base) + var(--agaessi-tamanho-botao) / 2);
+  z-index: var(--agaessi-camada);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: min(250px, calc(100vw - var(--agaessi-tamanho-botao) - 60px));
+  padding: 10px 6px 10px 14px;
+  border-radius: 14px;
+  background: var(--agaessi-balao-fundo);
+  color: var(--agaessi-balao-texto);
+  box-shadow: var(--agaessi-sombra);
+  font-family: var(--agaessi-fonte);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  /* Escondido até o script adicionar .agaessi-balao--visivel */
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(10px, 50%);
+  transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s;
+}
+.agaessi-balao--visivel {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, 50%);
+  transition: opacity .3s ease, transform .3s ease, visibility 0s;
+}
+/* Setinha apontando para o botão */
+.agaessi-balao::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  background: var(--agaessi-balao-fundo);
+  transform: rotate(45deg);
+  border-radius: 2px;
+}
+/* O texto do balão também abre o chat */
+.agaessi-balao__texto {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.agaessi-balao__fechar {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #5C636D;
+  cursor: pointer;
+}
+.agaessi-balao__fechar:hover { background: rgba(0, 0, 0, .08); color: var(--agaessi-balao-texto); }
+.agaessi-balao__fechar svg { width: 14px; height: 14px; }
+.agaessi-balao__texto:focus-visible,
+.agaessi-balao__fechar:focus-visible {
+  outline: 2px solid var(--agaessi-destaque);
+  outline-offset: 2px;
+}
+
+
+/* ==========================================================================
+   5. JANELA DO CHAT
+   ========================================================================== */
+.agaessi-janela {
+  position: fixed;
+  right: var(--agaessi-distancia-direita);
+  bottom: calc(var(--agaessi-distancia-base) + var(--agaessi-tamanho-botao) + 14px);
+  z-index: var(--agaessi-camada);
+  display: flex;
+  flex-direction: column;
+  width: 380px;
+  max-width: calc(100vw - 32px);
+  height: 580px;
+  max-height: calc(100vh - var(--agaessi-distancia-base) - var(--agaessi-tamanho-botao) - 40px);
+  overflow: hidden;
+  background: var(--agaessi-fundo-janela);
+  border: 1px solid var(--agaessi-borda-janela);
+  border-radius: 18px;
+  box-shadow: var(--agaessi-sombra);
+  color: var(--agaessi-texto);
+  font-family: var(--agaessi-fonte);
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: left;
+  /* Fechada por padrão (visibility também tira do Tab do teclado) */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px) scale(.98);
+  transform-origin: bottom right;
+  transition: opacity .25s ease, transform .25s ease, visibility 0s linear .25s;
+}
+.agaessi--aberto .agaessi-janela {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity .25s ease, transform .25s ease, visibility 0s;
+}
+
+/* ---------- Cabeçalho (faixa cobre) ---------- */
+.agaessi-cabecalho {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 12px 14px 16px;
+  background: var(--agaessi-destaque);
+  color: var(--agaessi-texto-sobre-destaque);
+}
+.agaessi-avatar {
+  flex: 0 0 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--agaessi-fundo-mensagens);
+  color: var(--agaessi-destaque);
+  border: 2px solid rgba(255, 255, 255, .7);
+}
+.agaessi-avatar svg { width: 26px; height: 26px; }
+.agaessi-cabecalho__textos {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.agaessi-cabecalho__nome {
+  font-family: var(--agaessi-fonte-titulo);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.agaessi-cabecalho__subtitulo {
+  font-size: 13px;
+  font-weight: 500;
+  opacity: .85;
+}
+.agaessi-cabecalho__fechar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--agaessi-texto-sobre-destaque);
+  cursor: pointer;
+  transition: background .2s ease;
+}
+.agaessi-cabecalho__fechar:hover { background: rgba(0, 0, 0, .12); }
+.agaessi-cabecalho__fechar:focus-visible {
+  outline: 2px solid var(--agaessi-texto-sobre-destaque);
+  outline-offset: 1px;
+}
+.agaessi-cabecalho__fechar svg { width: 22px; height: 22px; }
+
+/* ---------- Área das mensagens ---------- */
+.agaessi-mensagens {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;      /* a página de trás não rola junto */
+  background: var(--agaessi-fundo-mensagens);
+}
+
+/* Balão de mensagem */
+.agaessi-msg {
+  max-width: 86%;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 16px;
+  white-space: pre-line;             /* respeita as quebras de linha (\n) das respostas */
+  overflow-wrap: anywhere;
+  animation: agaessi-entrada .25s ease both;
+}
+.agaessi-msg--robo {
+  align-self: flex-start;
+  background: var(--agaessi-bolha-robo);
+  color: var(--agaessi-texto-bolha-robo);
+  border-bottom-left-radius: 4px;
+}
+.agaessi-msg--cliente {
+  align-self: flex-end;
+  background: var(--agaessi-bolha-cliente);
+  color: var(--agaessi-texto-bolha-cliente);
+  border-bottom-right-radius: 4px;
+}
+@keyframes agaessi-entrada {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Lista de contatos (telefone e e-mail) dentro da resposta */
+.agaessi-contatos {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+  white-space: normal;
+}
+.agaessi .agaessi-link {
+  color: var(--agaessi-destaque);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.agaessi .agaessi-link:hover { color: var(--agaessi-destaque-hover); }
+
+/* ---------- Botão verde do WhatsApp ---------- */
+.agaessi .agaessi-whatsapp {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--agaessi-whatsapp);
+  color: var(--agaessi-texto-whatsapp);
+  font-family: var(--agaessi-fonte-titulo);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(37, 211, 102, .25);
+  transition: background .2s ease, transform .2s ease;
+  animation: agaessi-entrada .25s ease both;
+}
+.agaessi .agaessi-whatsapp:hover {
+  background: var(--agaessi-whatsapp-hover);
+  color: var(--agaessi-texto-whatsapp);
+  transform: translateY(-1px);
+}
+.agaessi .agaessi-whatsapp:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+}
+.agaessi-whatsapp svg { width: 18px; height: 18px; flex: 0 0 auto; }
+
+/* ---------- Botões de atalho ---------- */
+.agaessi-atalhos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  animation: agaessi-entrada .25s ease both;
+}
+.agaessi-atalho {
+  margin: 0;
+  padding: 8px 14px;
+  border: 1px solid var(--agaessi-atalho-borda);
+  border-radius: 999px;
+  background: var(--agaessi-atalho-fundo);
+  color: var(--agaessi-destaque);
+  font-family: var(--agaessi-fonte);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease;
+}
+.agaessi-atalho:hover,
+.agaessi-atalho:focus-visible {
+  background: var(--agaessi-destaque);
+  color: var(--agaessi-texto-sobre-destaque);
+}
+.agaessi-atalho:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
+/* ---------- Indicador "digitando..." ---------- */
+.agaessi-digitando {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  border-bottom-left-radius: 4px;
+  background: var(--agaessi-bolha-robo);
+  color: var(--agaessi-texto-suave);
+  font-size: 13px;
+}
+.agaessi-digitando__pontos {
+  display: inline-flex;
+  gap: 4px;
+}
+.agaessi-digitando__pontos span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--agaessi-destaque);
+  animation: agaessi-pontinho 1s ease-in-out infinite;
+}
+.agaessi-digitando__pontos span:nth-child(2) { animation-delay: .15s; }
+.agaessi-digitando__pontos span:nth-child(3) { animation-delay: .3s; }
+@keyframes agaessi-pontinho {
+  0%, 60%, 100% { transform: translateY(0); opacity: .45; }
+  30%           { transform: translateY(-4px); opacity: 1; }
+}
+
+/* ---------- Campo de texto + enviar ---------- */
+.agaessi-rodape {
+  flex: 0 0 auto;
+  padding: 12px 12px 8px;
+  border-top: 1px solid var(--agaessi-borda);
+  background: var(--agaessi-fundo-janela);
+}
+.agaessi-formulario {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.agaessi-campo {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  padding: 0 16px;
+  border: 1px solid var(--agaessi-borda);
+  border-radius: 999px;
+  background: var(--agaessi-fundo-mensagens);
+  color: var(--agaessi-texto);
+  font-family: var(--agaessi-fonte);
+  font-size: 16px;                   /* 16px evita o zoom automático do iPhone */
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.agaessi-campo::placeholder { color: #9CA1A8; opacity: 1; }
+.agaessi-campo:focus {
+  border-color: var(--agaessi-destaque);
+  box-shadow: 0 0 0 3px var(--agaessi-destaque-brilho);
+}
+.agaessi-enviar {
+  flex: 0 0 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--agaessi-destaque);
+  color: var(--agaessi-texto-sobre-destaque);
+  cursor: pointer;
+  transition: background .2s ease;
+}
+.agaessi-enviar:hover { background: var(--agaessi-destaque-hover); }
+.agaessi-enviar:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+}
+.agaessi-enviar svg { width: 20px; height: 20px; }
+.agaessi-aviso {
+  margin: 6px 0 0;
+  font-size: 11px;
+  text-align: center;
+  color: var(--agaessi-texto-suave);
+}
+
+
+/* ==========================================================================
+   6. CONVIVÊNCIA COM O SITE
+   ========================================================================== */
+/* Com o menu de celular do site aberto, o robô e o balão somem */
+body.menu-aberto .agaessi-lancador,
+body.menu-aberto .agaessi-balao { display: none; }
+
+/* Não aparece na impressão */
+@media print {
+  .agaessi { display: none !important; }
+}
+
+
+/* ==========================================================================
+   7. CELULAR — a janela ocupa a tela inteira
+   ========================================================================== */
+@media (max-width: 600px) {
+  :root {
+    --agaessi-distancia-direita: 20px;
+    --agaessi-distancia-base: 96px;
+    --agaessi-tamanho-botao: 58px;
+  }
+
+  .agaessi-janela {
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+    transform: translateY(24px);
+  }
+  /* Respeita o "entalhe" e a barra inferior do iPhone */
+  .agaessi-cabecalho { padding-top: calc(14px + env(safe-area-inset-top)); }
+  .agaessi-rodape { padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+
+  /* Com a janela aberta, o botão redondo e o balão ficam escondidos */
+  .agaessi--aberto .agaessi-lancador,
+  .agaessi--aberto .agaessi-balao { display: none; }
+
+  /* A página de trás não rola enquanto o chat está aberto */
+  body.agaessi-travado { overflow: hidden; }
+}
+
+
+/* ==========================================================================
+   8. MOVIMENTO REDUZIDO
+   Para quem pediu ao sistema menos animações.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .agaessi-lancador::after { animation: none; display: none; }
+  .agaessi-msg,
+  .agaessi-atalhos,
+  .agaessi .agaessi-whatsapp { animation: none; }
+  .agaessi-digitando__pontos span { animation-duration: 2s; }
+  .agaessi-lancador,
+  .agaessi-balao,
+  .agaessi-janela { transition-duration: .01ms !important; }
+}

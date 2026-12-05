@@ -12,6 +12,9 @@
 
   <!-- Estilos do site -->
   <link rel="stylesheet" href="styles.css">
+
+  <!-- Agaessi: assistente virtual (chat) -->
+  <link rel="stylesheet" href="agaessi.css">
 </head>
 <body>
 
@@ -558,20 +561,98 @@
   </a>
 
 
-  <!-- ==================== RODAPÉ ==================== -->
+  <!-- ==================== RODAPÉ ====================
+       1. Faixa de chamada: texto | botão "Solicitar orçamento" (WhatsApp)
+       2. Quatro colunas: marca | serviços | contato | atendimento
+       3. Barra inferior: copyright | voltar ao topo
+       O ano do copyright é atualizado pelo script "RODAPÉ — ANO" no fim do arquivo. -->
   <footer class="rodape">
-    <div class="container rodape__conteudo">
-      <div class="rodape__marca">
-        <img class="rodape__logo" src="img/logo-hss.png" alt="HSS Tecnologia Integrada">
-        <span class="rodape__descricao">Automação residencial, painéis de LED, Wi-Fi de alta performance e cabeamento estruturado.</span>
-      </div>
-      <div class="rodape__atendimento">
-        <strong>Atendimento</strong>
-        <span>Seg. a sex., 8h às 18h</span>
-        <a href="https://www.instagram.com/hssoficial">@hssoficial</a>
+
+    <!-- 1. Faixa de chamada -->
+    <div class="rodape__chamada">
+      <div class="container rodape__chamada-conteudo">
+        <div class="rodape__chamada-texto">
+          <h2 class="rodape__chamada-titulo">Pronto para automatizar sua casa ou empresa?</h2>
+          <p class="rodape__chamada-subtitulo">Orçamento sem compromisso com nossa equipe.</p>
+        </div>
+        <!-- O texto depois de "?text=" é encodeURIComponent("Olá! Vim pelo site e gostaria de um orçamento.") -->
+        <a class="btn btn-pri rodape__chamada-botao" href="https://wa.me/551333947707?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"></path><path d="M9.2 9.3c.3 2.3 2.2 4.3 4.6 4.8l1.1-1.1 1.8.8-.4 1.6c-3.6.4-7.6-3.4-7.3-7.2l1.6-.4.8 1.8z"></path></svg>
+          Solicitar orçamento
+        </a>
       </div>
     </div>
-    <div class="container rodape__copyright">HSS Tecnologia Integrada © 2026. Todos os direitos reservados.</div>
+
+    <!-- 2. Quatro colunas -->
+    <div class="rodape__principal">
+      <div class="container rodape__colunas">
+
+        <!-- Marca -->
+        <div class="rodape__coluna rodape__marca">
+          <img class="rodape__logo" src="img/logo-hss.png" alt="HSS Tecnologia Integrada">
+          <p class="rodape__descricao">Automação residencial, painéis de LED, Wi-Fi de alta performance e cabeamento estruturado.</p>
+          <div class="rodape__redes">
+            <a class="rodape__rede" href="https://www.instagram.com/hssoficial" target="_blank" rel="noopener" aria-label="Instagram da HSS (@hssoficial)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"></circle></svg>
+            </a>
+            <a class="rodape__rede" href="https://wa.me/551333947707" target="_blank" rel="noopener" aria-label="WhatsApp da HSS">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"></path><path d="M9.2 9.3c.3 2.3 2.2 4.3 4.6 4.8l1.1-1.1 1.8.8-.4 1.6c-3.6.4-7.6-3.4-7.3-7.2l1.6-.4.8 1.8z"></path></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Serviços (os links das soluções corporativas trocam de página pelo script) -->
+        <nav class="rodape__coluna" aria-label="Serviços">
+          <h2 class="rodape__titulo">Serviços</h2>
+          <ul class="rodape__lista">
+            <li><a class="rodape__link" href="#automacao">Automação residencial</a></li>
+            <li><a class="rodape__link" href="#corp-solucoes">Automação empresarial</a></li>
+            <li><a class="rodape__link" href="#led">Painéis de LED</a></li>
+            <li><a class="rodape__link" href="#wifi">Wi-Fi e redes</a></li>
+            <li><a class="rodape__link" href="#cabeamento">Cabeamento estruturado</a></li>
+            <li><a class="rodape__link" href="#corp-contrato">Suporte em TI</a></li>
+          </ul>
+        </nav>
+
+        <!-- Contato -->
+        <div class="rodape__coluna">
+          <h2 class="rodape__titulo">Contato</h2>
+          <address class="rodape__contato">
+            <a class="rodape__link" href="tel:+551333947707">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg>
+              <span class="rodape__link-texto">(13) 3394-7707</span>
+            </a>
+            <a class="rodape__link" href="mailto:contato@hsstecnologia.com.br">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>
+              <span class="rodape__link-texto">contato@hsstecnologia.com.br</span>
+            </a>
+            <a class="rodape__link" href="https://www.instagram.com/hssoficial" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"></circle></svg>
+              <span class="rodape__link-texto">@hssoficial</span>
+            </a>
+          </address>
+        </div>
+
+        <!-- Atendimento -->
+        <div class="rodape__coluna">
+          <h2 class="rodape__titulo">Atendimento</h2>
+          <p class="rodape__horario">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+            Seg. a sex., 8h às 18h
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 3. Barra inferior -->
+    <div class="rodape__inferior">
+      <div class="container rodape__inferior-conteudo">
+        <p class="rodape__copyright">HSS Tecnologia Integrada © <span class="rodape__ano">2026</span>. Todos os direitos reservados.</p>
+        <a class="rodape__topo" href="#inicio">Voltar ao topo <span class="rodape__topo-seta" aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+
   </footer>
 
 </div>
@@ -885,24 +966,112 @@
   </a>
 
 
-  <!-- ==================== RODAPÉ ==================== -->
+  <!-- ==================== RODAPÉ ====================
+       Mesmo rodapé da página residencial. Diferença: "Voltar ao topo"
+       aponta para #corporativo (o #inicio trocaria para a página residencial). -->
   <footer class="rodape">
-    <div class="container rodape__conteudo">
-      <div class="rodape__marca">
-        <img class="rodape__logo" src="img/logo-hss.png" alt="HSS Tecnologia Integrada">
-        <span class="rodape__descricao">Automação residencial, painéis de LED, Wi-Fi de alta performance e cabeamento estruturado.</span>
-      </div>
-      <div class="rodape__atendimento">
-        <strong>Atendimento</strong>
-        <span>Seg. a sex., 8h às 18h</span>
-        <a href="https://www.instagram.com/hssoficial">@hssoficial</a>
+
+    <!-- 1. Faixa de chamada -->
+    <div class="rodape__chamada">
+      <div class="container rodape__chamada-conteudo">
+        <div class="rodape__chamada-texto">
+          <h2 class="rodape__chamada-titulo">Pronto para automatizar sua casa ou empresa?</h2>
+          <p class="rodape__chamada-subtitulo">Orçamento sem compromisso com nossa equipe.</p>
+        </div>
+        <!-- O texto depois de "?text=" é encodeURIComponent("Olá! Vim pelo site e gostaria de um orçamento.") -->
+        <a class="btn btn-pri rodape__chamada-botao" href="https://wa.me/551333947707?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"></path><path d="M9.2 9.3c.3 2.3 2.2 4.3 4.6 4.8l1.1-1.1 1.8.8-.4 1.6c-3.6.4-7.6-3.4-7.3-7.2l1.6-.4.8 1.8z"></path></svg>
+          Solicitar orçamento
+        </a>
       </div>
     </div>
-    <div class="container rodape__copyright">HSS Tecnologia Integrada © 2026. Todos os direitos reservados.</div>
+
+    <!-- 2. Quatro colunas -->
+    <div class="rodape__principal">
+      <div class="container rodape__colunas">
+
+        <!-- Marca -->
+        <div class="rodape__coluna rodape__marca">
+          <img class="rodape__logo" src="img/logo-hss.png" alt="HSS Tecnologia Integrada">
+          <p class="rodape__descricao">Automação residencial, painéis de LED, Wi-Fi de alta performance e cabeamento estruturado.</p>
+          <div class="rodape__redes">
+            <a class="rodape__rede" href="https://www.instagram.com/hssoficial" target="_blank" rel="noopener" aria-label="Instagram da HSS (@hssoficial)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"></circle></svg>
+            </a>
+            <a class="rodape__rede" href="https://wa.me/551333947707" target="_blank" rel="noopener" aria-label="WhatsApp da HSS">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"></path><path d="M9.2 9.3c.3 2.3 2.2 4.3 4.6 4.8l1.1-1.1 1.8.8-.4 1.6c-3.6.4-7.6-3.4-7.3-7.2l1.6-.4.8 1.8z"></path></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Serviços (os links das soluções residenciais trocam de página pelo script) -->
+        <nav class="rodape__coluna" aria-label="Serviços">
+          <h2 class="rodape__titulo">Serviços</h2>
+          <ul class="rodape__lista">
+            <li><a class="rodape__link" href="#automacao">Automação residencial</a></li>
+            <li><a class="rodape__link" href="#corp-solucoes">Automação empresarial</a></li>
+            <li><a class="rodape__link" href="#led">Painéis de LED</a></li>
+            <li><a class="rodape__link" href="#wifi">Wi-Fi e redes</a></li>
+            <li><a class="rodape__link" href="#cabeamento">Cabeamento estruturado</a></li>
+            <li><a class="rodape__link" href="#corp-contrato">Suporte em TI</a></li>
+          </ul>
+        </nav>
+
+        <!-- Contato -->
+        <div class="rodape__coluna">
+          <h2 class="rodape__titulo">Contato</h2>
+          <address class="rodape__contato">
+            <a class="rodape__link" href="tel:+551333947707">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg>
+              <span class="rodape__link-texto">(13) 3394-7707</span>
+            </a>
+            <a class="rodape__link" href="mailto:contato@hsstecnologia.com.br">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>
+              <span class="rodape__link-texto">contato@hsstecnologia.com.br</span>
+            </a>
+            <a class="rodape__link" href="https://www.instagram.com/hssoficial" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"></circle></svg>
+              <span class="rodape__link-texto">@hssoficial</span>
+            </a>
+          </address>
+        </div>
+
+        <!-- Atendimento -->
+        <div class="rodape__coluna">
+          <h2 class="rodape__titulo">Atendimento</h2>
+          <p class="rodape__horario">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+            Seg. a sex., 8h às 18h
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 3. Barra inferior -->
+    <div class="rodape__inferior">
+      <div class="container rodape__inferior-conteudo">
+        <p class="rodape__copyright">HSS Tecnologia Integrada © <span class="rodape__ano">2026</span>. Todos os direitos reservados.</p>
+        <a class="rodape__topo" href="#corporativo">Voltar ao topo <span class="rodape__topo-seta" aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+
   </footer>
 
 </div>
 <!-- FIM DA PÁGINA CORPORATIVA -->
+
+
+<!-- ######################################################################
+     SCRIPT — RODAPÉ — ANO
+     Preenche o ano atual no copyright dos dois rodapés
+     (o "2026" escrito no HTML fica valendo se o JavaScript não rodar).
+     ###################################################################### -->
+<script>
+  document.querySelectorAll('.rodape__ano').forEach(function (ano) {
+    ano.textContent = new Date().getFullYear();
+  });
+</script>
 
 
 
@@ -1156,6 +1325,9 @@
 
 })();
 </script>
+
+<!-- Agaessi: assistente virtual (chat) -->
+<script src="agaessi.js" defer></script>
 
 </body>
 </html>
