@@ -165,7 +165,7 @@
       id: 'redes',
       palavras: ['rede', 'wifi', 'wi-fi', 'internet', 'roteador', 'switch', 'sinal',
                  'firewall', 'vpn', 'conexão'],
-      resposta: 'Internet lenta ou Wi-Fi que não chega em todos os cômodos? 📶\n\n' +
+      resposta: 'Internet lenta ou Wi-Fi que não chega a todos os cômodos? 📶\n\n' +
                 'Fazemos projetos de rede, melhoria de sinal Wi-Fi, instalação e configuração ' +
                 'de roteadores e switches, e segurança de rede (firewall e VPN).\n\n' +
                 'Fale com a nossa equipe:',
