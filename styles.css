@@ -2188,15 +2188,14 @@ body.mostrar-residencial #pagina-corporativa { display: none !important; }
 
 /* ==========================================================================
    24. QUEM SOMOS (seção #quem-somos da página residencial)
-   Layout da página 2 da "Apresentação HSS" (PDF), nas cores do site:
-   o laranja do PDF vira o cobre da marca e o fundo claro vira o escuro.
-   De cima para baixo:
-     1. Título em duas linhas (fino + extra bold), usado nas partes 2 e 4
-     2. Quem Somos: texto | foto com recorte em seta
-     3. Faixa de números (contagem no script "QUEM SOMOS" do index.html)
-     4. Nossos Diferenciais: grade 2 x 2 com ícones em hexágono
-     5. Responsivo e movimento reduzido
+   Conteúdo da página 2 da "Apresentação HSS" (PDF), nas cores do site.
+   Os títulos usam o padrão do site (.sobretitulo + .titulo-secao).
+   Três partes dentro do mesmo <section>:
+     1. .qs-intro       texto | foto com recorte em seta (fundo escuro)
+     2. .qs-numeros     faixa de números (contagem no script "QUEM SOMOS")
+     3. .qs-diferenciais grade 2 x 2 com ícones em hexágono (fundo alternado)
    ========================================================================== */
+
 /* Texto só para leitores de tela (o número animado fica escondido deles) */
 .qs-sr {
   position: absolute;
@@ -2210,80 +2209,41 @@ body.mostrar-residencial #pagina-corporativa { display: none !important; }
   border: 0;
 }
 
-
-/* ---------- 1. Título "QUEM / SOMOS" e "NOSSOS / DIFERENCIAIS" ---------- */
-.qs-titulo {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  padding-top: 26px;                 /* espaço para o traço acima */
-  font-family: var(--fonte-titulo);
-  font-size: clamp(48px, 6.4vw, 88px);
-  line-height: .98;
-  letter-spacing: -.01em;
-  text-transform: uppercase;
-}
-/* Pequeno traço cobre acima do título */
-.qs-titulo::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 2px;
-  width: 48px;
-  height: 4px;
-  border-radius: 2px;
-  background: var(--cor-destaque);
-}
-.qs-titulo__fino {
-  font-weight: 300;
-  color: var(--cor-branco);
-}
-.qs-titulo__forte {
-  font-weight: 800;
-  color: var(--cor-destaque);
-}
-
-
-/* ---------- 2. Quem Somos ---------- */
+/* ---------- 1. Quem Somos ---------- */
 .qs-intro {
-  position: relative;
-  overflow: hidden;
-  padding: 104px var(--espaco-lateral) 88px;
+  padding: 104px var(--espaco-lateral);
+  background: var(--cor-fundo);
   border-top: 1px solid var(--cor-borda);
-  /* Faixas diagonais discretas, como as do PDF */
-  background:
-    linear-gradient(125deg, transparent 0 46%, rgba(228, 167, 115, .045) 46% 58%, transparent 58%),
-    radial-gradient(110% 90% at 0% 0%, #24272B 0%, var(--cor-fundo) 62%);
 }
 .qs-intro__grade {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
   align-items: center;
-  gap: 56px;
+  gap: 64px;
 }
 .qs-intro__texto {
   display: flex;
   flex-direction: column;
-  gap: 22px;
-  max-width: 540px;
+  gap: 20px;
+  max-width: 560px;
 }
-.qs-intro__texto .qs-titulo { margin-bottom: 10px; }
+.qs-intro__texto .titulo-bloco { margin-bottom: 8px; }
 .qs-intro__paragrafo {
   margin: 0;
-  font-size: 19px;
-  line-height: 1.65;
+  font-size: 18px;
+  line-height: 1.7;
   color: var(--cor-texto-medio);
 }
 
 /* Foto com o recorte em "seta" do PDF (ponta para a esquerda).
-   A foto veio do próprio PDF; o recorte esconde as sobras do fundo dele. */
+   O contorno cobre é um SVG com os MESMOS pontos do clip-path,
+   então fica sempre colado no recorte, em qualquer tamanho de tela. */
 .qs-intro__imagem {
   position: relative;
   margin: 0;
   justify-self: end;
   width: 100%;
-  max-width: 560px;
+  max-width: 520px;
 }
 .qs-intro__imagem img {
   display: block;
@@ -2291,41 +2251,27 @@ body.mostrar-residencial #pagina-corporativa { display: none !important; }
   height: auto;
   clip-path: polygon(50.5% 0, 100% 0, 100% 100%, 55% 100%, 7.5% 54%);
 }
-/* Traços cobre acompanhando as duas diagonais do recorte */
-.qs-intro__imagem::before,
-.qs-intro__imagem::after {
-  content: "";
+.qs-intro__contorno {
   position: absolute;
-  z-index: 1;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--cor-destaque);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
   pointer-events: none;
 }
-.qs-intro__imagem::before {      /* diagonal de cima */
-  left: 8%;
-  top: 22%;
-  width: 34%;
-  transform: rotate(-54deg);
-  transform-origin: left center;
-  opacity: .9;
-}
-.qs-intro__imagem::after {       /* diagonal de baixo */
-  left: 12%;
-  top: 70%;
-  width: 30%;
-  transform: rotate(48deg);
-  transform-origin: left center;
-  opacity: .9;
+.qs-intro__contorno polyline {
+  fill: none;
+  stroke: var(--cor-destaque);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;   /* a linha não engrossa ao esticar */
 }
 
-
-/* ---------- 3. Faixa de números ---------- */
+/* ---------- 2. Faixa de números ---------- */
 .qs-numeros {
-  padding: 52px var(--espaco-lateral);
-  background: linear-gradient(90deg, var(--cor-fundo-alt) 0%, #2A2D32 50%, var(--cor-fundo-alt) 100%);
-  border-top: 1px solid rgba(228, 167, 115, .35);
-  border-bottom: 1px solid rgba(228, 167, 115, .35);
+  padding: 48px var(--espaco-lateral);
+  background: var(--cor-fundo-alt);
+  border-top: 1px solid var(--cor-borda);
 }
 .qs-numeros__grade {
   display: flex;
@@ -2336,23 +2282,23 @@ body.mostrar-residencial #pagina-corporativa { display: none !important; }
 .qs-numero {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 24px;
 }
 .qs-numero__icone {
   flex: 0 0 auto;
-  width: 56px;
-  height: 56px;
+  width: 48px;
+  height: 48px;
   color: var(--cor-destaque);
 }
 /* Linha vertical entre o ícone e o número (como no PDF) */
 .qs-numero__linha,
 .qs-numeros__divisor {
   flex: 0 0 auto;
-  width: 2px;
-  height: 88px;
-  border-radius: 2px;
-  background: var(--cor-destaque);
+  width: 1px;
+  height: 72px;
+  background: var(--cor-borda);
 }
+.qs-numero__linha { background: var(--cor-destaque); }
 .qs-numero__texto {
   display: flex;
   flex-direction: column;
@@ -2361,65 +2307,66 @@ body.mostrar-residencial #pagina-corporativa { display: none !important; }
 .qs-numero__valor {
   margin: 0;
   font-family: var(--fonte-titulo);
-  font-size: clamp(44px, 5.4vw, 68px);
-  font-weight: 800;
+  font-size: 52px;
+  font-weight: 700;
   line-height: 1;
   color: var(--cor-destaque);
   font-variant-numeric: tabular-nums;   /* a largura não "pula" durante a contagem */
   white-space: nowrap;
 }
 .qs-numero__mais {
-  font-size: .62em;
-  font-weight: 400;
+  font-size: .5em;
+  font-weight: 500;
   color: var(--cor-branco);
 }
 .qs-numero__rotulo {
   margin: 0;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
-  letter-spacing: .2em;
+  letter-spacing: .16em;
   text-transform: uppercase;
   color: var(--cor-texto-claro);
 }
 
-
-/* ---------- 4. Nossos Diferenciais ---------- */
+/* ---------- 3. Nossos diferenciais ---------- */
 .qs-diferenciais {
-  position: relative;
-  overflow: hidden;
-  padding: 104px var(--espaco-lateral) 120px;
-  background:
-    linear-gradient(300deg, transparent 0 70%, rgba(228, 167, 115, .045) 70% 82%, transparent 82%),
-    var(--cor-fundo);
+  padding: 104px var(--espaco-lateral);
+  background: var(--cor-fundo-alt);
+  border-top: 1px solid var(--cor-borda);
 }
 .qs-diferenciais__conteudo {
-  position: relative;
-  z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 60px;
+  gap: 48px;
 }
 .qs-diferenciais__grade {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 56px 72px;
+  gap: 24px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
+/* Cada diferencial num cartão, como os outros cartões do site */
 .qs-diferencial {
   display: flex;
-  align-items: flex-start;
-  gap: 26px;
+  align-items: center;
+  gap: 24px;
+  padding: 28px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 16px;
+  background: var(--cor-fundo);
+  transition: border-color .2s ease;
 }
+.qs-diferencial:hover { border-color: rgba(228, 167, 115, .5); }
 /* Hexágono: contorno cobre + ícone de linha claro no centro */
 .qs-hexagono {
   position: relative;
   flex: 0 0 auto;
   display: grid;
   place-items: center;
-  width: 80px;
-  height: 92px;
+  width: 64px;
+  height: 74px;
 }
 .qs-hexagono__forma {
   position: absolute;
@@ -2433,45 +2380,20 @@ body.mostrar-residencial #pagina-corporativa { display: none !important; }
 }
 .qs-hexagono__icone {
   position: relative;
-  width: 36px;
-  height: 36px;
+  width: 28px;
+  height: 28px;
   color: var(--cor-texto);
 }
 .qs-diferencial__texto {
   margin: 0;
-  padding-top: 14px;
-  font-size: 19px;
+  font-size: 17px;
   line-height: 1.6;
   color: var(--cor-texto-suave);
 }
 .qs-diferencial__texto strong {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--cor-branco);
 }
-/* Pequeno traço cobre abaixo do texto */
-.qs-diferencial__texto::after {
-  content: "";
-  display: block;
-  width: 48px;
-  height: 3px;
-  margin-top: 20px;
-  border-radius: 2px;
-  background: var(--cor-destaque);
-}
-
-/* Linhas de circuito no canto de baixo (decorativas) */
-.qs-circuito {
-  position: absolute;
-  right: 0;
-  bottom: 28px;
-  z-index: 0;
-  width: 340px;
-  height: auto;
-  color: var(--cor-destaque);
-  opacity: .5;
-  pointer-events: none;
-}
-
 
 /* ---------- Entrada suave dos blocos (só com JavaScript) ---------- */
 .qs-js .qs-anima {
@@ -2484,53 +2406,51 @@ body.mostrar-residencial #pagina-corporativa { display: none !important; }
   transform: none;
 }
 
-
-/* ---------- 5. Responsivo ---------- */
+/* ---------- Responsivo ---------- */
 @media (max-width: 1080px) {
   .qs-intro__grade { gap: 40px; }
   .qs-numeros__grade { gap: 36px; }
-  .qs-numero { gap: 20px; }
-  .qs-diferenciais__grade { gap: 48px 40px; }
 }
 
 /* Celular e tablet em pé: uma coluna, foto abaixo do texto */
 @media (max-width: 860px) {
-  .qs-intro { padding: 72px var(--espaco-lateral) 64px; }
   .qs-intro__grade { grid-template-columns: 1fr; }
   .qs-intro__texto { max-width: none; }
-  .qs-intro__imagem { justify-self: center; max-width: 460px; }
+  .qs-intro__imagem { justify-self: center; max-width: 420px; }
 
-  .qs-numeros { padding: 44px var(--espaco-lateral); }
   .qs-numeros__grade {
     flex-direction: column;
     align-items: flex-start;
-    gap: 28px;
+    gap: 24px;
     width: fit-content;
     margin: 0 auto;
   }
   /* O divisor entre os blocos vira uma linha deitada */
-  .qs-numeros__divisor { width: 100%; height: 2px; }
+  .qs-numeros__divisor { width: 100%; height: 1px; }
 
-  .qs-diferenciais { padding: 72px var(--espaco-lateral) 120px; }
-  .qs-diferenciais__conteudo { gap: 44px; }
-  .qs-diferenciais__grade { grid-template-columns: 1fr; gap: 40px; }
-  .qs-circuito { width: 240px; bottom: 20px; }
+  .qs-diferenciais__grade { grid-template-columns: 1fr; gap: 16px; }
+}
+
+@media (max-width: 760px) {
+  .qs-intro,
+  .qs-diferenciais { padding-top: 72px; padding-bottom: 72px; }
+  .qs-numeros { padding: 40px var(--espaco-lateral); }
+  .qs-numero__valor { font-size: 44px; }
 }
 
 @media (max-width: 480px) {
   .qs-intro__paragrafo,
-  .qs-diferencial__texto { font-size: 17px; }
+  .qs-diferencial__texto { font-size: 16px; }
   .qs-numero { gap: 16px; }
-  .qs-numero__icone { width: 44px; height: 44px; }
-  .qs-numero__linha { height: 72px; }
-  .qs-diferencial { gap: 18px; }
-  .qs-hexagono { width: 64px; height: 74px; }
-  .qs-hexagono__icone { width: 28px; height: 28px; }
-  .qs-diferencial__texto { padding-top: 8px; }
+  .qs-numero__icone { width: 40px; height: 40px; }
+  .qs-numero__linha { height: 60px; }
+  .qs-diferencial { gap: 18px; padding: 22px 20px; }
+  .qs-hexagono { width: 54px; height: 62px; }
+  .qs-hexagono__icone { width: 24px; height: 24px; }
 }
 
 /* Movimento reduzido: sem entrada animada (a contagem também é
-   desligada no script "QUEM SOMOS" do index.html e os números aparecem prontos) */
+   desligada no script "QUEM SOMOS" e os números aparecem prontos) */
 @media (prefers-reduced-motion: reduce) {
   .qs-js .qs-anima {
     opacity: 1;

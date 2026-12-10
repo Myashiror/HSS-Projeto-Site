@@ -14,10 +14,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- JetBrains Mono: fonte monoespaçada do cabeçalho (setas dos botões) -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Sora:wght@300;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Sora:wght@500;600;700&amp;display=swap" rel="stylesheet">
 
   <!-- Estilos do site -->
-  <link rel="stylesheet" href="styles.css?v=20261211">
+  <link rel="stylesheet" href="styles.css?v=20261211b">
 
   <!-- Agaessi: assistente virtual (chat) -->
   <link rel="stylesheet" href="agaessi.css?v=20261209">
@@ -551,33 +551,40 @@
 
 
 
-  <!-- ==================== 1. QUEM SOMOS ====================
-       Layout da página 2 da "Apresentação HSS" (PDF), nas cores do site.
-       Estilos: seção 24 do styles.css.
-       Foto: recortada do próprio PDF; o recorte em seta é feito no CSS. -->
-  <section id="quem-somos" class="qs-intro" aria-labelledby="qs-titulo">
+  <!-- ==================== QUEM SOMOS ====================
+       Conteúdo da página 2 da "Apresentação HSS" (PDF), nas cores do site.
+       Um único <section id="quem-somos"> com três partes, para o menu
+       marcar "Quem Somos" em toda a seção. Estilos: seção 24 do styles.css.
+         1. Texto | foto (recortada do PDF; recorte em seta no CSS)
+         2. Faixa de números
+         3. Nossos diferenciais -->
+  <section id="quem-somos" class="quem-somos" aria-labelledby="qs-titulo">
+
+  <!-- 1. Quem Somos -->
+  <div class="qs-intro">
     <div class="container qs-intro__grade">
       <div class="qs-intro__texto qs-anima">
-        <h2 class="qs-titulo" id="qs-titulo">
-          <span class="qs-titulo__fino">Quem</span>
-          <span class="qs-titulo__forte">Somos</span>
-        </h2>
+        <div class="titulo-bloco">
+          <span class="sobretitulo">Sobre a HSS</span>
+          <h2 class="titulo-secao titulo-secao--medio" id="qs-titulo">Quem Somos</h2>
+        </div>
         <p class="qs-intro__paragrafo">Somos uma empresa de tecnologia situada em Santos/SP, especializada em automação residencial e empresarial, sonorização premium, cabeamento estruturado, CFTV e tecnologia.</p>
         <p class="qs-intro__paragrafo">Executamos projetos tecnológicos com eficiência e competitividade.</p>
       </div>
 
       <figure class="qs-intro__imagem qs-anima">
         <img loading="lazy" decoding="async" src="img/quem-somos-predios.jpg" width="535" height="600" alt="Prédios ao pôr do sol com linhas de luz conectando os pontos entre eles">
+        <!-- Contorno cobre na ponta da seta: mesmos pontos do clip-path da foto -->
+        <svg class="qs-intro__contorno" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polyline points="50.5,0 7.5,54 55,100"/></svg>
       </figure>
     </div>
-  </section>
+  </div>
 
-
-  <!-- ==================== 2. NÚMEROS ====================
+  <!-- 2. Números
        O número final já está no HTML (funciona sem JavaScript).
        O script "QUEM SOMOS" (fim do arquivo) zera e conta até ele quando a faixa aparece.
        Leitores de tela leem só o texto do .qs-sr (sem a contagem). -->
-  <section class="qs-numeros" aria-label="A HSS em números">
+  <div class="qs-numeros" role="group" aria-label="A HSS em números">
     <div class="container qs-numeros__grade">
 
       <div class="qs-numero">
@@ -602,24 +609,15 @@
       </div>
 
     </div>
-  </section>
+  </div>
 
-
-  <!-- ==================== 3. NOSSOS DIFERENCIAIS ==================== -->
-  <section class="qs-diferenciais" aria-labelledby="qs-diferenciais-titulo">
-    <!-- Linhas de circuito no canto (decorativas, como no PDF) -->
-    <svg class="qs-circuito" viewBox="0 0 340 90" aria-hidden="true" focusable="false">
-      <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
-        <path d="M190 6h150M130 26h80l20-20M100 46h130l40-40M60 66h70l20 20h190M150 46h190"/>
-      </g>
-      <g fill="currentColor"><circle cx="190" cy="6" r="3.5"/><circle cx="130" cy="26" r="3.5"/><circle cx="100" cy="46" r="3.5"/><circle cx="60" cy="66" r="3.5"/><circle cx="330" cy="46" r="3.5"/></g>
-    </svg>
-
+  <!-- 3. Nossos diferenciais -->
+  <div class="qs-diferenciais">
     <div class="container qs-diferenciais__conteudo">
-      <h2 class="qs-titulo qs-titulo--secao" id="qs-diferenciais-titulo">
-        <span class="qs-titulo__fino">Nossos</span>
-        <span class="qs-titulo__forte">Diferenciais</span>
-      </h2>
+      <div class="titulo-bloco">
+        <span class="sobretitulo">Por que a HSS</span>
+        <h3 class="titulo-secao titulo-secao--medio">Nossos diferenciais</h3>
+      </div>
 
       <ul class="qs-diferenciais__grade">
         <li class="qs-diferencial qs-anima">
@@ -640,6 +638,8 @@
         </li>
       </ul>
     </div>
+  </div>
+
   </section>
 
 
