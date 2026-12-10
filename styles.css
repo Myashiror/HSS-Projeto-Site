@@ -152,13 +152,26 @@ section { scroll-margin-top: 100px; }
    4. TIPOGRAFIA
    ========================================================================== */
 
-/* Texto pequeno em maiúsculas acima dos títulos (ex.: "SOLUÇÕES") */
+/* Texto pequeno em maiúsculas acima dos títulos (ex.: "SOLUÇÕES").
+   O traço cobre antes do texto é a mesma marca do título da página
+   Quem Somos: padroniza os títulos das abas Automação, TI e Quem Somos. */
 .sobretitulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: .12em;
   text-transform: uppercase;
   color: var(--cor-destaque);
+}
+.sobretitulo::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 28px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
 }
 .sobretitulo--neutro { color: var(--cor-texto-apagado); }
 
@@ -184,7 +197,9 @@ section { scroll-margin-top: 100px; }
   font-weight: 700;
   letter-spacing: -.015em;
 }
-.titulo-secao--medio { font-size: 46px; line-height: 1.08; }
+/* Padronização: todos os títulos de seção têm o mesmo tamanho (44px).
+   --medio fica igual ao padrão; --grande só na faixa do Projeto executivo. */
+.titulo-secao--medio { font-size: 44px; line-height: 1.1; }
 .titulo-secao--grande { font-size: 52px; line-height: 1.05; }
 
 /* Cabeçalho de seção com título à esquerda e texto à direita */
@@ -767,8 +782,7 @@ section { scroll-margin-top: 100px; }
 
 /* Página não rola por trás do painel aberto */
 body.menu-aberto { overflow: hidden; }
-/* Com o menu aberto, o WhatsApp flutuante sai da frente (o painel já tem o seu botão de WhatsApp) */
-body.menu-aberto .whatsapp-flutuante,
+/* Com o menu aberto, os botões flutuantes saem da frente (o painel já tem o seu botão de WhatsApp) */
 body.menu-aberto .cabecalho--rolado .cabecalho__redes { display: none; }
 
 
@@ -1654,30 +1668,8 @@ body.menu-aberto .cabecalho--rolado .cabecalho__redes { display: none; }
 
 
 /* ==========================================================================
-   20. WHATSAPP FLUTUANTE (botão verde no canto inferior direito)
+   20. INSTAGRAM + WHATSAPP FLUTUANTES (canto inferior direito)
    ========================================================================== */
-.whatsapp-flutuante {
-  position: fixed;
-  right: 24px;
-  bottom: 24px;
-  z-index: 50;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 60px;
-  height: 60px;
-  border-radius: 999px;
-  background: var(--cor-whatsapp);
-  color: var(--cor-whatsapp-icone);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
-  transition: transform .2s ease;
-}
-.whatsapp-flutuante:hover {
-  transform: translateY(-3px);   /* sobe um pouco com o mouse em cima */
-  color: var(--cor-whatsapp-icone);
-}
-.whatsapp-flutuante svg { width: 28px; height: 28px; }
-
 /* ---------- Redes do cabeçalho viram flutuantes ao rolar ----------
    Quando o script marca .cabecalho--rolado (rolou mais de 50px), o grupo
    Instagram + WhatsApp sai do cabeçalho e fica fixo no canto inferior
@@ -1717,37 +1709,82 @@ body.menu-aberto .cabecalho--rolado .cabecalho__redes { display: none; }
 
 
 /* ==========================================================================
-   21. TROCA DE PÁGINA (residencial ↔ corporativa)
-   As duas páginas estão no mesmo arquivo; só uma aparece por vez.
-   - Por padrão aparece a residencial.
-   - Se o endereço abrir direto numa âncora da corporativa (ex.: #corp-racks),
-     o :has() mostra a corporativa mesmo sem JavaScript.
-   - Ao clicar nos links, o script no fim do HTML adiciona a classe
-     "mostrar-corporativo" ou "mostrar-residencial" no <body>.
-     O !important garante que a escolha do clique vença a regra do :has().
+   21. PÁGINAS INTERNAS (cada aba é uma página: wifi/, ti/racks/...)
+   O cabeçalho e o rodapé vêm do js/partes.js.
    ========================================================================== */
-#pagina-corporativa { display: none; }
+/* A primeira seção desce a altura do cabeçalho fixo */
+.pagina-interna main > .secao:first-child {
+  padding-top: calc(72px + var(--altura-cabecalho));
+  border-top: 0;
+}
 
-body:has(#pagina-corporativa :target) #pagina-corporativa { display: block; }
-body:has(#pagina-corporativa :target) #pagina-residencial { display: none; }
-
-body.mostrar-corporativo #pagina-corporativa { display: block !important; }
-body.mostrar-corporativo #pagina-residencial { display: none !important; }
-body.mostrar-residencial #pagina-residencial { display: block !important; }
-body.mostrar-residencial #pagina-corporativa { display: none !important; }
+/* "Continue explorando": aba anterior | próxima aba, antes do rodapé */
+.continuar {
+  padding: 0 var(--espaco-lateral);
+  background: var(--cor-fundo);
+  border-top: 1px solid var(--cor-borda);
+}
+.continuar__conteudo {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 32px 0;
+}
+.continuar__link {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 18px 24px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 14px;
+  text-decoration: none;
+  color: var(--cor-branco);
+  transition: border-color .2s ease, background-color .2s ease, transform .2s ease;
+}
+.continuar__link--proximo { margin-left: auto; text-align: right; }
+.continuar__link:hover {
+  color: var(--cor-branco);
+  border-color: var(--cor-destaque);
+  background: rgba(228, 167, 115, .06);
+  transform: translateY(-2px);
+}
+.continuar__rotulo {
+  font-family: var(--fonte-mono);
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--cor-destaque);
+}
+.continuar__nome {
+  font-family: var(--fonte-titulo);
+  font-size: 20px;
+  font-weight: 600;
+}
+@media (max-width: 760px) {
+  .continuar__link { flex: 1 1 0; padding: 14px 16px; }
+  .continuar__nome { font-size: 17px; }
+}
 
 
 /* ==========================================================================
-   21b. TRANSIÇÃO ENTRE AS PÁGINAS (efeito "tecnológico")
-   O script da troca (fim do HTML) cria o elemento .troca e liga a classe
-   .troca--ativa por 900ms. Linha do tempo (% de 900ms):
+   21b. TRANSIÇÃO ENTRE AUTOMAÇÃO E TI CORPORATIVO (efeito "tecnológico")
+   O js/site.js cria o elemento .troca e liga a classe .troca--ativa.
+   Linha do tempo (% de 900ms):
      0–40%   painel escuro com grade entra varrendo a tela atrás de um feixe cobre
      40–60%  tela coberta: aparece "> TI CORPORATIVO" / "> AUTOMAÇÃO";
-             a página é trocada por trás (aos 380ms)
-     60–100% o painel sai varrendo, revelando a nova página
+             aos 380ms o navegador abre a outra página (.troca--pausada
+             segura a tela coberta até lá)
+     60–100% na página nova (.troca--chegada, criada pelo js/partes.js)
+             o painel sai varrendo, revelando o conteúdo
    .troca--esquerda espelha a varredura (voltando para a automação).
-   Mudou a duração? Atualize DURACAO e MOMENTO_DA_TROCA no script.
+   Mudou a duração? Atualize MOMENTO_DA_TROCA no js/site.js.
    ========================================================================== */
+.troca--pausada * { animation-play-state: paused !important; }
+.troca--chegada .troca__painel,
+.troca--chegada .troca__feixe,
+.troca--chegada .troca__rotulo,
+.troca--chegada .troca__barra { animation-delay: -.45s !important; }
 .troca {
   position: fixed;
   inset: 0;
@@ -2001,6 +2038,8 @@ body.mostrar-residencial #pagina-corporativa { display: none !important; }
   .menu > :nth-child(8)  { --i: 7; }
   .menu > :nth-child(9)  { --i: 8; }
   .menu > :nth-child(10) { --i: 9; }
+  .menu > :nth-child(11) { --i: 10; }
+  .menu > :nth-child(12) { --i: 11; }
 }
 
 /* Telas de até 760px (celulares) */
@@ -2127,9 +2166,18 @@ body.mostrar-residencial #pagina-corporativa { display: none !important; }
     box-shadow: 0 0 20px rgba(228, 167, 115, .45);
   }
 }
-/* Telas médias: botões mais próximos para caber na linha */
-@media (min-width: 1081px) and (max-width: 1200px) {
-  .menu--vidro { gap: 5px; }
+/* Tamanho fluido: fonte, espaçamento e distância entre os botões acompanham
+   a largura da tela, para logo + 10 itens + redes + perfil caberem numa
+   linha só de 1081px até telas grandes (antes o fim do cabeçalho saía da tela) */
+@media (min-width: 1081px) {
+  .cabecalho__conteudo { max-width: 1640px; column-gap: clamp(12px, 1.4vw, 24px); }
+  .menu--vidro { gap: clamp(3px, .45vw - 1px, 8px); }
+  .menu--vidro .menu__link {
+    padding: 10px clamp(6px, 1.1vw - 5px, 18px);
+    font-size: clamp(12px, .4vw + 7.6px, 15px);
+  }
+  .cabecalho__acoes { gap: 8px; }
+  .cabecalho__redes { gap: 8px; }
 }
 
 

@@ -239,7 +239,7 @@
       // ("funciona" ficou de fora: "meu PC não funciona" não é pergunta de horário)
       palavras: ['horário', 'funcionamento', 'aberto', 'abre', 'fecha', 'sábado', 'domingo',
                  'expediente', 'que horas', 'feriado'],
-      resposta: 'Atendemos de segunda a sexta, das 08h00 às 18h00.'
+      resposta: 'Atendemos de segunda a sexta, das 8h às 18h.'
     },
 
     // 9. Contato (mostra telefone e e-mail clicáveis)
@@ -272,7 +272,7 @@
                  'Clique no botão abaixo para falar com um atendente pelo WhatsApp:';
         }
         return 'No momento estamos fora do horário de atendimento ' +
-               '(segunda a sexta, das 08h00 às 18h00) 🌙\n\n' +
+               '(segunda a sexta, das 8h às 18h) 🌙\n\n' +
                'Mas você pode deixar a sua mensagem no WhatsApp: a nossa equipe ' +
                'responde no próximo dia útil.';
       },

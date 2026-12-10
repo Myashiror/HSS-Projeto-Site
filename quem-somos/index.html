@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quem Somos | HSS Tecnologia Integrada</title>
+  <meta name="description" content="Conheça a HSS, empresa de Santos/SP especializada em automação residencial e empresarial, sonorização, cabeamento estruturado e CFTV.">
+  <meta name="theme-color" content="#1C1E21">
+
+  <!-- Fontes do Google: as mesmas do site + Sora 300 e 800 (título fino / extra bold desta página) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Sora:wght@300;500;600;700;800&amp;display=swap" rel="stylesheet">
+
+  <!-- Estilos do site (cabeçalho, rodapé, componentes) + estilos só desta página -->
+  <link rel="stylesheet" href="../styles.css?v=20261211">
+  <link rel="stylesheet" href="quem-somos.css?v=20261211">
+
+  <!-- Agaessi: assistente virtual (chat) -->
+  <link rel="stylesheet" href="../agaessi.css?v=20261209">
+</head>
+<body class="pagina-quem-somos" data-area="ambas" data-pagina="quem-somos">
+
+<!--
+  PÁGINA "QUEM SOMOS" (URL /quem-somos)
+  =====================================
+  - Cabeçalho e rodapé: js/partes.js (os mesmos de todas as páginas)
+  - Comportamento do cabeçalho: js/site.js
+  - Componentes: styles.css | visual próprio: quem-somos.css
+  - Contagem dos números e entrada suave dos blocos: quem-somos.js
+-->
+
+<!-- Cabeçalho (o mesmo em todas as páginas): js/partes.js
+     O menu é o da última área visitada (Automação ou TI Corporativo). -->
+<script src="../js/partes.js?v=20261211"></script>
+
+  <main>
+
+    <!-- ==================== 1. QUEM SOMOS ====================
+         Layout da página 2 da "Apresentação HSS" (PDF), nas cores do site.
+         Foto: recortada do próprio PDF; o recorte em seta é feito no CSS. -->
+    <section id="quem-somos" class="qs-intro" aria-labelledby="qs-titulo">
+      <div class="container qs-intro__grade">
+        <div class="qs-intro__texto qs-anima">
+          <h1 class="qs-titulo" id="qs-titulo">
+            <span class="qs-titulo__fino">Quem</span>
+            <span class="qs-titulo__forte">Somos</span>
+          </h1>
+          <p class="qs-intro__paragrafo">Somos uma empresa de tecnologia situada em Santos/SP, especializada em automação residencial e empresarial, sonorização premium, cabeamento estruturado, CFTV e tecnologia.</p>
+          <p class="qs-intro__paragrafo">Executamos projetos tecnológicos com eficiência e competitividade.</p>
+        </div>
+
+        <figure class="qs-intro__imagem qs-anima">
+          <img src="../img/quem-somos-predios.jpg" width="535" height="600" alt="Prédios ao pôr do sol com linhas de luz conectando os pontos entre eles">
+        </figure>
+      </div>
+    </section>
+
+
+    <!-- ==================== 2. NÚMEROS ====================
+         O número final já está no HTML (funciona sem JavaScript).
+         O quem-somos.js zera e conta até ele quando a faixa aparece.
+         Leitores de tela leem só o texto do .qs-sr (sem a contagem). -->
+    <section class="qs-numeros" aria-label="A HSS em números">
+      <div class="container qs-numeros__grade">
+
+        <div class="qs-numero">
+          <svg class="qs-numero__icone" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path><path d="M9 15.5l2 2 4-4"></path></svg>
+          <span class="qs-numero__linha" aria-hidden="true"></span>
+          <div class="qs-numero__texto">
+            <p class="qs-numero__valor" aria-hidden="true"><span class="qs-numero__mais">+ de</span> <span class="qs-contador" data-alvo="900">900</span></p>
+            <p class="qs-numero__rotulo" aria-hidden="true">Projetos entregues</p>
+            <p class="qs-sr">Mais de 900 projetos entregues</p>
+          </div>
+        </div>
+
+        <span class="qs-numeros__divisor" aria-hidden="true"></span>
+
+        <div class="qs-numero">
+          <svg class="qs-numero__icone" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.5" r="2.8"></circle><circle cx="5.5" cy="9.5" r="2.3"></circle><circle cx="18.5" cy="9.5" r="2.3"></circle><path d="M7 19.5a5 5 0 0 1 10 0z"></path><path d="M1.5 19.5a4 4 0 0 1 5.6-3.6M22.5 19.5a4 4 0 0 0-5.6-3.6"></path></svg>
+          <div class="qs-numero__texto">
+            <p class="qs-numero__valor" aria-hidden="true"><span class="qs-numero__mais">+ de</span> <span class="qs-contador" data-alvo="400">400</span></p>
+            <p class="qs-numero__rotulo" aria-hidden="true">Clientes satisfeitos</p>
+            <p class="qs-sr">Mais de 400 clientes satisfeitos</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==================== 3. NOSSOS DIFERENCIAIS ==================== -->
+    <section class="qs-diferenciais" aria-labelledby="qs-diferenciais-titulo">
+      <!-- Linhas de circuito no canto (decorativas, como no PDF) -->
+      <svg class="qs-circuito" viewBox="0 0 340 90" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+          <path d="M190 6h150M130 26h80l20-20M100 46h130l40-40M60 66h70l20 20h190M150 46h190"/>
+        </g>
+        <g fill="currentColor"><circle cx="190" cy="6" r="3.5"/><circle cx="130" cy="26" r="3.5"/><circle cx="100" cy="46" r="3.5"/><circle cx="60" cy="66" r="3.5"/><circle cx="330" cy="46" r="3.5"/></g>
+      </svg>
+
+      <div class="container qs-diferenciais__conteudo">
+        <h2 class="qs-titulo qs-titulo--secao" id="qs-diferenciais-titulo">
+          <span class="qs-titulo__fino">Nossos</span>
+          <span class="qs-titulo__forte">Diferenciais</span>
+        </h2>
+
+        <ul class="qs-diferenciais__grade">
+          <li class="qs-diferencial qs-anima">
+            <span class="qs-hexagono" aria-hidden="true"><svg class="qs-hexagono__forma" viewBox="0 0 80 92"><polygon points="40,3 77,24.5 77,67.5 40,89 3,67.5 3,24.5"/></svg><svg class="qs-hexagono__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></span>
+            <p class="qs-diferencial__texto"><strong>Profissionais especializados,</strong> com ampla experiência na execução de projetos.</p>
+          </li>
+          <li class="qs-diferencial qs-anima">
+            <span class="qs-hexagono" aria-hidden="true"><svg class="qs-hexagono__forma" viewBox="0 0 80 92"><polygon points="40,3 77,24.5 77,67.5 40,89 3,67.5 3,24.5"/></svg><svg class="qs-hexagono__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.8A8 8 0 1 1 21 12z"></path><path d="M9 10.5h6M9 13.5h4"></path></svg></span>
+            <p class="qs-diferencial__texto"><strong>Nossa comunicação é assertiva,</strong> resolutiva e transparente. Estamos aqui para criar soluções.</p>
+          </li>
+          <li class="qs-diferencial qs-anima">
+            <span class="qs-hexagono" aria-hidden="true"><svg class="qs-hexagono__forma" viewBox="0 0 80 92"><polygon points="40,3 77,24.5 77,67.5 40,89 3,67.5 3,24.5"/></svg><svg class="qs-hexagono__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.5 2"></path></svg></span>
+            <p class="qs-diferencial__texto"><strong>Prazo para nós é regra.</strong> Entregamos nossos projetos na data estipulada.</p>
+          </li>
+          <li class="qs-diferencial qs-anima">
+            <span class="qs-hexagono" aria-hidden="true"><svg class="qs-hexagono__forma" viewBox="0 0 80 92"><polygon points="40,3 77,24.5 77,67.5 40,89 3,67.5 3,24.5"/></svg><svg class="qs-hexagono__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg></span>
+            <p class="qs-diferencial__texto"><strong>Executamos o projeto com qualidade,</strong> buscando sempre superar expectativas.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+<!-- Rodapé: js/partes.js -->
+<script>HSS.rodape();</script>
+
+<script src="../js/site.js?v=20261211" defer></script>
+<script src="quem-somos.js?v=20261211" defer></script>
+<script src="../agaessi.js?v=20261210" defer></script>
+</body>
+</html>
