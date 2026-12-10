@@ -3,55 +3,154 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Nome da guia: padrão "Página | HSS Tecnologia Integrada".
+       Ao trocar para a página corporativa, o script da troca muda para
+       "TI Corporativo | HSS Tecnologia Integrada". -->
   <title>Automação Inteligente | HSS Tecnologia Integrada</title>
   <meta name="description" content="Automação residencial e empresarial, Wi-Fi de alta performance, cabeamento estruturado, painéis de LED e suporte de TI em Santos/SP.">
   <meta name="theme-color" content="#1C1E21">
 
-  <!-- Endereços antigos (index.html#wifi, #corp-racks...) levam à nova página -->
-  <script>
-    (function (h) {
-      var m = { 'automacao':'automacao/', 'wifi':'wifi/', 'cabeamento':'cabeamento/', 'obras':'projetos/', 'led':'paineis-de-led/', 'arquitetos':'arquitetos/', 'duvidas':'duvidas/', 'contato':'contato/', 'corporativo':'ti/', 'corp-solucoes':'ti/solucoes/', 'corp-racks':'ti/racks/', 'corp-contrato':'ti/contrato/', 'corp-etapas':'ti/como-trabalhamos/', 'corp-contato':'ti/contato/' };
-      if (m[h]) location.replace(m[h] + (location.protocol === 'file:' ? 'index.html' : ''));
-    })(location.hash.slice(1));
-  </script>
+  <!-- Fontes do Google: Inter (textos) e Sora (títulos) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- JetBrains Mono: fonte monoespaçada do cabeçalho (setas dos botões) -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Sora:wght@500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261211">
+
+  <!-- Estilos do site -->
+  <link rel="stylesheet" href="styles.css?v=20261210f">
+
+  <!-- Agaessi: assistente virtual (chat) -->
   <link rel="stylesheet" href="agaessi.css?v=20261209">
 </head>
-<body data-area="automacao" data-pagina="inicio">
+<body>
 
-<!-- Cabeçalho (o mesmo em todas as páginas): js/partes.js -->
-<script src="js/partes.js?v=20261211"></script>
+<!--
+  ESTRUTURA DO ARQUIVO
+  ====================
+  Este arquivo contém DUAS páginas; só uma aparece por vez:
+    1. #pagina-residencial  → site principal (automação residencial)
+    2. #pagina-corporativa  → soluções de TI para empresas
+  A troca entre elas é feita pelo script no fim do arquivo
+  e pelas regras da seção 21 do styles.css.
 
-<main>
+  Imagens: pasta img/
+-->
 
+
+<!-- ######################################################################
+     PÁGINA 1 — RESIDENCIAL
+     ###################################################################### -->
+<div id="pagina-residencial">
+
+  <!-- ==================== CABEÇALHO (fixo no topo) ====================
+       1. Barra principal: logo | menu em cápsula | Instagram + WhatsApp + hambúrguer
+       2. Linha de varredura (feixe cobre passando na borda de baixo)
+       O comportamento (rolagem, indicador, painel do celular) está no
+       script "CABEÇALHO" no fim deste arquivo. -->
+  <header class="cabecalho">
+
+
+    <div class="container cabecalho__conteudo">
+
+      <!-- Logo: volta para o início -->
+      <a class="cabecalho__logo" href="#inicio">
+        <img class="cabecalho__logo-img" src="img/logo-hss.png" alt="HSS Tecnologia Integrada">
+      </a>
+
+      <!-- Menu: cada link rola até a seção com o mesmo id.
+           No celular este mesmo <nav> vira o painel de tela cheia. -->
+      <nav class="menu menu--vidro" id="menu-residencial" aria-label="Principal">
+        <a class="menu__link" href="#automacao"><span class="menu__nome">Automação</span></a>
+        <a class="menu__link" href="#wifi"><span class="menu__nome">Wi-Fi</span></a>
+        <a class="menu__link" href="#cabeamento"><span class="menu__nome">Cabeamento</span></a>
+        <a class="menu__link" href="#obras"><span class="menu__nome">Projetos</span></a>
+        <a class="menu__link" href="#led"><span class="menu__nome">Painéis de LED</span></a>
+        <a class="menu__link" href="#arquitetos"><span class="menu__nome">Arquitetos</span></a>
+        <a class="menu__link" href="#duvidas"><span class="menu__nome">Dúvidas</span></a>
+        <!-- Página separada: quem-somos/index.html (URL /quem-somos) -->
+        <a class="menu__link" href="quem-somos/index.html"><span class="menu__nome">Quem Somos</span></a>
+        <a class="menu__link" href="#contato"><span class="menu__nome">Contato</span></a>
+        <!-- Troca para a página de TI corporativo (fica à direita: seta →) -->
+        <a class="menu__link menu__link--trocar menu__link--trocar-dir" href="#corporativo"><span class="menu__nome">TI Corporativo</span><span class="menu__num" aria-hidden="true">→</span></a>
+        <!-- Só aparece no painel do celular, fixo no fim -->
+        <a class="menu__whatsapp" href="https://wa.me/551333947707">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"></path><path d="M9.2 9.3c.3 2.3 2.2 4.3 4.6 4.8l1.1-1.1 1.8.8-.4 1.6c-3.6.4-7.6-3.4-7.3-7.2l1.6-.4.8 1.8z"></path></svg>
+          WhatsApp (13) 3394-7707 <span class="seta" aria-hidden="true">↗</span>
+        </a>
+        <!-- Chip que desliza atrás do item com o mouse / item ativo -->
+        <span class="menu__indicador" aria-hidden="true"></span>
+      </nav>
+
+      <!-- Instagram + WhatsApp + botão do menu (este só aparece em telas menores) -->
+      <div class="cabecalho__acoes">
+        <!-- Redes: só o ícone de cada app, nas cores de cada um.
+             No topo da página ficam aqui no cabeçalho; ao rolar para baixo
+             (classe cabecalho--rolado) saem do cabeçalho e viram botões
+             flutuantes no canto inferior direito (seção 20 do styles.css). -->
+        <div class="cabecalho__redes">
+          <a class="rede-botao rede-botao--instagram" href="https://www.instagram.com/hssoficial" aria-label="Instagram da HSS (@hssoficial)" title="Instagram @hssoficial">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"></circle></svg>
+          </a>
+          <a class="rede-botao rede-botao--whatsapp" href="https://wa.me/551333947707" aria-label="Falar com a HSS pelo WhatsApp (13) 3394-7707" title="WhatsApp (13) 3394-7707">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"></path></svg>
+          </a>
+        </div>
+        <!-- Perfil: abre um menu com "Solicitar orçamento" e "Área restrita"
+             (comportamento no script "PERFIL" no fim do arquivo) -->
+        <div class="perfil">
+          <button class="perfil__botao" type="button" aria-label="Opções do cliente" aria-haspopup="true" aria-expanded="false" aria-controls="perfil-opcoes-residencial">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
+          </button>
+          <div class="perfil__opcoes" id="perfil-opcoes-residencial" hidden>
+            <a class="perfil__opcao" href="#contato">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6"></path><path d="M8 13h8M8 17h5"></path></svg>
+              Solicitar orçamento
+            </a>
+            <a class="perfil__opcao" href="http://suporte.hardsystemsantos.com.br/glpi/" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+              Área restrita
+            </a>
+          </div>
+        </div>
+        <button class="cabecalho__hamburguer" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-residencial">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+    </div>
+
+    <div class="cabecalho__scan" aria-hidden="true"></div>
+  </header>
+
+
+  <!-- ==================== HERO (primeira dobra) ==================== -->
   <section id="inicio" class="hero hero--residencial">
     <div class="container">
       <div class="hero__texto">
 
         <!-- Chips para alternar entre residencial e corporativo -->
         <div class="grupo-chips">
-          <a class="chip chip--ativo" href="index.html">Automação inteligente</a>
-          <a class="chip" href="ti/index.html">TI Corporativo</a>
+          <a class="chip chip--ativo" href="#inicio">Automação inteligente</a>
+          <a class="chip" href="#corporativo">TI Corporativo</a>
         </div>
 
         <h1 class="hero__titulo">Sua casa inteira em um só toque ou comando.</h1>
         <p class="hero__descricao">Luz, clima, cortinas, som, segurança e muito mais, integrados para se adaptar à sua rotina e deixar o dia a dia mais simples, confortável e seguro.</p>
 
         <div class="grupo-botoes">
-          <a class="btn btn-sec" href="automacao/index.html">Conhecer as soluções</a>
+          <a class="btn btn-sec" href="#automacao">Conhecer as soluções</a>
         </div>
 
       </div>
     </div>
   </section>
 
+
+  <!-- ==================== ESPECIALIDADES (4 atalhos) ==================== -->
   <section class="especialidades" aria-label="Nossas especialidades">
     <div class="container especialidades__grade">
 
-      <a class="especialidade" href="automacao/index.html">
+      <a class="especialidade" href="#automacao">
         <div class="icone-caixa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E4A773" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5M5 9v11h14V9M10 20v-6h4v6"></path></svg></div>
         <div class="pilha-texto">
           <strong class="especialidade__titulo">Automação residencial</strong>
@@ -60,7 +159,7 @@
         </div>
       </a>
 
-      <a class="especialidade" href="wifi/index.html">
+      <a class="especialidade" href="#wifi">
         <div class="icone-caixa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E4A773" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"></path></svg></div>
         <div class="pilha-texto">
           <strong class="especialidade__titulo">Wi-Fi de alta performance</strong>
@@ -69,7 +168,7 @@
         </div>
       </a>
 
-      <a class="especialidade" href="cabeamento/index.html">
+      <a class="especialidade" href="#cabeamento">
         <div class="icone-caixa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E4A773" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01"></path></svg></div>
         <div class="pilha-texto">
           <strong class="especialidade__titulo">Cabeamento estruturado</strong>
@@ -78,7 +177,7 @@
         </div>
       </a>
 
-      <a class="especialidade" href="paineis-de-led/index.html">
+      <a class="especialidade" href="#led">
         <div class="icone-caixa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E4A773" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h20v13H2zM8 21h8M12 17v4"></path></svg></div>
         <div class="pilha-texto">
           <strong class="especialidade__titulo">Painéis de LED</strong>
@@ -90,6 +189,270 @@
     </div>
   </section>
 
+
+  <!-- ==================== AUTOMAÇÃO (cards de soluções) ==================== -->
+  <section id="automacao" class="secao">
+    <div class="container layout-coluna layout-coluna--medio">
+
+      <div class="cabecalho-secao">
+        <div class="titulo-bloco">
+          <span class="sobretitulo">Soluções</span>
+          <h2 class="titulo-secao titulo-secao--medio">Cada ambiente do seu jeito.</h2>
+        </div>
+        <p class="cabecalho-secao__descricao">Cenas para cada momento do dia, no teclado da parede, no celular ou por voz. Nada de cinco apps diferentes.</p>
+      </div>
+
+      <div class="grade-cards">
+
+        <div class="card">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E4A773" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path></svg>
+          <h3 class="card__titulo">Iluminação</h3>
+          <p class="card__texto">Cenas para jantar, cinema e chegada em casa, com dimerização e horários.</p>
+        </div>
+
+        <div class="card">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E4A773" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path></svg>
+          <h3 class="card__titulo">Climatização</h3>
+          <p class="card__texto">Ar-condicionado ligado antes de você chegar e desligado quando a casa esvazia.</p>
+        </div>
+
+        <div class="card">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E4A773" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18M5 3v18M19 3v18M9 3v14M15 3v14"></path></svg>
+          <h3 class="card__titulo">Cortinas e persianas</h3>
+          <p class="card__texto">Motorizadas, integradas às cenas e ao horário do sol.</p>
+        </div>
+
+        <div class="card">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E4A773" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"></path></svg>
+          <h3 class="card__titulo">Som multiroom</h3>
+          <p class="card__texto">Música diferente em cada cômodo ou a mesma na casa toda, no celular ou no teclado.</p>
+        </div>
+
+        <div class="card">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E4A773" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h20v12H2zM7 20h10M12 16v4"></path></svg>
+          <h3 class="card__titulo">Home theater</h3>
+          <p class="card__texto">Sala de cinema com imagem e som de verdade, tudo ligado com um só controle.</p>
+        </div>
+
+        <div class="card">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E4A773" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          <h3 class="card__titulo">Segurança e acesso</h3>
+          <p class="card__texto">Câmeras, fechaduras digitais e alertas no celular.</p>
+        </div>
+
+        <div class="card">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E4A773" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h20v12H2zM8 3l4 4 4-4"></path></svg>
+          <h3 class="card__titulo">TV motorizada</h3>
+          <p class="card__texto">Flap no forro ou lift na marcenaria: a TV surge e some com um toque.</p>
+        </div>
+
+        <div class="card">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E4A773" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zM19 10v2a7 7 0 0 1-14 0v-2M12 19v3"></path></svg>
+          <h3 class="card__titulo">Controle por voz e app</h3>
+          <p class="card__texto">Alexa, Google e app próprio, além do teclado na parede.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== WI-FI (foto + 3 benefícios) ==================== -->
+  <section id="wifi" class="secao secao--alt">
+    <div class="container layout-coluna layout-coluna--amplo">
+
+      <div class="layout-lado-a-lado">
+        <img loading="lazy" decoding="async" class="foto-destaque wifi__foto" src="img/wifi-access-points.jpg" alt="Access points Ubiquiti UniFi em uma sala de estar">
+        <div class="coluna-texto coluna-texto--larga">
+          <span class="sobretitulo">Wi-Fi de alta performance</span>
+          <h2 class="titulo-secao titulo-secao--medio">Sinal forte do quintal à suíte. Sem repetidor, sem queda.</h2>
+          <p class="texto-lead">Roteador de operadora não foi feito para casa inteligente. Medimos o sinal, projetamos a cobertura em planta e instalamos access points profissionais, cabeados e gerenciados pela HSS.</p>
+        </div>
+      </div>
+
+      <div class="wifi__beneficios">
+
+        <div class="beneficio">
+          <span class="numero">01</span>
+          <div class="pilha-texto">
+            <h3 class="beneficio__titulo">Sem cair de um cômodo para outro</h3>
+            <p class="card__texto">Você anda pela casa em chamada de vídeo e o celular troca de ponto sem cair.</p>
+          </div>
+        </div>
+
+        <div class="beneficio">
+          <span class="numero">02</span>
+          <div class="pilha-texto">
+            <h3 class="beneficio__titulo">Equipamento profissional</h3>
+            <p class="card__texto">Access points Ubiquiti UniFi cabeados, discretos no teto. Nada de repetidor.</p>
+          </div>
+        </div>
+
+        <div class="beneficio">
+          <span class="numero">03</span>
+          <div class="pilha-texto">
+            <h3 class="beneficio__titulo">Monitoramento e suporte</h3>
+            <p class="card__texto">Rede acompanhada remotamente: vemos o problema antes de você reclamar.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== CABEAMENTO (linha do tempo + foto) ==================== -->
+  <section id="cabeamento" class="secao secao--borda">
+    <div class="container layout-lado-a-lado">
+
+      <div class="coluna-texto">
+        <span class="sobretitulo">Cabeamento estruturado</span>
+        <h2 class="titulo-secao">A base de tudo é o cabo certo, no lugar certo.</h2>
+        <p class="texto-lead">Projeto de pontos de rede, encaminhamento e rack organizado, com cada ponto identificado, certificado e documentado. Para residências, escritórios, condomínios e hotéis.</p>
+
+        <!-- Linha do tempo: o "trilho" é a linha vertical que liga os ícones -->
+        <div class="linha-tempo">
+          <div class="linha-tempo__trilho" aria-hidden="true"></div>
+
+          <div class="linha-tempo__item">
+            <div class="linha-tempo__icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E4A773" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"></path></svg></div>
+            <div class="linha-tempo__texto">
+              <strong class="linha-tempo__titulo">Pontos onde você precisa</strong>
+              <span class="texto-apoio">TV, computador, câmeras e access points, cada um com o seu ponto de rede.</span>
+            </div>
+          </div>
+
+          <div class="linha-tempo__item">
+            <div class="linha-tempo__icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E4A773" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-7 4 14 3-7h5"></path></svg></div>
+            <div class="linha-tempo__texto">
+              <strong class="linha-tempo__titulo">Infraestrutura limpa</strong>
+              <span class="texto-apoio">Cabos embutidos e bem encaminhados, sem nada aparente.</span>
+            </div>
+          </div>
+
+          <div class="linha-tempo__item">
+            <div class="linha-tempo__icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E4A773" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v18H4zM4 9h16M4 15h16M8 6h.01M8 12h.01M8 18h.01"></path></svg></div>
+            <div class="linha-tempo__texto">
+              <strong class="linha-tempo__titulo">Rack organizado</strong>
+              <span class="texto-apoio">Tudo centralizado, identificado e fácil de manter.</span>
+            </div>
+          </div>
+
+          <div class="linha-tempo__item">
+            <div class="linha-tempo__icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E4A773" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14M22 4L12 14.01l-3-3"></path></svg></div>
+            <div class="linha-tempo__texto">
+              <strong class="linha-tempo__titulo">Testado na entrega</strong>
+              <span class="texto-apoio">Cada ponto testado antes de entregarmos a obra.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <img loading="lazy" decoding="async" class="foto-destaque cabeamento__foto" src="img/cabeamento-cabos-cat6.jpg" alt="Cabos de rede Cat6 com os pares trançados expostos, rack ao fundo">
+
+    </div>
+  </section>
+
+
+  <!-- ==================== OBRAS (galeria de projetos) ==================== -->
+  <section id="obras" class="secao">
+    <div class="container layout-coluna">
+
+      <div class="cabecalho-secao">
+        <div class="titulo-bloco">
+          <span class="sobretitulo">Projetos HSS</span>
+          <h2 class="titulo-secao">Tecnologia que aparece só quando você quer.</h2>
+        </div>
+      </div>
+
+      <div class="galeria-obras">
+
+        <figure class="obra">
+          <img loading="lazy" decoding="async" class="obra__foto" src="img/obra-sala-keypad.jpg" alt="Sala com cenas e keypad">
+          <figcaption class="obra__legenda">
+            <strong class="obra__titulo">Sala com cenas e keypad</strong>
+            <span class="obra__tags">Iluminação · Climatização · Cortinas</span>
+          </figcaption>
+        </figure>
+
+        <figure class="obra">
+          <img loading="lazy" decoding="async" class="obra__foto" src="img/obra-tv-forro.jpg" alt="TV que desce do forro">
+          <figcaption class="obra__legenda">
+            <strong class="obra__titulo">TV que desce do forro</strong>
+            <span class="obra__tags">Telas motorizadas · Áudio e vídeo</span>
+          </figcaption>
+        </figure>
+
+        <figure class="obra">
+          <img loading="lazy" decoding="async" class="obra__foto" src="img/obra-lift-fechado.jpg" alt="Lift fechado: marcenaria limpa">
+          <figcaption class="obra__legenda">
+            <strong class="obra__titulo">Lift fechado: marcenaria limpa</strong>
+            <span class="obra__tags">Lift motorizado · TV escondida no móvel</span>
+          </figcaption>
+        </figure>
+
+        <figure class="obra">
+          <img loading="lazy" decoding="async" class="obra__foto" src="img/obra-lift-aberto.jpg" alt="Lift aberto: a TV aparece">
+          <figcaption class="obra__legenda">
+            <strong class="obra__titulo">Lift aberto: a TV aparece</strong>
+            <span class="obra__tags">Lift motorizado · Sobe com um toque</span>
+          </figcaption>
+        </figure>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== PAINÉIS DE LED (galeria 2 x 3) ==================== -->
+  <section id="led" class="secao secao--alt">
+    <div class="container layout-coluna layout-coluna--compacto">
+
+      <div class="led__topo">
+        <div class="titulo-bloco led__titulo">
+          <span class="sobretitulo">Sob medida para o seu projeto</span>
+          <h2 class="titulo-secao">Painéis de LED</h2>
+        </div>
+        <p class="led__descricao">Imagem nítida mesmo em dia de sol, sob medida para cada espaço. Em casa, na área da piscina, no espaço gourmet e no jardim. No comércio, em fachadas, vitrines, lojas e restaurantes, para chamar a atenção de quem passa. Painéis resistentes à chuva e à maresia, com projeto, estrutura e instalação pela HSS.</p>
+      </div>
+
+      <!-- --foco ajusta qual parte da foto aparece (horizontal vertical) -->
+      <div class="galeria-led">
+        <div class="galeria-led__linha">
+          <figure class="foto-legendada">
+            <img loading="lazy" decoding="async" class="foto-legendada__img" src="img/led-fachada.jpg" alt="Fachada com telão de LED da HSS exibindo automação residencial">
+            <figcaption class="etiqueta-foto">Fachada comercial</figcaption>
+          </figure>
+          <figure class="foto-legendada">
+            <img loading="lazy" decoding="async" class="foto-legendada__img" style="--foco: 50% 30%" src="img/led-piscina.jpg" alt="Telão de LED externo na área da piscina">
+            <figcaption class="etiqueta-foto">Área da piscina</figcaption>
+          </figure>
+          <figure class="foto-legendada">
+            <img loading="lazy" decoding="async" class="foto-legendada__img" style="--foco: 50% 55%" src="img/led-cobertura.jpg" alt="Telão de LED na área da piscina, refletido na água">
+            <figcaption class="etiqueta-foto">Cobertura</figcaption>
+          </figure>
+        </div>
+        <div class="galeria-led__linha">
+          <figure class="foto-legendada">
+            <img loading="lazy" decoding="async" class="foto-legendada__img" src="img/led-sala-reuniao.jpg" alt="Telão de LED em sala de reunião corporativa">
+            <figcaption class="etiqueta-foto">Sala de reunião</figcaption>
+          </figure>
+          <figure class="foto-legendada">
+            <img loading="lazy" decoding="async" class="foto-legendada__img" src="img/led-loja.jpg" alt="Telão de LED em loja">
+            <figcaption class="etiqueta-foto">Loja</figcaption>
+          </figure>
+          <figure class="foto-legendada">
+            <img loading="lazy" decoding="async" class="foto-legendada__img" src="img/led-instalacao.jpg" alt="Técnico da HSS diante de um telão de LED instalado">
+            <figcaption class="etiqueta-foto">Instalação HSS</figcaption>
+          </figure>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ==================== PROJETO EXECUTIVO (faixa com imagem de fundo) ==================== -->
   <section class="projeto-executivo" aria-label="Projeto executivo HSS">
     <div class="container projeto-executivo__conteudo">
       <div class="projeto-executivo__texto">
@@ -101,6 +464,30 @@
     </div>
   </section>
 
+
+  <!-- ==================== ARQUITETOS (parcerias) ==================== -->
+  <section id="arquitetos" class="secao secao--borda">
+    <div class="container layout-lado-a-lado">
+
+      <div class="coluna-texto coluna-texto--larga">
+        <span class="sobretitulo">Para arquitetos e construtoras</span>
+        <h2 class="titulo-secao">A tecnologia que respeita o seu projeto.</h2>
+        <p class="texto-lead">Trabalhamos junto com o seu escritório: seguimos o seu projeto de arquitetura, resolvemos toda a parte de tecnologia e acompanhamos a obra. Você mantém o controle do projeto, e o seu cliente recebe tudo funcionando.</p>
+        <ul class="lista-check">
+          <li class="lista-check__item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E4A773" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>Projeto executivo em planta, no padrão da sua obra</li>
+          <li class="lista-check__item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E4A773" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>Visitas técnicas nas etapas de infraestrutura</li>
+          <li class="lista-check__item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E4A773" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>Um único fornecedor para rede, automação e segurança</li>
+        </ul>
+        <a class="btn btn-pri arquitetos__botao" href="https://wa.me/551333947707">Quero ser parceiro HSS</a>
+      </div>
+
+      <img loading="lazy" decoding="async" class="foto-destaque arquitetos__foto" src="img/arquitetos-celular-piscina.jpg" alt="Controle da automação pelo celular, à beira da piscina">
+
+    </div>
+  </section>
+
+
+  <!-- ==================== MARCAS ==================== -->
   <section class="marcas" aria-label="Marcas">
     <div class="container marcas__conteudo">
       <span class="sobretitulo sobretitulo--neutro">Tecnologias que instalamos</span>
@@ -119,12 +506,1010 @@
     </div>
   </section>
 
-</main>
 
-<!-- "Continue explorando" + rodapé: js/partes.js -->
-<script>HSS.rodape();</script>
+  <!-- ==================== DÚVIDAS (FAQ) ==================== -->
+  <!-- Cada <details> abre/fecha ao clicar na pergunta, sem JavaScript -->
+  <section id="duvidas" class="secao secao--alt">
+    <div class="container container--estreito layout-coluna layout-coluna--compacto">
 
-<script src="js/site.js?v=20261211" defer></script>
+      <div class="titulo-bloco titulo-bloco--centro">
+        <span class="sobretitulo">Dúvidas frequentes</span>
+        <h2 class="titulo-secao">Perguntas que todo cliente faz.</h2>
+      </div>
+
+      <div class="faq-lista">
+
+        <details class="faq">
+          <summary class="faq__pergunta">Por que a automação cabeada precisa ser prevista na obra?<span class="faq__icone" aria-hidden="true">+</span></summary>
+          <p class="faq__resposta">Porque os cabos saem de cada ponto da casa até o quadro de automação, por dentro das paredes e do forro. Por isso ela entra no projeto antes da infraestrutura elétrica, enquanto as paredes ainda estão abertas. Depois do reboco, fica caro e trabalhoso.</p>
+        </details>
+
+        <details class="faq">
+          <summary class="faq__pergunta">Dá para automatizar uma casa que já está pronta?<span class="faq__icone" aria-hidden="true">+</span></summary>
+          <p class="faq__resposta">Sim, com automação sem fio ou aproveitando a infraestrutura que já existe, com o mínimo de obra.</p>
+        </details>
+
+        <details class="faq">
+          <summary class="faq__pergunta">Se a internet cair, a automação para?<span class="faq__icone" aria-hidden="true">+</span></summary>
+          <p class="faq__resposta">Não. Cenas, teclados e rotinas funcionam na rede local. A internet é usada só para o acesso remoto pelo celular.</p>
+        </details>
+
+        <details class="faq">
+          <summary class="faq__pergunta">Posso começar por um ambiente e ampliar depois?<span class="faq__icone" aria-hidden="true">+</span></summary>
+          <p class="faq__resposta">Pode. O ideal é deixar a infraestrutura cabeada da casa toda pronta na obra e ir ativando os ambientes aos poucos.</p>
+        </details>
+
+        <details class="faq">
+          <summary class="faq__pergunta">Vocês dão suporte depois da entrega?<span class="faq__icone" aria-hidden="true">+</span></summary>
+          <p class="faq__resposta">Sim. Acompanhamos remotamente e atendemos ajustes e ampliações.</p>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== CONTATO (dados + formulário) ==================== -->
+  <!-- ATENÇÃO: o formulário ainda não envia os dados para lugar nenhum -->
+  <section id="contato" class="secao">
+    <div class="container layout-lado-a-lado layout-lado-a-lado--topo">
+
+      <div class="contato__info">
+        <span class="sobretitulo">Contato</span>
+        <h2 class="titulo-secao titulo-secao--medio">Vai construir ou reformar? Vamos conversar.</h2>
+        <p class="texto-lead">Conte o que você imagina para a sua casa. A gente mostra como chegar lá.</p>
+        <div class="contato__dados">
+          <span>(13) 3394-7707 · WhatsApp</span>
+          <a href="mailto:contato@hsstecnologia.com.br">contato@hsstecnologia.com.br</a>
+          <span>Av. Senador Pinheiro Machado, 30 – 65 · Vila Matias, Santos – SP</span>
+        </div>
+      </div>
+
+      <form class="formulario">
+        <label class="formulario__campo">Nome
+          <input class="formulario__entrada" type="text" name="nome">
+        </label>
+        <label class="formulario__campo">WhatsApp
+          <input class="formulario__entrada" type="tel" name="whatsapp">
+        </label>
+        <label class="formulario__campo">O que você precisa?
+          <select class="formulario__entrada" name="interesse">
+            <option>Automação residencial</option>
+            <option>Wi-Fi de alta performance</option>
+            <option>Cabeamento estruturado</option>
+            <option>Painéis de LED</option>
+            <option>Sou arquiteto(a) / construtora</option>
+          </select>
+        </label>
+        <button class="btn btn-pri formulario__enviar" type="submit">Quero ser atendido</button>
+      </form>
+
+    </div>
+  </section>
+
+
+  <!-- WhatsApp flutuante: removido desta página. Agora os botões de
+       Instagram e WhatsApp do cabeçalho viram flutuantes ao rolar a página. -->
+
+
+  <!-- ==================== RODAPÉ ====================
+       1. Faixa de chamada: texto | botão "Solicitar orçamento" (WhatsApp)
+       2. Quatro colunas: marca | serviços | contato | atendimento
+       3. Barra inferior: copyright | voltar ao topo
+       O ano do copyright é atualizado pelo script "RODAPÉ — ANO" no fim do arquivo. -->
+  <footer class="rodape">
+
+    <!-- 1. Faixa de chamada -->
+    <div class="rodape__chamada">
+      <div class="container rodape__chamada-conteudo">
+        <div class="rodape__chamada-texto">
+          <h2 class="rodape__chamada-titulo">Pronto para automatizar sua casa ou empresa?</h2>
+          <p class="rodape__chamada-subtitulo">Orçamento sem compromisso com nossa equipe.</p>
+        </div>
+        <!-- O texto depois de "?text=" é encodeURIComponent("Olá! Vim pelo site e gostaria de um orçamento.") -->
+        <a class="btn btn-pri rodape__chamada-botao" href="https://wa.me/551333947707?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"></path><path d="M9.2 9.3c.3 2.3 2.2 4.3 4.6 4.8l1.1-1.1 1.8.8-.4 1.6c-3.6.4-7.6-3.4-7.3-7.2l1.6-.4.8 1.8z"></path></svg>
+          Solicitar orçamento
+        </a>
+      </div>
+    </div>
+
+    <!-- 2. Quatro colunas -->
+    <div class="rodape__principal">
+      <div class="container rodape__colunas">
+
+        <!-- Marca -->
+        <div class="rodape__coluna rodape__marca">
+          <img loading="lazy" decoding="async" class="rodape__logo" src="img/logo-hss.png" alt="HSS Tecnologia Integrada">
+          <p class="rodape__descricao">Automação residencial, painéis de LED, Wi-Fi de alta performance e cabeamento estruturado.</p>
+          <div class="rodape__redes">
+            <a class="rodape__rede" href="https://www.instagram.com/hssoficial" target="_blank" rel="noopener" aria-label="Instagram da HSS (@hssoficial)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"></circle></svg>
+            </a>
+            <a class="rodape__rede" href="https://wa.me/551333947707" target="_blank" rel="noopener" aria-label="WhatsApp da HSS">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"></path><path d="M9.2 9.3c.3 2.3 2.2 4.3 4.6 4.8l1.1-1.1 1.8.8-.4 1.6c-3.6.4-7.6-3.4-7.3-7.2l1.6-.4.8 1.8z"></path></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Serviços (os links das soluções corporativas trocam de página pelo script) -->
+        <nav class="rodape__coluna" aria-label="Serviços">
+          <h2 class="rodape__titulo">Serviços</h2>
+          <ul class="rodape__lista">
+            <li><a class="rodape__link" href="#automacao">Automação residencial</a></li>
+            <li><a class="rodape__link" href="#corp-solucoes">Automação empresarial</a></li>
+            <li><a class="rodape__link" href="#led">Painéis de LED</a></li>
+            <li><a class="rodape__link" href="#wifi">Wi-Fi e redes</a></li>
+            <li><a class="rodape__link" href="#cabeamento">Cabeamento estruturado</a></li>
+            <li><a class="rodape__link" href="#corp-contrato">Suporte em TI</a></li>
+          </ul>
+        </nav>
+
+        <!-- Contato -->
+        <div class="rodape__coluna">
+          <h2 class="rodape__titulo">Contato</h2>
+          <address class="rodape__contato">
+            <a class="rodape__link" href="tel:+551333947707">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg>
+              <span class="rodape__link-texto">(13) 3394-7707</span>
+            </a>
+            <a class="rodape__link" href="mailto:contato@hsstecnologia.com.br">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>
+              <span class="rodape__link-texto">contato@hsstecnologia.com.br</span>
+            </a>
+            <a class="rodape__link" href="https://www.instagram.com/hssoficial" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"></circle></svg>
+              <span class="rodape__link-texto">@hssoficial</span>
+            </a>
+          </address>
+        </div>
+
+        <!-- Atendimento -->
+        <div class="rodape__coluna">
+          <h2 class="rodape__titulo">Atendimento</h2>
+          <p class="rodape__horario">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+            Seg. a sex., das 8h às 18h
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 3. Barra inferior -->
+    <div class="rodape__inferior">
+      <div class="container rodape__inferior-conteudo">
+        <p class="rodape__copyright">HSS Tecnologia Integrada © <span class="rodape__ano">2026</span>. Todos os direitos reservados.</p>
+        <a class="rodape__topo" href="#inicio">Voltar ao topo <span class="rodape__topo-seta" aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+
+  </footer>
+
+</div>
+<!-- FIM DA PÁGINA RESIDENCIAL -->
+
+
+
+<!-- ######################################################################
+     PÁGINA 2 — CORPORATIVA
+     ###################################################################### -->
+<div id="pagina-corporativa">
+
+  <!-- ==================== CABEÇALHO (fixo no topo) ==================== -->
+  <header class="cabecalho">
+
+
+    <div class="container cabecalho__conteudo">
+
+      <a class="cabecalho__logo" href="#inicio">
+        <img class="cabecalho__logo-img" src="img/logo-hss.png" alt="HSS Tecnologia Integrada">
+      </a>
+
+      <nav class="menu menu--vidro" id="menu-corporativo" aria-label="Projeto corporativo">
+        <!-- Troca para a página de automação (fica à esquerda: seta ←) -->
+        <a class="menu__link menu__link--trocar menu__link--trocar-esq" href="#inicio"><span class="menu__num" aria-hidden="true">←</span><span class="menu__nome">Automação</span></a>
+        <a class="menu__link" href="#corp-solucoes"><span class="menu__nome">Soluções</span></a>
+        <a class="menu__link" href="#corp-racks"><span class="menu__nome">Nossos racks</span></a>
+        <a class="menu__link" href="#corp-contrato"><span class="menu__nome">Contrato de TI</span></a>
+        <a class="menu__link" href="#corp-etapas"><span class="menu__nome">Como trabalhamos</span></a>
+        <a class="menu__link" href="quem-somos/index.html"><span class="menu__nome">Quem Somos</span></a>
+        <a class="menu__link" href="#corp-contato"><span class="menu__nome">Contato</span></a>
+        <a class="menu__whatsapp" href="http://suporte.hardsystemsantos.com.br/glpi/" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"></path><rect x="3" y="14" width="4" height="6" rx="1.5"></rect><rect x="17" y="14" width="4" height="6" rx="1.5"></rect></svg>
+          Já sou cliente: abrir chamado <span class="seta" aria-hidden="true">↗</span>
+        </a>
+        <span class="menu__indicador" aria-hidden="true"></span>
+      </nav>
+
+      <div class="cabecalho__acoes">
+        <!-- Redes: mesmo comportamento da página residencial (viram
+             flutuantes ao rolar; seção 20 do styles.css) -->
+        <div class="cabecalho__redes">
+          <a class="rede-botao rede-botao--instagram" href="https://www.instagram.com/hssoficial" aria-label="Instagram da HSS (@hssoficial)" title="Instagram @hssoficial">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"></circle></svg>
+          </a>
+          <a class="rede-botao rede-botao--whatsapp" href="https://wa.me/551333947707" aria-label="Falar com a HSS pelo WhatsApp (13) 3394-7707" title="WhatsApp (13) 3394-7707">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"></path></svg>
+          </a>
+        </div>
+        <!-- Perfil: mesmo menu da página residencial + "Abrir chamado"
+             (clientes com contrato; só nesta página) -->
+        <div class="perfil">
+          <button class="perfil__botao" type="button" aria-label="Opções do cliente" aria-haspopup="true" aria-expanded="false" aria-controls="perfil-opcoes-corporativo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
+          </button>
+          <div class="perfil__opcoes" id="perfil-opcoes-corporativo" hidden>
+            <a class="perfil__opcao" href="#corp-contato">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6"></path><path d="M8 13h8M8 17h5"></path></svg>
+              Solicitar orçamento
+            </a>
+            <a class="perfil__opcao" href="http://suporte.hardsystemsantos.com.br/glpi/" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"></path><rect x="3" y="14" width="4" height="6" rx="1.5"></rect><rect x="17" y="14" width="4" height="6" rx="1.5"></rect></svg>
+              Abrir chamado
+            </a>
+            <a class="perfil__opcao" href="http://suporte.hardsystemsantos.com.br/glpi/" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+              Área restrita
+            </a>
+          </div>
+        </div>
+        <button class="cabecalho__hamburguer" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-corporativo">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+    </div>
+
+    <div class="cabecalho__scan" aria-hidden="true"></div>
+  </header>
+
+
+  <!-- ==================== HERO CORPORATIVO ==================== -->
+  <section id="corporativo" class="hero hero--corporativo">
+    <div class="container">
+      <div class="hero__texto">
+
+        <div class="grupo-chips">
+          <a class="chip" href="#inicio">Automação inteligente</a>
+          <a class="chip chip--ativo" href="#corporativo">TI Corporativo</a>
+        </div>
+
+        <h1 class="hero__titulo hero__titulo--corporativo">Tecnologia que mantém a sua empresa funcionando.</h1>
+        <p class="hero__descricao">Suporte de TI, cabeamento, Wi-Fi, servidores e segurança com um só parceiro. Da consultoria à manutenção, para escritórios, lojas, clínicas, condomínios e hotéis.</p>
+
+        <div class="grupo-botoes">
+          <a class="btn btn-pri" href="https://wa.me/551333947707">Falar com um especialista</a>
+          <a class="btn btn-sec" href="#corp-solucoes">Ver soluções</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== SOLUÇÕES CORPORATIVAS (cards) ==================== -->
+  <section id="corp-solucoes" class="secao secao--borda">
+    <div class="container layout-coluna">
+
+      <div class="titulo-bloco titulo-bloco--largo">
+        <span class="sobretitulo">Soluções</span>
+        <h2 class="titulo-secao">Toda a TI da empresa em um só lugar.</h2>
+        <p class="texto-lead">Estudamos a necessidade de cada cliente e indicamos a tecnologia certa, com o menor custo possível.</p>
+      </div>
+
+      <div class="grade-cards">
+
+        <div class="card">
+          <div class="card__icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E4A773" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2M21 15a2 2 0 0 1-2 2h-1v-5h3zM3 15a2 2 0 0 0 2 2h1v-5H3z"></path></svg></div>
+          <h3 class="card__titulo">Contrato de suporte de TI</h3>
+          <p class="card__texto">Chamados ilimitados, suporte online, acesso remoto e manutenção preventiva.</p>
+        </div>
+
+        <div class="card">
+          <div class="card__icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E4A773" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v18H4zM4 9h16M4 15h16M8 6h.01M8 12h.01M8 18h.01"></path></svg></div>
+          <h3 class="card__titulo">Cabeamento estruturado</h3>
+          <p class="card__texto">Rede e telefonia padronizadas, rack organizado e pontos identificados, prontos para crescer.</p>
+        </div>
+
+        <div class="card">
+          <div class="card__icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E4A773" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"></path></svg></div>
+          <h3 class="card__titulo">Wi-Fi corporativo</h3>
+          <p class="card__texto">Do projeto à instalação, com cobertura planejada, rede de visitantes e acesso protegido.</p>
+        </div>
+
+        <div class="card">
+          <div class="card__icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E4A773" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v6H3zM3 14h18v6H3zM7 7h.01M7 17h.01"></path></svg></div>
+          <h3 class="card__titulo">Servidores e backup</h3>
+          <p class="card__texto">Implantação e manutenção de servidores para arquivos, controle de acesso e cópias de segurança.</p>
+        </div>
+
+        <div class="card">
+          <div class="card__icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E4A773" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12h6v4H9zM10 12v-2a2 2 0 0 1 4 0v2"></path></svg></div>
+          <h3 class="card__titulo">Firewall e VPN</h3>
+          <p class="card__texto">Internet controlada, rede protegida e acesso seguro de quem trabalha fora da empresa.</p>
+        </div>
+
+        <div class="card">
+          <div class="card__icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E4A773" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5zM1 5h15v14H1z"></path></svg></div>
+          <h3 class="card__titulo">Câmeras e segurança</h3>
+          <p class="card__texto">CFTV, alarme e cerca elétrica a partir de uma análise de risco, com imagens no celular.</p>
+        </div>
+
+        <div class="card">
+          <div class="card__icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E4A773" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path></svg></div>
+          <h3 class="card__titulo">Consultoria em TI</h3>
+          <p class="card__texto">Estudo da necessidade da empresa para indicar a tecnologia certa, com o menor custo.</p>
+        </div>
+
+        <div class="card">
+          <div class="card__icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E4A773" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"></path></svg></div>
+          <h3 class="card__titulo">Manutenção técnica</h3>
+          <p class="card__texto">Atendimento rápido no local para resolver problemas e colocar tudo para funcionar de novo.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== NOSSOS RACKS (mosaico de fotos) ==================== -->
+  <!-- --alto = ocupa 2 linhas | --largo = ocupa 2 colunas | --foco = enquadramento -->
+  <section id="corp-racks" class="secao secao--alt">
+    <div class="container layout-coluna layout-coluna--compacto">
+
+      <div class="titulo-bloco titulo-bloco--largo">
+        <span class="sobretitulo">Nossos racks</span>
+        <h2 class="titulo-secao">Organização que dá para ver.</h2>
+        <p class="texto-lead">Patch panels, servidores, switches e pontos de rede montados com padrão: cada cabo no seu caminho, cada porta identificada. Fácil de manter, fácil de crescer.</p>
+      </div>
+
+      <div class="galeria-racks">
+        <figure class="foto-legendada galeria-racks__item--alto">
+          <img loading="lazy" decoding="async" class="foto-legendada__img" style="--foco: 50% 30%" src="img/rack-patch-panels.jpg" alt="Patch panels com dezenas de pontos identificados e cabos amarrados em rack">
+          <figcaption class="etiqueta-foto">Patch panels identificados</figcaption>
+        </figure>
+        <figure class="foto-legendada galeria-racks__item--alto">
+          <img loading="lazy" decoding="async" class="foto-legendada__img" style="--foco: 50% 30%" src="img/rack-servidores.jpg" alt="Rack com servidores Dell, switches e organizadores de cabo montado pela HSS">
+          <figcaption class="etiqueta-foto">Servidores e rede no mesmo rack</figcaption>
+        </figure>
+        <figure class="foto-legendada galeria-racks__item--largo">
+          <img loading="lazy" decoding="async" class="foto-legendada__img" style="--foco: 50% 45%" src="img/rack-switches.jpg" alt="Switches com organizadores de cabo e patch cords azuis">
+          <figcaption class="etiqueta-foto">Switches e organizadores</figcaption>
+        </figure>
+        <figure class="foto-legendada">
+          <img loading="lazy" decoding="async" class="foto-legendada__img" style="--foco: 50% 40%" src="img/rack-patch-cords.jpg" alt="Patch cords azuis organizados entre os organizadores de cabo">
+          <figcaption class="etiqueta-foto">Patch cords no caminho certo</figcaption>
+        </figure>
+        <figure class="foto-legendada">
+          <img loading="lazy" decoding="async" class="foto-legendada__img" style="--foco: 45% 55%" src="img/rack-pontos-mesa.jpg" alt="Caixa de tomadas na mesa com pontos de rede numerados">
+          <figcaption class="etiqueta-foto">Pontos numerados na mesa</figcaption>
+        </figure>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ==================== CONTRATO DE TI (foto + vantagens) ==================== -->
+  <section id="corp-contrato" class="secao secao--borda">
+    <div class="container layout-lado-a-lado">
+
+      <img loading="lazy" decoding="async" class="foto-destaque contrato__foto" src="img/corp-escritorio.jpg" alt="Escritório moderno em estilo industrial, com tijolos, mesas de trabalho e escada">
+
+      <div class="coluna-texto">
+        <span class="sobretitulo">Contrato empresarial de TI</span>
+        <h2 class="titulo-secao">Sua equipe focada no negócio. A TI fica com a gente.</h2>
+        <p class="texto-lead">Com o contrato, a sua empresa tem atendimento prioritário em caso de pane e uma equipe acompanhando a rede, os computadores e os servidores no dia a dia.</p>
+
+        <ul class="lista-check contrato__lista">
+          <li class="lista-check__item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E4A773" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>Atendimento prioritário em caso de pane</li>
+          <li class="lista-check__item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E4A773" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>Chamados ilimitados</li>
+          <li class="lista-check__item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E4A773" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>Suporte online e acesso remoto</li>
+          <li class="lista-check__item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E4A773" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>Manutenção preventiva</li>
+          <li class="lista-check__item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E4A773" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>Atendimento presencial quando precisar</li>
+        </ul>
+
+        <div class="grupo-botoes contrato__botoes">
+          <a class="btn btn-pri" href="https://wa.me/551333947707">Quero um contrato de TI</a>
+          <a class="btn btn-sec" href="http://suporte.hardsystemsantos.com.br/glpi/" target="_blank" rel="noopener">Já sou cliente: abrir chamado</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ==================== SEGMENTOS ATENDIDOS ==================== -->
+  <section class="segmentos" aria-label="Segmentos atendidos">
+    <div class="container segmentos__conteudo">
+      <span class="sobretitulo">Atendemos</span>
+      <div class="grupo-chips">
+        <span class="segmento">Escritórios</span>
+        <span class="segmento">Lojas</span>
+        <span class="segmento">Clínicas e consultórios</span>
+        <span class="segmento">Condomínios</span>
+        <span class="segmento">Hotéis e pousadas</span>
+        <span class="segmento">Restaurantes</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== COMO TRABALHAMOS (4 etapas) ==================== -->
+  <section id="corp-etapas" class="secao secao--borda">
+    <div class="container layout-coluna">
+
+      <div class="titulo-bloco titulo-bloco--largo">
+        <span class="sobretitulo">Como trabalhamos</span>
+        <h2 class="titulo-secao">Do diagnóstico ao suporte contínuo.</h2>
+      </div>
+
+      <div class="etapas">
+
+        <div class="etapa">
+          <span class="numero">01</span>
+          <h3 class="card__titulo">Diagnóstico</h3>
+          <p class="card__texto">Entendemos a rotina da empresa e avaliamos a rede, os equipamentos e os riscos.</p>
+        </div>
+
+        <div class="etapa">
+          <span class="numero">02</span>
+          <h3 class="card__titulo">Proposta sob medida</h3>
+          <p class="card__texto">Indicamos só o que faz sentido para o seu caso, com escopo e prazo claros.</p>
+        </div>
+
+        <div class="etapa">
+          <span class="numero">03</span>
+          <h3 class="card__titulo">Implantação</h3>
+          <p class="card__texto">Equipe própria e cronograma combinado para não parar a operação.</p>
+        </div>
+
+        <div class="etapa">
+          <span class="numero">04</span>
+          <h3 class="card__titulo">Suporte contínuo</h3>
+          <p class="card__texto">Acompanhamento remoto e presencial, com manutenção preventiva.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== CONTATO CORPORATIVO ==================== -->
+  <!-- ATENÇÃO: o formulário ainda não envia os dados para lugar nenhum -->
+  <section id="corp-contato" class="secao secao--alt">
+    <div class="container layout-lado-a-lado layout-lado-a-lado--topo">
+
+      <div class="contato__info">
+        <span class="sobretitulo">Contato</span>
+        <h2 class="titulo-secao titulo-secao--medio">Vamos falar do seu projeto.</h2>
+        <p class="texto-lead">Conte como está a TI da sua empresa hoje e a gente propõe a solução certa para o seu caso.</p>
+        <div class="contato__dados">
+          <span>(13) 3394-7707 · WhatsApp</span>
+          <a href="mailto:contato@hsstecnologia.com.br">contato@hsstecnologia.com.br</a>
+          <span>Av. Senador Pinheiro Machado, 30 – 65 · Vila Matias, Santos – SP</span>
+        </div>
+      </div>
+
+      <form class="formulario">
+        <label class="formulario__campo">Nome
+          <input class="formulario__entrada" type="text" name="nome">
+        </label>
+        <label class="formulario__campo">Empresa
+          <input class="formulario__entrada" type="text" name="empresa">
+        </label>
+        <label class="formulario__campo">WhatsApp
+          <input class="formulario__entrada" type="tel" name="whatsapp">
+        </label>
+        <label class="formulario__campo">O que você precisa?
+          <select class="formulario__entrada" name="interesse">
+            <option>Contrato de suporte de TI</option>
+            <option>Cabeamento estruturado</option>
+            <option>Wi-Fi corporativo</option>
+            <option>Servidores e backup</option>
+            <option>Firewall e VPN</option>
+            <option>Câmeras e segurança</option>
+            <option>Consultoria</option>
+          </select>
+        </label>
+        <button class="btn btn-pri formulario__enviar" type="submit">Quero uma proposta</button>
+      </form>
+
+    </div>
+  </section>
+
+
+  <!-- WhatsApp flutuante: removido desta página. Agora os botões de
+       Instagram e WhatsApp do cabeçalho viram flutuantes ao rolar a página. -->
+
+
+  <!-- ==================== RODAPÉ ====================
+       Mesmo rodapé da página residencial. Diferença: "Voltar ao topo"
+       aponta para #corporativo (o #inicio trocaria para a página residencial). -->
+  <footer class="rodape">
+
+    <!-- 1. Faixa de chamada -->
+    <div class="rodape__chamada">
+      <div class="container rodape__chamada-conteudo">
+        <div class="rodape__chamada-texto">
+          <h2 class="rodape__chamada-titulo">Pronto para automatizar sua casa ou empresa?</h2>
+          <p class="rodape__chamada-subtitulo">Orçamento sem compromisso com nossa equipe.</p>
+        </div>
+        <!-- O texto depois de "?text=" é encodeURIComponent("Olá! Vim pelo site e gostaria de um orçamento.") -->
+        <a class="btn btn-pri rodape__chamada-botao" href="https://wa.me/551333947707?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"></path><path d="M9.2 9.3c.3 2.3 2.2 4.3 4.6 4.8l1.1-1.1 1.8.8-.4 1.6c-3.6.4-7.6-3.4-7.3-7.2l1.6-.4.8 1.8z"></path></svg>
+          Solicitar orçamento
+        </a>
+      </div>
+    </div>
+
+    <!-- 2. Quatro colunas -->
+    <div class="rodape__principal">
+      <div class="container rodape__colunas">
+
+        <!-- Marca -->
+        <div class="rodape__coluna rodape__marca">
+          <img loading="lazy" decoding="async" class="rodape__logo" src="img/logo-hss.png" alt="HSS Tecnologia Integrada">
+          <p class="rodape__descricao">Automação residencial, painéis de LED, Wi-Fi de alta performance e cabeamento estruturado.</p>
+          <div class="rodape__redes">
+            <a class="rodape__rede" href="https://www.instagram.com/hssoficial" target="_blank" rel="noopener" aria-label="Instagram da HSS (@hssoficial)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"></circle></svg>
+            </a>
+            <a class="rodape__rede" href="https://wa.me/551333947707" target="_blank" rel="noopener" aria-label="WhatsApp da HSS">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"></path><path d="M9.2 9.3c.3 2.3 2.2 4.3 4.6 4.8l1.1-1.1 1.8.8-.4 1.6c-3.6.4-7.6-3.4-7.3-7.2l1.6-.4.8 1.8z"></path></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Serviços (os links das soluções residenciais trocam de página pelo script) -->
+        <nav class="rodape__coluna" aria-label="Serviços">
+          <h2 class="rodape__titulo">Serviços</h2>
+          <ul class="rodape__lista">
+            <li><a class="rodape__link" href="#automacao">Automação residencial</a></li>
+            <li><a class="rodape__link" href="#corp-solucoes">Automação empresarial</a></li>
+            <li><a class="rodape__link" href="#led">Painéis de LED</a></li>
+            <li><a class="rodape__link" href="#wifi">Wi-Fi e redes</a></li>
+            <li><a class="rodape__link" href="#cabeamento">Cabeamento estruturado</a></li>
+            <li><a class="rodape__link" href="#corp-contrato">Suporte em TI</a></li>
+          </ul>
+        </nav>
+
+        <!-- Contato -->
+        <div class="rodape__coluna">
+          <h2 class="rodape__titulo">Contato</h2>
+          <address class="rodape__contato">
+            <a class="rodape__link" href="tel:+551333947707">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg>
+              <span class="rodape__link-texto">(13) 3394-7707</span>
+            </a>
+            <a class="rodape__link" href="mailto:contato@hsstecnologia.com.br">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>
+              <span class="rodape__link-texto">contato@hsstecnologia.com.br</span>
+            </a>
+            <a class="rodape__link" href="https://www.instagram.com/hssoficial" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"></circle></svg>
+              <span class="rodape__link-texto">@hssoficial</span>
+            </a>
+          </address>
+        </div>
+
+        <!-- Atendimento -->
+        <div class="rodape__coluna">
+          <h2 class="rodape__titulo">Atendimento</h2>
+          <p class="rodape__horario">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+            Seg. a sex., das 8h às 18h
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 3. Barra inferior -->
+    <div class="rodape__inferior">
+      <div class="container rodape__inferior-conteudo">
+        <p class="rodape__copyright">HSS Tecnologia Integrada © <span class="rodape__ano">2026</span>. Todos os direitos reservados.</p>
+        <a class="rodape__topo" href="#corporativo">Voltar ao topo <span class="rodape__topo-seta" aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+
+  </footer>
+
+</div>
+<!-- FIM DA PÁGINA CORPORATIVA -->
+
+
+<!-- ######################################################################
+     SCRIPT — RODAPÉ — ANO
+     Preenche o ano atual no copyright dos dois rodapés
+     (o "2026" escrito no HTML fica valendo se o JavaScript não rodar).
+     ###################################################################### -->
+<script>
+  document.querySelectorAll('.rodape__ano').forEach(function (ano) {
+    ano.textContent = new Date().getFullYear();
+  });
+</script>
+
+
+<!-- ######################################################################
+     SCRIPT — PERFIL (botão com ícone de pessoa no cabeçalho)
+     ######################################################################
+     - Clicar no botão abre/fecha o menu (Solicitar orçamento / Área restrita).
+     - Fecha ao clicar numa opção, ao clicar fora ou ao apertar ESC.
+-->
+<script>
+(function () {
+  var perfis = Array.prototype.slice.call(document.querySelectorAll('.perfil'));
+
+  function fechar(perfil) {
+    perfil.querySelector('.perfil__botao').setAttribute('aria-expanded', 'false');
+    perfil.querySelector('.perfil__opcoes').hidden = true;
+  }
+  function fecharTodos() { perfis.forEach(fechar); }
+
+  perfis.forEach(function (perfil) {
+    var botao = perfil.querySelector('.perfil__botao');
+    var opcoes = perfil.querySelector('.perfil__opcoes');
+
+    botao.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var abrir = opcoes.hidden;
+      fecharTodos();
+      if (abrir) {
+        opcoes.hidden = false;
+        botao.setAttribute('aria-expanded', 'true');
+      }
+    });
+    opcoes.addEventListener('click', function (e) {
+      if (e.target.closest('a')) fechar(perfil);
+    });
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.perfil')) fecharTodos();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    perfis.forEach(function (perfil) {
+      if (!perfil.querySelector('.perfil__opcoes').hidden) {
+        fechar(perfil);
+        perfil.querySelector('.perfil__botao').focus();
+      }
+    });
+  });
+})();
+</script>
+
+
+
+<!-- ######################################################################
+     SCRIPT — TROCA ENTRE PÁGINA RESIDENCIAL E CORPORATIVA
+     ######################################################################
+     Como funciona:
+     - Links para #corporativo ou #corp-... mostram a página corporativa.
+     - Links clicados DENTRO da página corporativa que não sejam #corp-...
+       (ex.: "← Automação") voltam para a página residencial.
+     - Ao mudar de página, roda a transição (painel com grade + feixe cobre).
+     - Links internos da residencial (#wifi, #obras...) funcionam normalmente,
+       sem passar pelo script.
+-->
+<script>
+(function () {
+
+  var paginaCorporativa = document.getElementById('pagina-corporativa');
+
+  /* Diz se um endereço (#algo) pertence à página corporativa */
+  function ehDestinoCorporativo(destino) {
+    return destino === '#corporativo' || destino.indexOf('#corp-') === 0;
+  }
+
+  /* Mostra a página corporativa (true) ou a residencial (false).
+     As classes no <body> são lidas pela seção 21 do styles.css. */
+  function mostrarPagina(corporativa) {
+    document.body.classList.toggle('mostrar-corporativo', corporativa);
+    document.body.classList.toggle('mostrar-residencial', !corporativa);
+    atualizarTitulo(corporativa);
+  }
+
+  function corporativaVisivel() {
+    return getComputedStyle(paginaCorporativa).display !== 'none';
+  }
+
+  /* Nome da guia do navegador, no mesmo padrão da página Quem Somos */
+  function atualizarTitulo(corporativa) {
+    document.title = (corporativa ? 'TI Corporativo' : 'Automação Inteligente') + ' | HSS Tecnologia Integrada';
+  }
+  atualizarTitulo(corporativaVisivel());   // abriu direto em #corporativo ou #corp-...
+
+  /* Troca de página de fato + rolagem + endereço */
+  function irPara(destino, vaiParaCorporativa) {
+    mostrarPagina(vaiParaCorporativa);
+
+    // "#inicio" e "#corporativo" levam ao topo; os demais rolam até a seção
+    var ehTopoDaPagina = destino === '#inicio' || destino === '#corporativo';
+    var secao = ehTopoDaPagina ? null : document.querySelector(destino);
+    if (secao) {
+      secao.scrollIntoView();
+    } else {
+      window.scrollTo(0, 0);
+    }
+
+    // Atualiza o endereço na barra do navegador sem recarregar a página
+    try { history.replaceState(null, '', destino); } catch (erro) {}
+
+    // Avisa o script do cabeçalho para medir o menu da página que apareceu
+    window.dispatchEvent(new Event('hss:pagina-trocada'));
+  }
+
+  /* ---------- Transição "tecnológica" entre as páginas ----------
+     Um painel escuro com grade varre a tela atrás de um feixe cobre,
+     mostra o nome do destino ("> TI CORPORATIVO" / "> AUTOMAÇÃO"),
+     troca a página por trás e varre de novo, revelando a nova página.
+     Indo para a corporativa a varredura é da esquerda para a direita;
+     voltando para a automação, da direita para a esquerda.
+     Tempos: DURACAO igual à animação "troca-*" da seção 21b do styles.css. */
+  var DURACAO = 900;          // ms, transição inteira
+  var MOMENTO_DA_TROCA = 380; // ms, quando a tela está toda coberta
+  var trocando = false;
+  var semAnimacao = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  var troca = document.createElement('div');
+  troca.className = 'troca';
+  troca.setAttribute('aria-hidden', 'true');
+  troca.innerHTML =
+    '<div class="troca__camada"><div class="troca__painel"></div><div class="troca__feixe"></div></div>' +
+    '<div class="troca__rotulo"><span class="troca__prompt">&gt;_</span> <span class="troca__texto"></span>' +
+    '<span class="troca__barra"></span></div>';
+  document.body.appendChild(troca);
+  var trocaTexto = troca.querySelector('.troca__texto');
+
+  function trocarComEfeito(destino, vaiParaCorporativa) {
+    if (semAnimacao.matches) { irPara(destino, vaiParaCorporativa); return; }
+
+    trocando = true;
+    trocaTexto.textContent = vaiParaCorporativa ? 'TI CORPORATIVO' : 'AUTOMAÇÃO';
+    troca.classList.toggle('troca--esquerda', !vaiParaCorporativa);
+    troca.classList.remove('troca--ativa');
+    void troca.offsetWidth;   // reinicia a animação
+    troca.classList.add('troca--ativa');
+
+    setTimeout(function () {
+      irPara(destino, vaiParaCorporativa);
+      // Conteúdo do topo da nova página entra com um leve "foco"
+      document.body.classList.add('pagina-entrando');
+      setTimeout(function () { document.body.classList.remove('pagina-entrando'); }, 1100);
+    }, MOMENTO_DA_TROCA);
+
+    setTimeout(function () {
+      troca.classList.remove('troca--ativa');
+      trocando = false;
+    }, DURACAO);
+  }
+
+  /* Observa todos os cliques em links internos (que começam com #) */
+  document.addEventListener('click', function (evento) {
+    var link = evento.target.closest('a[href^="#"]');
+    if (!link) return;
+
+    var destino = link.getAttribute('href');
+    var vaiParaCorporativa = ehDestinoCorporativo(destino);
+    var estaNaCorporativa = paginaCorporativa.contains(link);
+
+    // Link comum da página residencial: deixa o navegador rolar normalmente
+    if (!vaiParaCorporativa && !estaNaCorporativa) return;
+
+    evento.preventDefault();
+    if (trocando) return;   // ignora cliques durante a transição
+
+    // Só anima quando muda de página; links internos da mesma página só rolam
+    if (vaiParaCorporativa !== corporativaVisivel()) {
+      trocarComEfeito(destino, vaiParaCorporativa);
+    } else {
+      irPara(destino, vaiParaCorporativa);
+    }
+  }, true);
+
+})();
+
+
+/* ######################################################################
+   SCRIPT — CABEÇALHO
+   ######################################################################
+   1. Ao rolar mais de 50px, o cabeçalho ganha a classe cabecalho--rolado
+      (fundo de vidro fosco e um pouco mais baixo).
+   2. Item ativo do menu: um IntersectionObserver vê qual seção está no
+      meio da tela e marca o link correspondente (menu__link--ativo).
+   3. Indicador deslizante: o chip .menu__indicador vai até o item com o
+      mouse (ou com o foco do teclado) e volta ao item ativo ao sair.
+   4. Telas menores: o botão hambúrguer abre o menu como painel de tela
+      cheia; fecha ao clicar num link ou apertar ESC.
+   5. Ao clicar num item do menu (ou num atalho de especialidade), o
+      título da seção de destino "acende" por um instante (secao--chegou).
+*/
+(function () {
+
+  var cabecalhos = Array.prototype.slice.call(document.querySelectorAll('.cabecalho'));
+  var telaPainel = window.matchMedia('(max-width: 1080px)'); // mesmo valor do styles.css
+  var reposicionadores = []; // uma função por cabeçalho, para recalcular o indicador
+
+  /* ---------- 1. Estado "rolado" ---------- */
+  function atualizarRolagem() {
+    var rolado = window.scrollY > 50;
+    cabecalhos.forEach(function (c) { c.classList.toggle('cabecalho--rolado', rolado); });
+  }
+
+  /* ---------- 2 a 4: cada cabeçalho (residencial e corporativo) ---------- */
+  cabecalhos.forEach(function (cabecalho) {
+    var menu = cabecalho.querySelector('.menu');
+    var indicador = menu.querySelector('.menu__indicador');
+    var botaoMenu = cabecalho.querySelector('.cabecalho__hamburguer');
+    var links = Array.prototype.slice.call(menu.querySelectorAll('.menu__link'));
+    var pagina = cabecalho.parentNode; // #pagina-residencial ou #pagina-corporativa
+    var ativo = null;
+
+    /* Leva o chip até um link (ou esconde, se não houver link) */
+    function moverIndicador(link) {
+      if (!link || telaPainel.matches) {
+        indicador.classList.remove('menu__indicador--visivel');
+        return;
+      }
+      if (!link.offsetWidth) return; // página escondida: nada a medir
+      // Se o chip estava escondido, ele aparece já no lugar, sem deslizar do canto
+      var surgindo = !indicador.classList.contains('menu__indicador--visivel');
+      indicador.classList.toggle('menu__indicador--sem-deslize', surgindo);
+      indicador.style.setProperty('--ind-x', link.offsetLeft + 'px');
+      indicador.style.setProperty('--ind-largura', link.offsetWidth + 'px');
+      void indicador.offsetWidth; // aplica a posição antes de religar a transição
+      indicador.classList.remove('menu__indicador--sem-deslize');
+      indicador.classList.add('menu__indicador--visivel');
+    }
+
+    /* Marca o link ativo (null = nenhum, ex.: no topo da página) */
+    function marcarAtivo(link) {
+      if (link === ativo) return;
+      ativo = link;
+      links.forEach(function (l) {
+        var eh = l === link;
+        l.classList.toggle('menu__link--ativo', eh);
+        if (eh) { l.setAttribute('aria-current', 'location'); } else { l.removeAttribute('aria-current'); }
+      });
+      // Se o mouse ou o foco do teclado estiver no menu, o chip fica onde está
+      if (!menu.matches(':hover') && !focoDeTeclado()) moverIndicador(ativo);
+    }
+
+    /* Só conta o foco vindo do teclado (um clique com o mouse também foca o link) */
+    function focoDeTeclado() {
+      try { return !!menu.querySelector(':focus-visible'); } catch (erro) { return false; }
+    }
+
+    /* Indicador segue o mouse e o foco do teclado */
+    links.forEach(function (link) {
+      link.addEventListener('mouseenter', function () { moverIndicador(link); });
+      link.addEventListener('focus', function () {
+        if (focoDeTeclado()) moverIndicador(link);
+      });
+    });
+    menu.addEventListener('mouseleave', function () {
+      if (!focoDeTeclado()) moverIndicador(ativo);
+    });
+    menu.addEventListener('focusout', function (evento) {
+      if (!menu.contains(evento.relatedTarget)) moverIndicador(ativo);
+    });
+
+    /* Seção visível → link ativo.
+       A "faixa" observada fica entre 40% e 45% da altura da tela. */
+    var linkDaSecao = {};
+    links.forEach(function (l) { linkDaSecao[l.getAttribute('href').slice(1)] = l; });
+
+    if ('IntersectionObserver' in window) {
+      var observador = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (entrada) {
+          if (!entrada.isIntersecting) return;
+          var link = linkDaSecao[entrada.target.id];
+          if (link && !link.classList.contains('menu__link--trocar')) {
+            marcarAtivo(link);
+          } else if (entrada.target.classList.contains('hero')) {
+            marcarAtivo(null); // voltou ao topo: nenhum item ativo
+          }
+        });
+      }, { rootMargin: '-40% 0px -55% 0px' });
+
+      pagina.querySelectorAll('section[id]').forEach(function (s) { observador.observe(s); });
+    }
+
+    /* Painel do menu (telas menores) */
+    function abrirPainel(abrir) {
+      cabecalho.classList.toggle('cabecalho--menu-aberto', abrir);
+      document.body.classList.toggle('menu-aberto', abrir);
+      botaoMenu.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+      botaoMenu.setAttribute('aria-label', abrir ? 'Fechar menu' : 'Abrir menu');
+      if (abrir) links[0].focus({ preventScroll: true });
+    }
+    function painelAberto() {
+      return cabecalho.classList.contains('cabecalho--menu-aberto');
+    }
+
+    botaoMenu.addEventListener('click', function () { abrirPainel(!painelAberto()); });
+
+    menu.addEventListener('click', function (evento) {
+      var link = evento.target.closest('a');
+      if (!link) return;
+      if (link.classList.contains('menu__link') && !link.classList.contains('menu__link--trocar')) {
+        marcarAtivo(link); // resposta imediata, sem esperar a rolagem
+      }
+      if (painelAberto()) abrirPainel(false);
+    });
+
+    document.addEventListener('keydown', function (evento) {
+      if (evento.key === 'Escape' && painelAberto()) {
+        abrirPainel(false);
+        botaoMenu.focus();
+      }
+    });
+
+    // Ao voltar para tela grande com o painel aberto, fecha o painel
+    function aoMudarTela() {
+      if (!telaPainel.matches && painelAberto()) abrirPainel(false);
+      moverIndicador(ativo);
+    }
+    // iPhones/iPads antigos (iOS 13 ou anterior) só conhecem addListener
+    if (telaPainel.addEventListener) {
+      telaPainel.addEventListener('change', aoMudarTela);
+    } else if (telaPainel.addListener) {
+      telaPainel.addListener(aoMudarTela);
+    }
+
+    reposicionadores.push(function () { moverIndicador(ativo); });
+  });
+
+  function reposicionarTodos() {
+    reposicionadores.forEach(function (fn) { fn(); });
+  }
+
+  /* ---------- 5. "Brilho" no título da seção de destino ---------- */
+  function destacarSecao(destino) {
+    // Só âncoras desta página (o link "Quem Somos" leva para outra página)
+    if (!destino || destino.charAt(0) !== '#' || destino === '#inicio' || destino === '#corporativo') return;
+    var secao = document.querySelector(destino);
+    if (!secao) return;
+    secao.classList.remove('secao--chegou');
+    void secao.offsetWidth; // reinicia a animação se clicar de novo
+    secao.classList.add('secao--chegou');
+    setTimeout(function () { secao.classList.remove('secao--chegou'); }, 1200);
+  }
+
+  document.addEventListener('click', function (evento) {
+    var link = evento.target.closest('.menu__link, .especialidade');
+    if (link) {
+      var destino = link.getAttribute('href');
+      setTimeout(function () { destacarSecao(destino); }, 350);
+    }
+    // Troca residencial ↔ corporativa: o cabeçalho que apareceu precisa medir de novo
+    if (evento.target.closest('a[href^="#"]')) setTimeout(reposicionarTodos, 60);
+  });
+
+  /* ---------- Eventos gerais ---------- */
+  var agendado = false;
+  window.addEventListener('scroll', function () {
+    if (agendado) return;
+    agendado = true;
+    requestAnimationFrame(function () { agendado = false; atualizarRolagem(); });
+  }, { passive: true });
+
+  window.addEventListener('resize', reposicionarTodos);
+  window.addEventListener('hss:pagina-trocada', reposicionarTodos);
+  // A fonte mono muda a largura dos itens quando termina de carregar
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reposicionarTodos);
+
+  atualizarRolagem();
+  reposicionarTodos();
+
+})();
+</script>
+
+<!-- Agaessi: assistente virtual (chat) -->
 <script src="agaessi.js?v=20261210" defer></script>
+
 </body>
 </html>

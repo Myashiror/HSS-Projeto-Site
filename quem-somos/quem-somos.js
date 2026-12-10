@@ -1,12 +1,84 @@
 /* ==========================================================================
-   PÁGINA "QUEM SOMOS" — comportamento próprio
-   (cabeçalho, menu e perfil: js/site.js, o mesmo de todas as páginas)
-     1. Números: contam de zero até o valor quando a faixa aparece
-     2. Entrada suave dos blocos ao rolar
+   PÁGINA "QUEM SOMOS" — comportamento
+   O cabeçalho é o mesmo do site; como esta é uma página separada, o
+   comportamento dele é repetido aqui (o index.html não foi alterado):
+     1. Cabeçalho "rolado" depois de 50px (vidro fosco; Instagram e
+        WhatsApp viram botões flutuantes — regra do styles.css)
+     2. Menu do celular (hambúrguer): abre/fecha, ESC, clique num link
+     3. Botão de perfil (Solicitar orçamento / Área restrita)
+     4. Números: contam de zero até o valor quando a faixa aparece
+     5. Entrada suave dos blocos ao rolar
+     6. Ano do rodapé
    ========================================================================== */
 (function () {
   'use strict';
-  /* ---------- 1. Contagem dos números ----------
+
+  var cabecalho = document.querySelector('.cabecalho');
+
+  /* ---------- 1. Cabeçalho "rolado" ---------- */
+  var agendado = false;
+  function atualizarRolagem() {
+    cabecalho.classList.toggle('cabecalho--rolado', window.scrollY > 50);
+  }
+  window.addEventListener('scroll', function () {
+    if (agendado) return;
+    agendado = true;
+    requestAnimationFrame(function () { agendado = false; atualizarRolagem(); });
+  }, { passive: true });
+  atualizarRolagem();
+
+  /* ---------- 2. Menu do celular ---------- */
+  var menu = cabecalho.querySelector('.menu');
+  var botaoMenu = cabecalho.querySelector('.cabecalho__hamburguer');
+  var telaPainel = window.matchMedia('(max-width: 1080px)');   // mesmo valor do styles.css
+
+  function painelAberto() { return cabecalho.classList.contains('cabecalho--menu-aberto'); }
+  function abrirPainel(abrir) {
+    cabecalho.classList.toggle('cabecalho--menu-aberto', abrir);
+    document.body.classList.toggle('menu-aberto', abrir);
+    botaoMenu.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+    botaoMenu.setAttribute('aria-label', abrir ? 'Fechar menu' : 'Abrir menu');
+    if (abrir) {
+      var primeiro = menu.querySelector('.menu__link');
+      if (primeiro) primeiro.focus({ preventScroll: true });
+    }
+  }
+  botaoMenu.addEventListener('click', function () { abrirPainel(!painelAberto()); });
+  menu.addEventListener('click', function (evento) {
+    if (evento.target.closest('a') && painelAberto()) abrirPainel(false);
+  });
+  function aoMudarTela() { if (!telaPainel.matches && painelAberto()) abrirPainel(false); }
+  if (telaPainel.addEventListener) { telaPainel.addEventListener('change', aoMudarTela); }
+  else if (telaPainel.addListener) { telaPainel.addListener(aoMudarTela); }
+
+  /* ---------- 3. Perfil ---------- */
+  var perfil = cabecalho.querySelector('.perfil');
+  var botaoPerfil = perfil.querySelector('.perfil__botao');
+  var opcoesPerfil = perfil.querySelector('.perfil__opcoes');
+
+  function abrirPerfil(abrir) {
+    opcoesPerfil.hidden = !abrir;
+    botaoPerfil.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+  }
+  botaoPerfil.addEventListener('click', function (evento) {
+    evento.stopPropagation();
+    abrirPerfil(opcoesPerfil.hidden);
+  });
+  opcoesPerfil.addEventListener('click', function (evento) {
+    if (evento.target.closest('a')) abrirPerfil(false);
+  });
+  document.addEventListener('click', function (evento) {
+    if (!evento.target.closest('.perfil')) abrirPerfil(false);
+  });
+
+  /* ESC fecha o que estiver aberto */
+  document.addEventListener('keydown', function (evento) {
+    if (evento.key !== 'Escape') return;
+    if (!opcoesPerfil.hidden) { abrirPerfil(false); botaoPerfil.focus(); }
+    else if (painelAberto()) { abrirPainel(false); botaoMenu.focus(); }
+  });
+
+  /* ---------- 4. Contagem dos números ----------
      Conta de zero até o valor, uma única vez, quando a faixa aparece.
      Sem animação (movimento reduzido ou navegador antigo): os números
      ficam como estão no HTML. */
@@ -37,7 +109,7 @@
     observadorNumeros.observe(faixa);
   }
 
-  /* ---------- 2. Entrada suave dos blocos ---------- */
+  /* ---------- 5. Entrada suave dos blocos ---------- */
   var blocos = Array.prototype.slice.call(document.querySelectorAll('.qs-anima'));
   if (blocos.length && !semAnimacao && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('qs-js');
@@ -53,4 +125,10 @@
       observadorBlocos.observe(bloco);
     });
   }
+
+  /* ---------- 6. Ano do rodapé ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.rodape__ano'), function (ano) {
+    ano.textContent = new Date().getFullYear();
+  });
+
 })();

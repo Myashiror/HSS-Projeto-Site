@@ -13,26 +13,83 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Sora:wght@300;500;600;700;800&amp;display=swap" rel="stylesheet">
 
   <!-- Estilos do site (cabeçalho, rodapé, componentes) + estilos só desta página -->
-  <link rel="stylesheet" href="../styles.css?v=20261211">
-  <link rel="stylesheet" href="quem-somos.css?v=20261211">
+  <link rel="stylesheet" href="../styles.css?v=20261210f">
+  <link rel="stylesheet" href="quem-somos.css?v=20261210d">
 
   <!-- Agaessi: assistente virtual (chat) -->
   <link rel="stylesheet" href="../agaessi.css?v=20261209">
 </head>
-<body class="pagina-quem-somos" data-area="ambas" data-pagina="quem-somos">
+<body class="pagina-quem-somos">
 
 <!--
   PÁGINA "QUEM SOMOS" (URL /quem-somos)
   =====================================
-  - Cabeçalho e rodapé: js/partes.js (os mesmos de todas as páginas)
-  - Comportamento do cabeçalho: js/site.js
-  - Componentes: styles.css | visual próprio: quem-somos.css
-  - Contagem dos números e entrada suave dos blocos: quem-somos.js
+  Página separada do index.html. Reaproveita o cabeçalho, o rodapé e os
+  componentes do styles.css; o visual próprio está em quem-somos.css e o
+  comportamento (cabeçalho, menu do celular, perfil, contagem dos números)
+  em quem-somos.js.
+  Os links do menu apontam para "../#secao" (voltam para o site principal).
 -->
 
-<!-- Cabeçalho (o mesmo em todas as páginas): js/partes.js
-     O menu é o da última área visitada (Automação ou TI Corporativo). -->
-<script src="../js/partes.js?v=20261211"></script>
+  <!-- ==================== CABEÇALHO (igual ao do site) ==================== -->
+  <header class="cabecalho">
+    <div class="container cabecalho__conteudo">
+
+      <a class="cabecalho__logo" href="../index.html">
+        <img class="cabecalho__logo-img" src="../img/logo-hss.png" alt="HSS Tecnologia Integrada">
+      </a>
+
+      <nav class="menu menu--vidro" id="menu-quem-somos" aria-label="Principal">
+        <a class="menu__link" href="../index.html#automacao"><span class="menu__nome">Automação</span></a>
+        <a class="menu__link" href="../index.html#wifi"><span class="menu__nome">Wi-Fi</span></a>
+        <a class="menu__link" href="../index.html#cabeamento"><span class="menu__nome">Cabeamento</span></a>
+        <a class="menu__link" href="../index.html#obras"><span class="menu__nome">Projetos</span></a>
+        <a class="menu__link" href="../index.html#led"><span class="menu__nome">Painéis de LED</span></a>
+        <a class="menu__link" href="../index.html#arquitetos"><span class="menu__nome">Arquitetos</span></a>
+        <a class="menu__link" href="../index.html#duvidas"><span class="menu__nome">Dúvidas</span></a>
+        <a class="menu__link menu__link--ativo" href="index.html" aria-current="page"><span class="menu__nome">Quem Somos</span></a>
+        <a class="menu__link" href="../index.html#contato"><span class="menu__nome">Contato</span></a>
+        <a class="menu__link menu__link--trocar menu__link--trocar-dir" href="../index.html#corporativo"><span class="menu__nome">TI Corporativo</span><span class="menu__num" aria-hidden="true">→</span></a>
+        <a class="menu__whatsapp" href="https://wa.me/551333947707">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"></path><path d="M9.2 9.3c.3 2.3 2.2 4.3 4.6 4.8l1.1-1.1 1.8.8-.4 1.6c-3.6.4-7.6-3.4-7.3-7.2l1.6-.4.8 1.8z"></path></svg>
+          WhatsApp (13) 3394-7707 <span class="seta" aria-hidden="true">↗</span>
+        </a>
+        <span class="menu__indicador" aria-hidden="true"></span>
+      </nav>
+
+      <div class="cabecalho__acoes">
+        <div class="cabecalho__redes">
+          <a class="rede-botao rede-botao--instagram" href="https://www.instagram.com/hssoficial" aria-label="Instagram da HSS (@hssoficial)" title="Instagram @hssoficial">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"></circle></svg>
+          </a>
+          <a class="rede-botao rede-botao--whatsapp" href="https://wa.me/551333947707" aria-label="Falar com a HSS pelo WhatsApp (13) 3394-7707" title="WhatsApp (13) 3394-7707">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"></path></svg>
+          </a>
+        </div>
+        <div class="perfil">
+          <button class="perfil__botao" type="button" aria-label="Opções do cliente" aria-haspopup="true" aria-expanded="false" aria-controls="perfil-opcoes-quem-somos">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
+          </button>
+          <div class="perfil__opcoes" id="perfil-opcoes-quem-somos" hidden>
+            <a class="perfil__opcao" href="../index.html#contato">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6"></path><path d="M8 13h8M8 17h5"></path></svg>
+              Solicitar orçamento
+            </a>
+            <a class="perfil__opcao" href="http://suporte.hardsystemsantos.com.br/glpi/" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+              Área restrita
+            </a>
+          </div>
+        </div>
+        <button class="cabecalho__hamburguer" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-quem-somos">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+    </div>
+    <div class="cabecalho__scan" aria-hidden="true"></div>
+  </header>
+
 
   <main>
 
@@ -128,11 +185,90 @@
 
   </main>
 
-<!-- Rodapé: js/partes.js -->
-<script>HSS.rodape();</script>
 
-<script src="../js/site.js?v=20261211" defer></script>
-<script src="quem-somos.js?v=20261211" defer></script>
+  <!-- ==================== RODAPÉ (igual ao do site) ==================== -->
+  <footer class="rodape">
+
+    <div class="rodape__chamada">
+      <div class="container rodape__chamada-conteudo">
+        <div class="rodape__chamada-texto">
+          <h2 class="rodape__chamada-titulo">Pronto para automatizar sua casa ou empresa?</h2>
+          <p class="rodape__chamada-subtitulo">Orçamento sem compromisso com nossa equipe.</p>
+        </div>
+        <a class="btn btn-pri rodape__chamada-botao" href="https://wa.me/551333947707?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"></path><path d="M9.2 9.3c.3 2.3 2.2 4.3 4.6 4.8l1.1-1.1 1.8.8-.4 1.6c-3.6.4-7.6-3.4-7.3-7.2l1.6-.4.8 1.8z"></path></svg>
+          Solicitar orçamento
+        </a>
+      </div>
+    </div>
+
+    <div class="rodape__principal">
+      <div class="container rodape__colunas">
+
+        <div class="rodape__coluna rodape__marca">
+          <img loading="lazy" decoding="async" class="rodape__logo" src="../img/logo-hss.png" alt="HSS Tecnologia Integrada">
+          <p class="rodape__descricao">Automação residencial, painéis de LED, Wi-Fi de alta performance e cabeamento estruturado.</p>
+          <div class="rodape__redes">
+            <a class="rodape__rede" href="https://www.instagram.com/hssoficial" target="_blank" rel="noopener" aria-label="Instagram da HSS (@hssoficial)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"></circle></svg>
+            </a>
+            <a class="rodape__rede" href="https://wa.me/551333947707" target="_blank" rel="noopener" aria-label="WhatsApp da HSS">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"></path><path d="M9.2 9.3c.3 2.3 2.2 4.3 4.6 4.8l1.1-1.1 1.8.8-.4 1.6c-3.6.4-7.6-3.4-7.3-7.2l1.6-.4.8 1.8z"></path></svg>
+            </a>
+          </div>
+        </div>
+
+        <nav class="rodape__coluna" aria-label="Serviços">
+          <h2 class="rodape__titulo">Serviços</h2>
+          <ul class="rodape__lista">
+            <li><a class="rodape__link" href="../index.html#automacao">Automação residencial</a></li>
+            <li><a class="rodape__link" href="../index.html#corp-solucoes">Automação empresarial</a></li>
+            <li><a class="rodape__link" href="../index.html#led">Painéis de LED</a></li>
+            <li><a class="rodape__link" href="../index.html#wifi">Wi-Fi e redes</a></li>
+            <li><a class="rodape__link" href="../index.html#cabeamento">Cabeamento estruturado</a></li>
+            <li><a class="rodape__link" href="../index.html#corp-contrato">Suporte em TI</a></li>
+          </ul>
+        </nav>
+
+        <div class="rodape__coluna">
+          <h2 class="rodape__titulo">Contato</h2>
+          <address class="rodape__contato">
+            <a class="rodape__link" href="tel:+551333947707">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg>
+              <span class="rodape__link-texto">(13) 3394-7707</span>
+            </a>
+            <a class="rodape__link" href="mailto:contato@hsstecnologia.com.br">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>
+              <span class="rodape__link-texto">contato@hsstecnologia.com.br</span>
+            </a>
+            <a class="rodape__link" href="https://www.instagram.com/hssoficial" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"></circle></svg>
+              <span class="rodape__link-texto">@hssoficial</span>
+            </a>
+          </address>
+        </div>
+
+        <div class="rodape__coluna">
+          <h2 class="rodape__titulo">Atendimento</h2>
+          <p class="rodape__horario">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+            Seg. a sex., das 8h às 18h
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="rodape__inferior">
+      <div class="container rodape__inferior-conteudo">
+        <p class="rodape__copyright">HSS Tecnologia Integrada © <span class="rodape__ano">2026</span>. Todos os direitos reservados.</p>
+        <a class="rodape__topo" href="#quem-somos">Voltar ao topo <span class="rodape__topo-seta" aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+
+  </footer>
+
+<script src="quem-somos.js?v=20261210c" defer></script>
 <script src="../agaessi.js?v=20261210" defer></script>
 </body>
 </html>
