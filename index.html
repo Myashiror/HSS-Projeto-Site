@@ -17,7 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Sora:wght@500;600;700&amp;display=swap" rel="stylesheet">
 
   <!-- Estilos do site -->
-  <link rel="stylesheet" href="styles.css?v=20261211b">
+  <link rel="stylesheet" href="styles.css?v=20261211e">
 
   <!-- Agaessi: assistente virtual (chat) -->
   <link rel="stylesheet" href="agaessi.css?v=20261209">
@@ -561,22 +561,23 @@
   <section id="quem-somos" class="quem-somos" aria-labelledby="qs-titulo">
 
   <!-- 1. Quem Somos -->
+  <!-- Fundo: imagem do olho + cidade + logo HSS (img/quem-somos-fundo.jpg),
+       com zoom lento e escurecida à esquerda, onde fica o texto num painel
+       de vidro. Título: "decodifica" letra a letra quando aparece na tela
+       (script "QUEM SOMOS"); "Somos" tem um brilho cobre passando e um
+       cursor piscando, como num terminal. O aria-label garante a leitura correta. -->
   <div class="qs-intro">
+    <div class="qs-intro__fundo" aria-hidden="true"></div>
     <div class="container qs-intro__grade">
       <div class="qs-intro__texto qs-anima">
-        <div class="titulo-bloco">
-          <span class="sobretitulo">Sobre a HSS</span>
-          <h2 class="titulo-secao titulo-secao--medio" id="qs-titulo">Quem Somos</h2>
-        </div>
-        <p class="qs-intro__paragrafo">Somos uma empresa de tecnologia situada em Santos/SP, especializada em automação residencial e empresarial, sonorização premium, cabeamento estruturado, CFTV e tecnologia.</p>
-        <p class="qs-intro__paragrafo">Executamos projetos tecnológicos com eficiência e competitividade.</p>
+        <span class="qs-prompt" aria-hidden="true"><span class="qs-prompt__sinal">&gt;_</span> sobre a HSS</span>
+        <h2 class="qs-titulo" id="qs-titulo" aria-label="Quem Somos">
+          <span class="qs-titulo__linha" data-texto="Quem" aria-hidden="true">Quem</span>
+          <span class="qs-titulo__linha qs-titulo__linha--destaque" aria-hidden="true"><span class="qs-titulo__brilho" data-texto="Somos">Somos</span><span class="qs-titulo__cursor"></span></span>
+        </h2>
+        <p class="qs-intro__paragrafo">Somos uma <strong>empresa de tecnologia</strong> situada em <strong>Santos/SP</strong>, especializada em automação residencial e empresarial, sonorização premium, cabeamento estruturado, CFTV e tecnologia.</p>
+        <p class="qs-intro__paragrafo">Executamos projetos tecnológicos com <strong>eficiência e competitividade</strong>.</p>
       </div>
-
-      <figure class="qs-intro__imagem qs-anima">
-        <img loading="lazy" decoding="async" src="img/quem-somos-predios.jpg" width="535" height="600" alt="Prédios ao pôr do sol com linhas de luz conectando os pontos entre eles">
-        <!-- Contorno cobre na ponta da seta: mesmos pontos do clip-path da foto -->
-        <svg class="qs-intro__contorno" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polyline points="50.5,0 7.5,54 55,100"/></svg>
-      </figure>
     </div>
   </div>
 
@@ -1301,9 +1302,27 @@
   /* Mostra a página corporativa (true) ou a residencial (false).
      As classes no <body> são lidas pela seção 21 do styles.css. */
   function mostrarPagina(corporativa) {
+    posicionarQuemSomos(corporativa);
     document.body.classList.toggle('mostrar-corporativo', corporativa);
     document.body.classList.toggle('mostrar-residencial', !corporativa);
     atualizarTitulo(corporativa);
+  }
+
+  /* A seção "Quem Somos" serve às duas páginas, mas existe uma vez só no
+     HTML (na residencial, antes do Contato). Quando a página corporativa
+     aparece, ela é movida para lá (antes do Contato corporativo); ao voltar
+     para a residencial, volta para o lugar dela. Assim o "Quem Somos" do
+     menu de TI não tira o visitante da página de TI. */
+  var quemSomos = document.getElementById('quem-somos');
+  var lugarQuemSomos = {
+    residencial: document.getElementById('contato'),
+    corporativa: document.getElementById('corp-contato')
+  };
+  function posicionarQuemSomos(corporativa) {
+    var antesDe = corporativa ? lugarQuemSomos.corporativa : lugarQuemSomos.residencial;
+    if (quemSomos && antesDe && quemSomos.nextElementSibling !== antesDe) {
+      antesDe.parentNode.insertBefore(quemSomos, antesDe);
+    }
   }
 
   function corporativaVisivel() {
@@ -1315,6 +1334,7 @@
     document.title = (corporativa ? 'TI Corporativo' : 'Automação Inteligente') + ' | HSS Tecnologia Integrada';
   }
   atualizarTitulo(corporativaVisivel());   // abriu direto em #corporativo ou #corp-...
+  posicionarQuemSomos(corporativaVisivel());
 
   /* Troca de página de fato + rolagem + endereço */
   function irPara(destino, vaiParaCorporativa) {
@@ -1389,6 +1409,8 @@
     var destino = link.getAttribute('href');
     var vaiParaCorporativa = ehDestinoCorporativo(destino);
     var estaNaCorporativa = paginaCorporativa.contains(link);
+    // "Quem Somos" existe nas duas páginas: fica na página em que o link foi clicado
+    if (destino === '#quem-somos') vaiParaCorporativa = estaNaCorporativa;
 
     // Link comum da página residencial: deixa o navegador rolar normalmente
     if (!vaiParaCorporativa && !estaNaCorporativa) return;
@@ -1510,6 +1532,9 @@
       }, { rootMargin: '-40% 0px -55% 0px' });
 
       pagina.querySelectorAll('section[id]').forEach(function (s) { observador.observe(s); });
+      // "Quem Somos" muda de página (script da troca): os dois menus observam a seção
+      var secaoQuemSomos = document.getElementById('quem-somos');
+      if (secaoQuemSomos && !pagina.contains(secaoQuemSomos)) observador.observe(secaoQuemSomos);
     }
 
     /* Painel do menu (telas menores) */
@@ -1553,6 +1578,24 @@
     } else if (telaPainel.addListener) {
       telaPainel.addListener(aoMudarTela);
     }
+
+    /* Botão de troca de página no menu ("TI Corporativo →" / "← Automação"):
+       escondido enquanto os botões "Automação inteligente | TI Corporativo"
+       do topo da página estão à vista; aparece quando eles sobem e somem
+       atrás do cabeçalho (animação na seção 22 do styles.css). */
+    var chips = pagina.querySelector('.grupo-chips');
+    function atualizarTroca() {
+      if (!chips || !chips.offsetWidth) return;   // página escondida: nada a medir
+      var chipsAVista = chips.getBoundingClientRect().bottom > cabecalho.getBoundingClientRect().bottom;
+      cabecalho.classList.toggle('cabecalho--troca-oculta', chipsAVista);
+    }
+    window.addEventListener('scroll', atualizarTroca, { passive: true });
+    window.addEventListener('resize', atualizarTroca);
+    window.addEventListener('hss:pagina-trocada', atualizarTroca);
+    // Começa escondido (as duas páginas abrem no topo); se a página abrir
+    // já rolada, a medida abaixo mostra o botão. Sem JavaScript fica sempre visível.
+    if (chips) cabecalho.classList.add('cabecalho--troca-oculta');
+    atualizarTroca();
 
     reposicionadores.push(function () { moverIndicador(ativo); });
   });
@@ -1654,6 +1697,62 @@
       if (bloco.classList.contains('qs-diferencial')) bloco.style.transitionDelay = ((i % 2) * 120) + 'ms';
       observadorBlocos.observe(bloco);
     });
+  }
+
+  /* ---------- Fundo do Quem Somos ----------
+     A imagem de fundo (img/quem-somos-fundo.jpg) só é baixada quando a seção
+     chega a 600px da tela: a classe .qs-intro--carregada liga o fundo no CSS. */
+  var intro = document.querySelector('.qs-intro');
+  if (intro) {
+    if ('IntersectionObserver' in window) {
+      var observadorFundo = new IntersectionObserver(function (entradas) {
+        if (!entradas[0].isIntersecting) return;
+        intro.classList.add('qs-intro--carregada');
+        observadorFundo.disconnect();
+      }, { rootMargin: '600px 0px' });
+      observadorFundo.observe(intro);
+    } else {
+      intro.classList.add('qs-intro--carregada');
+    }
+  }
+
+  /* ---------- 3. Título "decodificando" ----------
+     Sempre que o título entra na tela, as letras de "Quem" e "Somos" passam
+     por caracteres aleatórios e vão se fixando da esquerda para a direita,
+     como um código sendo decifrado. O texto real fica no data-texto
+     (e no aria-label do <h2>, que é o que os leitores de tela leem). */
+  var GLIFOS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*<>/';
+  var titulo = document.querySelector('.qs-titulo');
+  var linhasTitulo = Array.prototype.slice.call(document.querySelectorAll('.qs-titulo [data-texto]'));
+
+  function decodificar(el, atraso) {
+    var final = el.getAttribute('data-texto');
+    var DURACAO = 850;   // ms por palavra
+    var inicio = null;
+    el.textContent = final.replace(/./g, function () { return GLIFOS.charAt(Math.floor(Math.random() * GLIFOS.length)); });
+    function passo(agora) {
+      if (inicio === null) inicio = agora + atraso;
+      var p = Math.max(0, Math.min((agora - inicio) / DURACAO, 1));
+      var fixas = Math.floor(p * final.length);
+      var texto = final.slice(0, fixas);
+      for (var i = fixas; i < final.length; i++) {
+        // troca os glifos só a cada ~2 quadros, para dar para ver as letras "rolando"
+        texto += Math.random() < .5 ? GLIFOS.charAt(Math.floor(Math.random() * GLIFOS.length)) : el.textContent.charAt(i) || final.charAt(i);
+      }
+      el.textContent = p < 1 ? texto : final;
+      if (p < 1) requestAnimationFrame(passo);
+    }
+    requestAnimationFrame(passo);
+  }
+
+  if (titulo && linhasTitulo.length && !semAnimacao && 'IntersectionObserver' in window) {
+    var decodificando = false;
+    new IntersectionObserver(function (entradas) {
+      if (!entradas[0].isIntersecting || decodificando) return;
+      decodificando = true;
+      linhasTitulo.forEach(function (el, i) { decodificar(el, i * 260); });
+      setTimeout(function () { decodificando = false; }, 1500);
+    }, { threshold: .6 }).observe(titulo);
   }
 })();
 </script>
