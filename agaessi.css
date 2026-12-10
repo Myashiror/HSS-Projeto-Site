@@ -1,7 +1,6 @@
 /* ==========================================================================
    AGAESSI — ASSISTENTE VIRTUAL DA HARD SYSTEM SANTOS (HSS)
-   Versão de teste, sem inteligência artificial: respostas prontas por
-   palavras-chave (a lógica está em agaessi.js).
+   Respostas automáticas por palavras-chave (a lógica está em agaessi.js).
 
    Todas as classes começam com "agaessi-" para não interferir no site.
    Os elementos do chat ficam com position: fixed, então não ocupam espaço
@@ -377,6 +376,12 @@
   color: var(--agaessi-texto-bolha-cliente);
   border-bottom-right-radius: 4px;
 }
+/* Mensagem de bloqueio (pergunta fora de automação e TI) */
+.agaessi-msg--bloqueio {
+  background: rgba(229, 83, 75, .12);
+  border: 1px solid rgba(229, 83, 75, .55);
+  border-left-width: 4px;
+}
 @keyframes agaessi-entrada {
   from { opacity: 0; transform: translateY(6px); }
   to   { opacity: 1; transform: none; }
@@ -493,7 +498,7 @@
 /* ---------- Campo de texto + enviar ---------- */
 .agaessi-rodape {
   flex: 0 0 auto;
-  padding: 12px 12px 8px;
+  padding: 12px;
   border-top: 1px solid var(--agaessi-borda);
   background: var(--agaessi-fundo-janela);
 }
@@ -591,7 +596,7 @@ body.menu-aberto .agaessi-balao { display: none; }
   }
   /* Respeita o "entalhe" e a barra inferior do iPhone */
   .agaessi-cabecalho { padding-top: calc(14px + env(safe-area-inset-top)); }
-  .agaessi-rodape { padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+  .agaessi-rodape { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
 
   /* Com a janela aberta, o botão redondo e o balão ficam escondidos */
   .agaessi--aberto .agaessi-lancador,

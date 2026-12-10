@@ -1,7 +1,14 @@
 /* ==========================================================================
    AGAESSI — ASSISTENTE VIRTUAL DA HARD SYSTEM SANTOS (HSS)
-   Versão de teste, SEM inteligência artificial: o robô procura
-   palavras-chave na mensagem e responde com textos prontos.
+
+   Como responde (modo atual: SÓ RESPOSTAS AUTOMÁTICAS, sem IA):
+     - Mensagens digitadas e botões de atalho usam as palavras-chave e as
+       respostas prontas de ASSUNTOS. Não precisa de servidor nem de API.
+     - Quando o assunto pede, mostra o botão do WhatsApp com a mensagem já
+       preenchida (encaminhamento para a equipe).
+
+   IA desligada: CONFIG.usarIA = false. O código da IA continua no arquivo
+   (e em api/ e agaessi-servidor/) só para o caso de ligar no futuro.
 
    Para incluir numa página:
      no <head>:          <link rel="stylesheet" href="agaessi.css">
@@ -10,7 +17,7 @@
    O que você costuma editar fica no começo deste arquivo:
      1. CONFIG    — telefone, e-mail, horário, tempos
      2. ATALHOS   — botões de atalho
-     3. ASSUNTOS  — palavras-chave e respostas
+     3. ASSUNTOS  — palavras-chave e respostas prontas
    ========================================================================== */
 
 (function () {
@@ -38,13 +45,21 @@
     // Mensagem padrão do WhatsApp (quando o assunto não tem uma própria)
     whatsappPadrao: 'Olá! Vim pelo site e gostaria de falar com a equipe da HSS.',
 
-    boasVindas: 'Olá! Eu sou o Agaessi, assistente virtual da Hard System Santos. Como posso te ajudar hoje? 🤖',
+    boasVindas: 'Olá! Eu sou o Agaessi, assistente virtual da Hard System Santos 🤖\n\n' +
+                'Escolha um assunto abaixo ou digite a sua dúvida sobre automação e TI:',
 
     textoBalao: 'Precisa de ajuda? Fale com o Agaessi!',
     segundosAteBalao: 5,                         // tempo até o balãozinho aparecer
 
-    tempoDigitando: 1000,                        // "digitando..." em milissegundos (1000 = 1 s)
-    limiteCaracteres: 300                        // tamanho máximo da mensagem do cliente
+    tempoDigitando: 1000,                        // "digitando..." das respostas prontas (1000 = 1 s)
+    limiteCaracteres: 300,                       // tamanho máximo da mensagem do cliente
+
+    // Inteligência artificial (Claude): DESLIGADA no momento.
+    // Para ligar no futuro: true + configurar agaessi-servidor (ver INSTALAR.md)
+    usarIA: false,                               // false = só respostas automáticas
+    apiUrl: 'api/agaessi.php',                   // endereço do backend no servidor do site
+    tempoLimiteIA: 60000,                        // espera máxima pela IA (60000 = 60 s)
+    mensagensDeContexto: 12                      // quantas mensagens anteriores a IA recebe
   };
 
 
@@ -98,7 +113,8 @@
       id: 'residencial',
       palavras: ['residencial', 'casa', 'residência', 'casa inteligente', 'iluminação',
                  'luz', 'luzes', 'cortina', 'persiana', 'alexa', 'google home',
-                 'assistente de voz', 'smart'],
+                 'assistente de voz', 'smart', 'automação', 'automatizar', 'climatização',
+                 'ar condicionado', 'som', 'home theater', 'cinema', 'apartamento'],
       resposta: 'A HSS transforma a sua casa numa casa inteligente 🏠✨\n\n' +
                 'Automatizamos iluminação, cortinas e persianas, climatização, assistentes de voz ' +
                 '(Alexa e Google Home) e câmeras, tudo controlado pelo celular ou por comando de voz.\n\n' +
@@ -138,7 +154,13 @@
       id: 'ti',
       palavras: ['ti', 'suporte', 'computador', 'notebook', 'pc', 'servidor', 'manutenção',
                  'formatar', 'formatação', 'lento', 'lentidão', 'vírus', 'impressora',
-                 'backup', 'técnico'],
+                 'backup', 'técnico',
+                 // programas e problemas comuns (palavras genéricas como "senha",
+                 // "sistema" ou "instalar" ficam de fora: puxariam para TI perguntas
+                 // de Wi-Fi, alarme, câmeras etc.)
+                 'excel', 'word', 'powerpoint', 'office', 'outlook', 'windows', 'programa',
+                 'software', 'planilha', 'antivírus', 'travando', 'travou', 'erro',
+                 'tela azul', 'licença', 'ativação'],
       resposta: 'Nosso suporte em TI resolve para você 💻\n\n' +
                 'Fazemos manutenção de computadores e notebooks, formatação, remoção de vírus, ' +
                 'configuração de impressoras, backup e suporte a servidores, para casas e empresas.\n\n' +
@@ -173,6 +195,32 @@
       mostrarWhatsApp: true
     },
 
+    // 6b. Painéis de LED
+    {
+      id: 'led',
+      palavras: ['led', 'painel de led', 'painéis', 'painel', 'telão', 'fachada', 'vitrine'],
+      resposta: 'Instalamos painéis de LED sob medida, indoor e outdoor 🖥️\n\n' +
+                'Para área da piscina, espaço gourmet e cobertura, ou para fachadas, vitrines, ' +
+                'lojas e salas de reunião, com imagem nítida mesmo no sol e resistência à maresia.\n\n' +
+                'Fale com a nossa equipe:',
+      whatsapp: 'Olá! Vim pelo site e gostaria de um orçamento de painel de LED.',
+      mostrarWhatsApp: true
+    },
+
+    // 6c. Projeto executivo / arquitetos e construtoras
+    {
+      id: 'projeto',
+      palavras: ['projeto', 'projeto executivo', 'obra', 'arquiteto', 'arquiteta',
+                 'arquitetura', 'construtora', 'reforma', 'parceria'],
+      resposta: 'Fazemos o projeto executivo de tecnologia da sua obra 📐\n\n' +
+                'Cada ponto de rede, cena de luz, cabo e o lugar do rack já ficam definidos ' +
+                'antes de as paredes fecharem. Trabalhamos junto com arquitetos e construtoras, ' +
+                'como um único fornecedor para rede, automação e segurança.\n\n' +
+                'Vamos conversar? Chame no WhatsApp:',
+      whatsapp: 'Olá! Vim pelo site e gostaria de falar sobre projeto executivo de tecnologia para uma obra.',
+      mostrarWhatsApp: true
+    },
+
     // 7. Orçamento (NUNCA informar preços aqui)
     {
       id: 'orcamento',
@@ -188,8 +236,9 @@
     // 8. Horário
     {
       id: 'horario',
-      palavras: ['horário', 'funciona', 'aberto', 'abre', 'fecha', 'sábado', 'domingo',
-                 'expediente'],
+      // ("funciona" ficou de fora: "meu PC não funciona" não é pergunta de horário)
+      palavras: ['horário', 'funcionamento', 'aberto', 'abre', 'fecha', 'sábado', 'domingo',
+                 'expediente', 'que horas', 'feriado'],
       resposta: 'Atendemos de segunda a sexta, das 08h00 às 18h00.'
     },
 
@@ -199,6 +248,17 @@
       palavras: ['telefone', 'contato', 'e-mail', 'email', 'número', 'ligar'],
       resposta: 'Você pode falar com a gente por aqui:',
       mostrarContatos: true,
+      mostrarWhatsApp: true
+    },
+
+    // 9b. Endereço
+    {
+      id: 'endereco',
+      palavras: ['endereço', 'onde fica', 'onde vocês ficam', 'localização', 'localizacao',
+                 'loja física', 'santos'],
+      resposta: 'Estamos na Av. Senador Pinheiro Machado, 30 – 65, Vila Matias, Santos – SP 📍\n\n' +
+                'Para visitas técnicas e orçamentos, fale antes com a nossa equipe:',
+      whatsapp: 'Olá! Vim pelo site e gostaria de falar com a equipe da HSS.',
       mostrarWhatsApp: true
     },
 
@@ -243,7 +303,9 @@
   // 13. Quando nenhuma palavra-chave é encontrada
   var NAO_ENTENDEU = {
     id: 'nao-entendeu',
-    resposta: 'Hmm, não entendi muito bem 🤔. Escolha um dos assuntos abaixo ou fale direto com nossa equipe:',
+    resposta: 'Desculpe, não encontrei esse assunto por aqui 🤔\n\n' +
+              'Eu atendo apenas dúvidas sobre automação e TI da Hard System Santos. ' +
+              'Escolha um dos assuntos abaixo ou fale direto com a nossa equipe:',
     mostrarWhatsApp: true,
     mostrarAtalhos: true
   };
@@ -482,7 +544,10 @@
   formulario.appendChild(campo);
   formulario.appendChild(botaoEnviar);
   rodape.appendChild(formulario);
-  rodape.appendChild(criar('p', 'agaessi-aviso', 'Assistente automático · versão de teste'));
+  // Aviso embaixo do campo: só aparece se a IA for ligada no futuro
+  if (CONFIG.usarIA) {
+    rodape.appendChild(criar('p', 'agaessi-aviso', 'Assistente com IA · pode cometer erros. Orçamentos com a equipe.'));
+  }
 
   janela.appendChild(cabecalho);
   janela.appendChild(areaMensagens);
@@ -538,7 +603,10 @@
       botao.addEventListener('click', function () {
         mensagemCliente(atalho.rotulo);
         var ids = [].concat(atalho.assunto);
-        ids.forEach(function (id) { responder(assuntoPorId(id)); });
+        ids.forEach(function (id, i) {
+          // O rótulo entra no histórico da IA uma vez só, antes da 1ª resposta
+          responder(assuntoPorId(id), i === 0 ? atalho.rotulo : null);
+        });
       });
       grupo.appendChild(botao);
     });
@@ -572,10 +640,25 @@
   function mostrarResposta(assunto) {
     var texto = typeof assunto.resposta === 'function' ? assunto.resposta() : assunto.resposta;
     var balaoRobo = mensagemRobo(texto);
+    if (assunto.bloqueio) balaoRobo.classList.add('agaessi-msg--bloqueio');
     if (assunto.mostrarContatos) listaContatos(balaoRobo);
     if (assunto.mostrarWhatsApp) botaoWhatsApp(assunto.whatsapp);
     if (assunto.mostrarAtalhos) botoesAtalho();
     rolarParaFim();
+  }
+
+
+  /* ---------- Histórico da conversa (enviado à IA como contexto) ----------
+     Cada pergunta entra junto com a sua resposta, na ordem certa,
+     mesmo que o cliente mande várias mensagens seguidas. */
+  var historico = [];
+
+  function registrar(textoCliente, assunto) {
+    var resposta = typeof assunto.resposta === 'function' ? assunto.resposta() : assunto.resposta;
+    if (textoCliente) historico.push({ papel: 'cliente', texto: textoCliente });
+    historico.push({ papel: 'agaessi', texto: resposta });
+    if (historico.length > 40) historico = historico.slice(-40);
+    return resposta;
   }
 
 
@@ -584,27 +667,108 @@
      seguidas, o robô responde uma de cada vez, na ordem. */
   var fila = Promise.resolve();
 
+  // Põe uma tarefa na fila. Se ela der erro, a fila continua andando.
+  function enfileirar(tarefa) {
+    fila = fila.then(tarefa).catch(function (erro) {
+      if (window.console) console.error('[Agaessi]', erro);
+    });
+  }
+
   function esperar(ms) {
     return new Promise(function (ok) { setTimeout(ok, ms); });
   }
 
-  function responder(assunto) {
-    fila = fila.then(function () {
-      var digitando = criar('div', 'agaessi-digitando');
-      var pontos = criar('span', 'agaessi-digitando__pontos');
-      pontos.setAttribute('aria-hidden', 'true');
-      pontos.appendChild(criar('span'));
-      pontos.appendChild(criar('span'));
-      pontos.appendChild(criar('span'));
-      digitando.appendChild(pontos);
-      digitando.appendChild(criar('span', null, CONFIG.nome + ' está digitando...'));
-      adicionar(digitando);
+  function mostrarDigitando() {
+    var digitando = criar('div', 'agaessi-digitando');
+    var pontos = criar('span', 'agaessi-digitando__pontos');
+    pontos.setAttribute('aria-hidden', 'true');
+    pontos.appendChild(criar('span'));
+    pontos.appendChild(criar('span'));
+    pontos.appendChild(criar('span'));
+    digitando.appendChild(pontos);
+    digitando.appendChild(criar('span', null, CONFIG.nome + ' está digitando...'));
+    return adicionar(digitando);
+  }
+
+  // Mostra a resposta e guarda pergunta + resposta no histórico.
+  // A resposta é calculada uma vez só (o horário pode mudar entre chamadas).
+  function exibir(assunto, textoCliente) {
+    var texto = registrar(textoCliente, assunto);
+    mostrarResposta({
+      resposta: texto,
+      whatsapp: assunto.whatsapp,
+      mostrarWhatsApp: assunto.mostrarWhatsApp,
+      mostrarContatos: assunto.mostrarContatos,
+      mostrarAtalhos: assunto.mostrarAtalhos,
+      bloqueio: assunto.bloqueio
+    });
+  }
+
+  // Resposta pronta (botões de atalho e plano B sem IA)
+  function responder(assunto, textoCliente) {
+    enfileirar(function () {
+      var digitando = mostrarDigitando();
 
       // Cerca de 1 segundo, com uma pequena variação para parecer natural
       var tempo = CONFIG.tempoDigitando * (0.85 + Math.random() * 0.3);
       return esperar(tempo).then(function () {
         digitando.remove();
-        mostrarResposta(assunto);
+        exibir(assunto, textoCliente);
+      });
+    });
+  }
+
+
+  /* ---------- Inteligência artificial ----------
+     Envia a mensagem para api/agaessi.php. O servidor guarda a chave da
+     API e fala com o Claude; o navegador nunca vê a chave. */
+  function perguntarIA(texto) {
+    var controle = typeof AbortController === 'function' ? new AbortController() : null;
+    var cronometro = controle ? setTimeout(function () { controle.abort(); }, CONFIG.tempoLimiteIA) : null;
+    var parar = function () { if (cronometro) clearTimeout(cronometro); };
+
+    return fetch(CONFIG.apiUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      signal: controle ? controle.signal : undefined,
+      body: JSON.stringify({
+        mensagem: texto,
+        historico: historico.slice(-CONFIG.mensagensDeContexto)
+      })
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (dados) { parar(); return dados || {}; },
+            function () { parar(); return {}; });   // sem rede, tempo esgotado ou resposta inválida
+  }
+
+  // Converte a resposta do servidor num "assunto" que o chat sabe mostrar.
+  // Devolve null quando a IA não respondeu (aí o chat usa as palavras-chave).
+  function assuntoDaIA(dados) {
+    if (dados.ok && typeof dados.resposta === 'string' && dados.resposta) {
+      // Pergunta fora de automação/TI: mensagem de bloqueio + atalhos
+      if (dados.foraDoAssunto === true) {
+        return { resposta: dados.resposta, bloqueio: true, mostrarAtalhos: true };
+      }
+      return {
+        resposta: dados.resposta,
+        mostrarWhatsApp: dados.mostrarWhatsApp === true,
+        whatsapp: dados.mensagemWhatsApp || undefined,
+        mostrarContatos: dados.mostrarContatos === true
+      };
+    }
+    if (dados.erro === 'limite' && typeof dados.mensagem === 'string') {
+      return { resposta: dados.mensagem, mostrarWhatsApp: true };
+    }
+    return null;
+  }
+
+  function responderComIA(texto) {
+    enfileirar(function () {
+      var digitando = mostrarDigitando();
+      return perguntarIA(texto).then(function (dados) {
+        digitando.remove();
+        exibir(assuntoDaIA(dados) || encontrarAssunto(texto), texto);
       });
     });
   }
@@ -617,7 +781,11 @@
     if (!texto) return;
     campo.value = '';
     mensagemCliente(texto);
-    responder(encontrarAssunto(texto));
+    if (CONFIG.usarIA && typeof fetch === 'function') {
+      responderComIA(texto);
+    } else {
+      responder(encontrarAssunto(texto), texto);
+    }
   });
 
 

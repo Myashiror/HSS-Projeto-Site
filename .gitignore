@@ -1,2 +1,7 @@
 # Configurações pessoais do Claude Code (não vão para o GitHub)
 .claude/settings.local.json
+
+# Agaessi: chave da API, dependências do Composer e contadores de uso
+agaessi-servidor/config.php
+agaessi-servidor/vendor/
+agaessi-servidor/dados/

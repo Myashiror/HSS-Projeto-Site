@@ -11,10 +11,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Sora:wght@500;600;700&amp;display=swap" rel="stylesheet">
 
   <!-- Estilos do site -->
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261210d">
 
   <!-- Agaessi: assistente virtual (chat) -->
-  <link rel="stylesheet" href="agaessi.css">
+  <link rel="stylesheet" href="agaessi.css?v=20261209">
 </head>
 <body>
 
@@ -62,6 +62,8 @@
         <a class="menu__link" href="#arquitetos"><span class="menu__nome">Arquitetos</span></a>
         <a class="menu__link" href="#duvidas"><span class="menu__nome">Dúvidas</span></a>
         <a class="menu__link" href="#contato"><span class="menu__nome">Contato</span></a>
+        <!-- Troca para a página de TI corporativo (fica à direita: seta →) -->
+        <a class="menu__link menu__link--trocar menu__link--trocar-dir" href="#corporativo"><span class="menu__nome">TI Corporativo</span><span class="menu__num" aria-hidden="true">→</span></a>
         <!-- Só aparece no painel do celular, fixo no fim -->
         <a class="menu__whatsapp" href="https://wa.me/551333947707">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"></path><path d="M9.2 9.3c.3 2.3 2.2 4.3 4.6 4.8l1.1-1.1 1.8.8-.4 1.6c-3.6.4-7.6-3.4-7.3-7.2l1.6-.4.8 1.8z"></path></svg>
@@ -73,13 +75,35 @@
 
       <!-- Instagram + WhatsApp + botão do menu (este só aparece em telas menores) -->
       <div class="cabecalho__acoes">
-        <a class="botao-instagram" href="https://www.instagram.com/hssoficial" aria-label="Instagram da HSS (@hssoficial)">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E4A773" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6" fill="#E4A773"></circle></svg>
-        </a>
-        <a class="botao-whatsapp" href="https://wa.me/551333947707" aria-label="WhatsApp (13) 3394-7707" title="WhatsApp (13) 3394-7707">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"></path><path d="M9.2 9.3c.3 2.3 2.2 4.3 4.6 4.8l1.1-1.1 1.8.8-.4 1.6c-3.6.4-7.6-3.4-7.3-7.2l1.6-.4.8 1.8z"></path></svg>
-          WhatsApp <span class="seta" aria-hidden="true">↗</span>
-        </a>
+        <!-- Redes: só o ícone de cada app, nas cores de cada um.
+             No topo da página ficam aqui no cabeçalho; ao rolar para baixo
+             (classe cabecalho--rolado) saem do cabeçalho e viram botões
+             flutuantes no canto inferior direito (seção 20 do styles.css). -->
+        <div class="cabecalho__redes">
+          <a class="rede-botao rede-botao--instagram" href="https://www.instagram.com/hssoficial" aria-label="Instagram da HSS (@hssoficial)" title="Instagram @hssoficial">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"></circle></svg>
+          </a>
+          <a class="rede-botao rede-botao--whatsapp" href="https://wa.me/551333947707" aria-label="Falar com a HSS pelo WhatsApp (13) 3394-7707" title="WhatsApp (13) 3394-7707">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"></path></svg>
+          </a>
+        </div>
+        <!-- Perfil: abre um menu com "Solicitar orçamento" e "Área restrita"
+             (comportamento no script "PERFIL" no fim do arquivo) -->
+        <div class="perfil">
+          <button class="perfil__botao" type="button" aria-label="Opções do cliente" aria-haspopup="true" aria-expanded="false" aria-controls="perfil-opcoes-residencial">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
+          </button>
+          <div class="perfil__opcoes" id="perfil-opcoes-residencial" hidden>
+            <a class="perfil__opcao" href="#contato">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6"></path><path d="M8 13h8M8 17h5"></path></svg>
+              Solicitar orçamento
+            </a>
+            <a class="perfil__opcao" href="http://suporte.hardsystemsantos.com.br/glpi/">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+              Área restrita
+            </a>
+          </div>
+        </div>
         <button class="cabecalho__hamburguer" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-residencial">
           <span></span><span></span><span></span>
         </button>
@@ -98,8 +122,8 @@
 
         <!-- Chips para alternar entre residencial e corporativo -->
         <div class="grupo-chips">
-          <a class="chip chip--ativo" href="#inicio">Automação residencial</a>
-          <a class="chip" href="#corporativo">Soluções corporativas</a>
+          <a class="chip chip--ativo" href="#inicio">Automação inteligente</a>
+          <a class="chip" href="#corporativo">TI Corporativo</a>
         </div>
 
         <h1 class="hero__titulo">Sua casa inteira em um só toque ou comando.</h1>
@@ -555,10 +579,8 @@
   </section>
 
 
-  <!-- ==================== WHATSAPP FLUTUANTE ==================== -->
-  <a class="whatsapp-flutuante" href="https://wa.me/551333947707" aria-label="Falar com a HSS pelo WhatsApp">
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B2E17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"></path><path d="M9.2 9.3c.3 2.3 2.2 4.3 4.6 4.8l1.1-1.1 1.8.8-.4 1.6c-3.6.4-7.6-3.4-7.3-7.2l1.6-.4.8 1.8z"></path></svg>
-  </a>
+  <!-- WhatsApp flutuante: removido desta página. Agora os botões de
+       Instagram e WhatsApp do cabeçalho viram flutuantes ao rolar a página. -->
 
 
   <!-- ==================== RODAPÉ ====================
@@ -676,7 +698,8 @@
       </a>
 
       <nav class="menu menu--vidro" id="menu-corporativo" aria-label="Projeto corporativo">
-        <a class="menu__link menu__link--voltar" href="#inicio"><span class="menu__num" aria-hidden="true">←</span><span class="menu__nome">Site residencial</span></a>
+        <!-- Troca para a página de automação (fica à esquerda: seta ←) -->
+        <a class="menu__link menu__link--trocar menu__link--trocar-esq" href="#inicio"><span class="menu__num" aria-hidden="true">←</span><span class="menu__nome">Automação</span></a>
         <a class="menu__link" href="#corp-solucoes"><span class="menu__nome">Soluções</span></a>
         <a class="menu__link" href="#corp-racks"><span class="menu__nome">Nossos racks</span></a>
         <a class="menu__link" href="#corp-contrato"><span class="menu__nome">Contrato de TI</span></a>
@@ -690,11 +713,37 @@
       </nav>
 
       <div class="cabecalho__acoes">
-        <!-- Clientes com contrato: abre o sistema de chamados (GLPI) -->
-        <a class="botao-whatsapp botao-chamado" href="http://suporte.hardsystemsantos.com.br/glpi/" title="Já sou cliente: abrir chamado">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"></path><rect x="3" y="14" width="4" height="6" rx="1.5"></rect><rect x="17" y="14" width="4" height="6" rx="1.5"></rect></svg>
-          Abrir chamado <span class="seta" aria-hidden="true">↗</span>
-        </a>
+        <!-- Redes: mesmo comportamento da página residencial (viram
+             flutuantes ao rolar; seção 20 do styles.css) -->
+        <div class="cabecalho__redes">
+          <a class="rede-botao rede-botao--instagram" href="https://www.instagram.com/hssoficial" aria-label="Instagram da HSS (@hssoficial)" title="Instagram @hssoficial">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"></circle></svg>
+          </a>
+          <a class="rede-botao rede-botao--whatsapp" href="https://wa.me/551333947707" aria-label="Falar com a HSS pelo WhatsApp (13) 3394-7707" title="WhatsApp (13) 3394-7707">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"></path></svg>
+          </a>
+        </div>
+        <!-- Perfil: mesmo menu da página residencial + "Abrir chamado"
+             (clientes com contrato; só nesta página) -->
+        <div class="perfil">
+          <button class="perfil__botao" type="button" aria-label="Opções do cliente" aria-haspopup="true" aria-expanded="false" aria-controls="perfil-opcoes-corporativo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
+          </button>
+          <div class="perfil__opcoes" id="perfil-opcoes-corporativo" hidden>
+            <a class="perfil__opcao" href="#corp-contato">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6"></path><path d="M8 13h8M8 17h5"></path></svg>
+              Solicitar orçamento
+            </a>
+            <a class="perfil__opcao" href="http://suporte.hardsystemsantos.com.br/glpi/">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"></path><rect x="3" y="14" width="4" height="6" rx="1.5"></rect><rect x="17" y="14" width="4" height="6" rx="1.5"></rect></svg>
+              Abrir chamado
+            </a>
+            <a class="perfil__opcao" href="http://suporte.hardsystemsantos.com.br/glpi/">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+              Área restrita
+            </a>
+          </div>
+        </div>
         <button class="cabecalho__hamburguer" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-corporativo">
           <span></span><span></span><span></span>
         </button>
@@ -712,8 +761,8 @@
       <div class="hero__texto">
 
         <div class="grupo-chips">
-          <a class="chip" href="#inicio">Automação residencial</a>
-          <a class="chip chip--ativo" href="#corporativo">Soluções corporativas</a>
+          <a class="chip" href="#inicio">Automação inteligente</a>
+          <a class="chip chip--ativo" href="#corporativo">TI Corporativo</a>
         </div>
 
         <h1 class="hero__titulo hero__titulo--corporativo">Tecnologia que mantém a sua empresa funcionando.</h1>
@@ -961,10 +1010,8 @@
   </section>
 
 
-  <!-- ==================== WHATSAPP FLUTUANTE ==================== -->
-  <a class="whatsapp-flutuante" href="https://wa.me/551333947707" aria-label="Falar com a HSS pelo WhatsApp">
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B2E17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"></path><path d="M9.2 9.3c.3 2.3 2.2 4.3 4.6 4.8l1.1-1.1 1.8.8-.4 1.6c-3.6.4-7.6-3.4-7.3-7.2l1.6-.4.8 1.8z"></path></svg>
-  </a>
+  <!-- WhatsApp flutuante: removido desta página. Agora os botões de
+       Instagram e WhatsApp do cabeçalho viram flutuantes ao rolar a página. -->
 
 
   <!-- ==================== RODAPÉ ====================
@@ -1075,6 +1122,56 @@
 </script>
 
 
+<!-- ######################################################################
+     SCRIPT — PERFIL (botão com ícone de pessoa no cabeçalho)
+     ######################################################################
+     - Clicar no botão abre/fecha o menu (Solicitar orçamento / Área restrita).
+     - Fecha ao clicar numa opção, ao clicar fora ou ao apertar ESC.
+-->
+<script>
+(function () {
+  var perfis = Array.prototype.slice.call(document.querySelectorAll('.perfil'));
+
+  function fechar(perfil) {
+    perfil.querySelector('.perfil__botao').setAttribute('aria-expanded', 'false');
+    perfil.querySelector('.perfil__opcoes').hidden = true;
+  }
+  function fecharTodos() { perfis.forEach(fechar); }
+
+  perfis.forEach(function (perfil) {
+    var botao = perfil.querySelector('.perfil__botao');
+    var opcoes = perfil.querySelector('.perfil__opcoes');
+
+    botao.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var abrir = opcoes.hidden;
+      fecharTodos();
+      if (abrir) {
+        opcoes.hidden = false;
+        botao.setAttribute('aria-expanded', 'true');
+      }
+    });
+    opcoes.addEventListener('click', function (e) {
+      if (e.target.closest('a')) fechar(perfil);
+    });
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.perfil')) fecharTodos();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    perfis.forEach(function (perfil) {
+      if (!perfil.querySelector('.perfil__opcoes').hidden) {
+        fechar(perfil);
+        perfil.querySelector('.perfil__botao').focus();
+      }
+    });
+  });
+})();
+</script>
+
+
 
 <!-- ######################################################################
      SCRIPT — TROCA ENTRE PÁGINA RESIDENCIAL E CORPORATIVA
@@ -1082,7 +1179,8 @@
      Como funciona:
      - Links para #corporativo ou #corp-... mostram a página corporativa.
      - Links clicados DENTRO da página corporativa que não sejam #corp-...
-       (ex.: "← Site residencial") voltam para a página residencial.
+       (ex.: "← Automação") voltam para a página residencial.
+     - Ao mudar de página, roda a transição (painel com grade + feixe cobre).
      - Links internos da residencial (#wifi, #obras...) funcionam normalmente,
        sem passar pelo script.
 -->
@@ -1103,19 +1201,12 @@
     document.body.classList.toggle('mostrar-residencial', !corporativa);
   }
 
-  /* Observa todos os cliques em links internos (que começam com #) */
-  document.addEventListener('click', function (evento) {
-    var link = evento.target.closest('a[href^="#"]');
-    if (!link) return;
+  function corporativaVisivel() {
+    return getComputedStyle(paginaCorporativa).display !== 'none';
+  }
 
-    var destino = link.getAttribute('href');
-    var vaiParaCorporativa = ehDestinoCorporativo(destino);
-    var estaNaCorporativa = paginaCorporativa.contains(link);
-
-    // Link comum da página residencial: deixa o navegador rolar normalmente
-    if (!vaiParaCorporativa && !estaNaCorporativa) return;
-
-    evento.preventDefault();
+  /* Troca de página de fato + rolagem + endereço */
+  function irPara(destino, vaiParaCorporativa) {
     mostrarPagina(vaiParaCorporativa);
 
     // "#inicio" e "#corporativo" levam ao topo; os demais rolam até a seção
@@ -1129,6 +1220,77 @@
 
     // Atualiza o endereço na barra do navegador sem recarregar a página
     try { history.replaceState(null, '', destino); } catch (erro) {}
+
+    // Avisa o script do cabeçalho para medir o menu da página que apareceu
+    window.dispatchEvent(new Event('hss:pagina-trocada'));
+  }
+
+  /* ---------- Transição "tecnológica" entre as páginas ----------
+     Um painel escuro com grade varre a tela atrás de um feixe cobre,
+     mostra o nome do destino ("> TI CORPORATIVO" / "> AUTOMAÇÃO"),
+     troca a página por trás e varre de novo, revelando a nova página.
+     Indo para a corporativa a varredura é da esquerda para a direita;
+     voltando para a automação, da direita para a esquerda.
+     Tempos: DURACAO igual à animação "troca-*" da seção 21b do styles.css. */
+  var DURACAO = 900;          // ms, transição inteira
+  var MOMENTO_DA_TROCA = 380; // ms, quando a tela está toda coberta
+  var trocando = false;
+  var semAnimacao = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  var troca = document.createElement('div');
+  troca.className = 'troca';
+  troca.setAttribute('aria-hidden', 'true');
+  troca.innerHTML =
+    '<div class="troca__camada"><div class="troca__painel"></div><div class="troca__feixe"></div></div>' +
+    '<div class="troca__rotulo"><span class="troca__prompt">&gt;_</span> <span class="troca__texto"></span>' +
+    '<span class="troca__barra"></span></div>';
+  document.body.appendChild(troca);
+  var trocaTexto = troca.querySelector('.troca__texto');
+
+  function trocarComEfeito(destino, vaiParaCorporativa) {
+    if (semAnimacao.matches) { irPara(destino, vaiParaCorporativa); return; }
+
+    trocando = true;
+    trocaTexto.textContent = vaiParaCorporativa ? 'TI CORPORATIVO' : 'AUTOMAÇÃO';
+    troca.classList.toggle('troca--esquerda', !vaiParaCorporativa);
+    troca.classList.remove('troca--ativa');
+    void troca.offsetWidth;   // reinicia a animação
+    troca.classList.add('troca--ativa');
+
+    setTimeout(function () {
+      irPara(destino, vaiParaCorporativa);
+      // Conteúdo do topo da nova página entra com um leve "foco"
+      document.body.classList.add('pagina-entrando');
+      setTimeout(function () { document.body.classList.remove('pagina-entrando'); }, 1100);
+    }, MOMENTO_DA_TROCA);
+
+    setTimeout(function () {
+      troca.classList.remove('troca--ativa');
+      trocando = false;
+    }, DURACAO);
+  }
+
+  /* Observa todos os cliques em links internos (que começam com #) */
+  document.addEventListener('click', function (evento) {
+    var link = evento.target.closest('a[href^="#"]');
+    if (!link) return;
+
+    var destino = link.getAttribute('href');
+    var vaiParaCorporativa = ehDestinoCorporativo(destino);
+    var estaNaCorporativa = paginaCorporativa.contains(link);
+
+    // Link comum da página residencial: deixa o navegador rolar normalmente
+    if (!vaiParaCorporativa && !estaNaCorporativa) return;
+
+    evento.preventDefault();
+    if (trocando) return;   // ignora cliques durante a transição
+
+    // Só anima quando muda de página; links internos da mesma página só rolam
+    if (vaiParaCorporativa !== corporativaVisivel()) {
+      trocarComEfeito(destino, vaiParaCorporativa);
+    } else {
+      irPara(destino, vaiParaCorporativa);
+    }
   }, true);
 
 })();
@@ -1228,7 +1390,7 @@
         entradas.forEach(function (entrada) {
           if (!entrada.isIntersecting) return;
           var link = linkDaSecao[entrada.target.id];
-          if (link && !link.classList.contains('menu__link--voltar')) {
+          if (link && !link.classList.contains('menu__link--trocar')) {
             marcarAtivo(link);
           } else if (entrada.target.classList.contains('hero')) {
             marcarAtivo(null); // voltou ao topo: nenhum item ativo
@@ -1256,7 +1418,7 @@
     menu.addEventListener('click', function (evento) {
       var link = evento.target.closest('a');
       if (!link) return;
-      if (link.classList.contains('menu__link') && !link.classList.contains('menu__link--voltar')) {
+      if (link.classList.contains('menu__link') && !link.classList.contains('menu__link--trocar')) {
         marcarAtivo(link); // resposta imediata, sem esperar a rolagem
       }
       if (painelAberto()) abrirPainel(false);
@@ -1318,6 +1480,7 @@
   }, { passive: true });
 
   window.addEventListener('resize', reposicionarTodos);
+  window.addEventListener('hss:pagina-trocada', reposicionarTodos);
   // A fonte mono muda a largura dos itens quando termina de carregar
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(reposicionarTodos);
 
@@ -1328,7 +1491,7 @@
 </script>
 
 <!-- Agaessi: assistente virtual (chat) -->
-<script src="agaessi.js" defer></script>
+<script src="agaessi.js?v=20261209" defer></script>
 
 </body>
 </html>

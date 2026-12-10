@@ -280,12 +280,12 @@ section { scroll-margin-top: 100px; }
 .chip {
   display: inline-flex;
   align-items: center;
-  padding: 9px 18px;
+  padding: 12px 24px;
   border-radius: 999px;
   border: 1px solid rgba(228, 167, 115, .45);
   background: rgba(228, 167, 115, .08);
   color: var(--cor-destaque);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -469,7 +469,7 @@ section { scroll-margin-top: 100px; }
   border: 1px solid var(--cab-borda);
   border-radius: 16px;
 }
-/* Cada item do menu (só o nome; a seta do "← Site residencial" usa .menu__num) */
+/* Cada item do menu (só o nome; as setas de "← Automação" e "TI Corporativo →" usam .menu__num) */
 .menu__link {
   position: relative;
   z-index: 1;                    /* acima do indicador */
@@ -486,7 +486,7 @@ section { scroll-margin-top: 100px; }
   white-space: nowrap;
   transition: color .2s ease;
 }
-/* Seta do "← Site residencial" (menu corporativo) */
+/* Setas dos links de troca de página */
 .menu__num {
   font-family: var(--fonte-mono);
   font-size: 14px;
@@ -500,9 +500,36 @@ section { scroll-margin-top: 100px; }
 .menu__link:hover .menu__num,
 .menu__link:focus-visible .menu__num,
 .menu__link--ativo .menu__num { color: var(--cor-destaque); }
-/* Link "← Site residencial" no menu corporativo */
-.menu__link--voltar,
-.menu__link--voltar .menu__num { color: var(--cor-destaque); }
+/* Links de troca de página: "← Automação" (menu corporativo, à esquerda)
+   e "TI Corporativo →" (menu residencial, à direita).
+   Destacados: fundo salmão (mesma cor do botão do WhatsApp) e texto escuro. */
+.menu .menu__link--trocar,
+.menu .menu__link--trocar:hover,
+.menu .menu__link--trocar:focus-visible,
+.menu .menu__link--trocar .menu__num {
+  color: #131519;
+}
+.menu .menu__link--trocar {
+  z-index: 2;                      /* acima do indicador deslizante */
+  background: var(--cor-destaque);
+  font-weight: 600;
+  transition: box-shadow .25s ease, background .2s ease;
+}
+.menu .menu__link--trocar:hover,
+.menu .menu__link--trocar:focus-visible {
+  background: #F0BE92;
+  box-shadow: 0 0 20px rgba(228, 167, 115, .45);   /* brilho, como o WhatsApp */
+}
+.menu__link--trocar .menu__num {
+  display: inline-block;
+  font-weight: 600;
+  transition: transform .25s cubic-bezier(.2, .8, .2, 1);
+}
+/* A seta "puxa" para o lado da outra página */
+.menu__link--trocar-esq:hover .menu__num,
+.menu__link--trocar-esq:focus-visible .menu__num { transform: translateX(-4px); }
+.menu__link--trocar-dir:hover .menu__num,
+.menu__link--trocar-dir:focus-visible .menu__num { transform: translateX(4px); }
 
 /* Indicador deslizante: um único chip atrás dos itens.
    O script define --ind-x (posição) e --ind-largura (largura). */
@@ -585,8 +612,14 @@ section { scroll-margin-top: 100px; }
   align-items: center;
   gap: 10px;
 }
-/* Instagram: botão quadrado só com ícone */
-.botao-instagram {
+/* Redes (Instagram + WhatsApp): só o ícone, nas cores de cada app.
+   No topo ficam no cabeçalho; ao rolar viram flutuantes (seção 20). */
+.cabecalho__redes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.rede-botao {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -594,15 +627,82 @@ section { scroll-margin-top: 100px; }
   height: 42px;
   box-sizing: border-box;
   border-radius: 10px;
-  border: 1px solid var(--cab-borda);
-  background: var(--cab-capsula);   /* fundo próprio: fica visível sobre a foto do hero */
+  color: #fff;
   text-decoration: none;
+  transition: transform .2s ease, box-shadow .2s ease, width .3s ease, height .3s ease, border-radius .3s ease;
+}
+.rede-botao--instagram {
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+}
+.rede-botao--whatsapp { background: var(--cor-whatsapp); }
+.rede-botao:hover,
+.rede-botao:focus-visible {
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+}
+/* Perfil: botão com ícone de pessoa que abre "Solicitar orçamento" e
+   "Área restrita" (script "PERFIL" no fim do index.html) */
+.perfil { position: relative; }
+.perfil__botao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  box-sizing: border-box;
+  border-radius: 999px;
+  border: 1px solid var(--cab-borda);
+  background: var(--cab-capsula);
+  color: var(--cor-destaque);
+  cursor: pointer;
   transition: border-color .2s ease, background .2s ease;
 }
-.botao-instagram:hover {
+.perfil__botao:hover,
+.perfil__botao[aria-expanded="true"] {
   border-color: var(--cor-destaque);
   background: var(--cab-chip);
 }
+.perfil__opcoes {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 5;
+  min-width: 220px;
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid var(--cab-borda);
+  background: var(--cab-capsula);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .5);
+  animation: perfil-abrir .18s ease both;
+}
+.perfil__opcoes[hidden] { display: none; }
+.perfil__opcao {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 8px;
+  color: var(--cor-texto);
+  font-family: var(--fonte-titulo);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .15s ease, color .15s ease;
+}
+.perfil__opcao svg { color: var(--cor-destaque); flex: 0 0 auto; }
+.perfil__opcao:hover,
+.perfil__opcao:focus-visible {
+  background: var(--cab-chip);
+  color: var(--cor-destaque);
+}
+@keyframes perfil-abrir {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: none; }
+}
+
 /* WhatsApp: fundo cobre, ícone + "WhatsApp" + seta ↗ */
 .botao-whatsapp,
 .menu__whatsapp {
@@ -668,7 +768,8 @@ section { scroll-margin-top: 100px; }
 /* Página não rola por trás do painel aberto */
 body.menu-aberto { overflow: hidden; }
 /* Com o menu aberto, o WhatsApp flutuante sai da frente (o painel já tem o seu botão de WhatsApp) */
-body.menu-aberto .whatsapp-flutuante { display: none; }
+body.menu-aberto .whatsapp-flutuante,
+body.menu-aberto .cabecalho--rolado .cabecalho__redes { display: none; }
 
 
 /* ==========================================================================
@@ -1577,6 +1678,43 @@ body.menu-aberto .whatsapp-flutuante { display: none; }
 }
 .whatsapp-flutuante svg { width: 28px; height: 28px; }
 
+/* ---------- Redes do cabeçalho viram flutuantes ao rolar ----------
+   Quando o script marca .cabecalho--rolado (rolou mais de 50px), o grupo
+   Instagram + WhatsApp sai do cabeçalho e fica fixo no canto inferior
+   direito: WhatsApp no lugar do antigo botão verde, Instagram ao lado.
+   O Agaessi continua logo acima do WhatsApp. Ao voltar ao topo, os
+   botões retornam ao cabeçalho. */
+.cabecalho--rolado .cabecalho__redes {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 50;
+  gap: 12px;
+  animation: redes-entrar .35s ease both;
+}
+.cabecalho--rolado .rede-botao {
+  width: 60px;
+  height: 60px;
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+}
+.cabecalho--rolado .rede-botao svg { width: 28px; height: 28px; }
+.cabecalho--rolado .rede-botao:hover { transform: translateY(-3px); }
+/* De volta ao topo: entram de novo no cabeçalho com um fade curto */
+.cabecalho:not(.cabecalho--rolado) .cabecalho__redes { animation: redes-entrar-topo .3s ease both; }
+
+@keyframes redes-entrar {
+  from { opacity: 0; transform: translateY(16px) scale(.9); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes redes-entrar-topo {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cabecalho__redes { animation: none !important; }
+}
+
 
 /* ==========================================================================
    21. TROCA DE PÁGINA (residencial ↔ corporativa)
@@ -1597,6 +1735,145 @@ body.mostrar-corporativo #pagina-corporativa { display: block !important; }
 body.mostrar-corporativo #pagina-residencial { display: none !important; }
 body.mostrar-residencial #pagina-residencial { display: block !important; }
 body.mostrar-residencial #pagina-corporativa { display: none !important; }
+
+
+/* ==========================================================================
+   21b. TRANSIÇÃO ENTRE AS PÁGINAS (efeito "tecnológico")
+   O script da troca (fim do HTML) cria o elemento .troca e liga a classe
+   .troca--ativa por 900ms. Linha do tempo (% de 900ms):
+     0–40%   painel escuro com grade entra varrendo a tela atrás de um feixe cobre
+     40–60%  tela coberta: aparece "> TI CORPORATIVO" / "> AUTOMAÇÃO";
+             a página é trocada por trás (aos 380ms)
+     60–100% o painel sai varrendo, revelando a nova página
+   .troca--esquerda espelha a varredura (voltando para a automação).
+   Mudou a duração? Atualize DURACAO e MOMENTO_DA_TROCA no script.
+   ========================================================================== */
+.troca {
+  position: fixed;
+  inset: 0;
+  z-index: 55;                     /* acima do cabeçalho (40) e do WhatsApp (50), abaixo do chat (60) */
+  pointer-events: none;
+  visibility: hidden;
+}
+.troca--ativa { visibility: visible; }
+
+/* Camada que varre (espelhada no sentido da esquerda) */
+.troca__camada {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.troca--esquerda .troca__camada { transform: scaleX(-1); }
+
+/* Painel: fundo escuro + grade fina cobre + linhas de varredura horizontais */
+.troca__painel {
+  position: absolute;
+  inset: 0;
+  background-color: #0F1114;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 4px),
+    linear-gradient(rgba(228, 167, 115, .08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(228, 167, 115, .08) 1px, transparent 1px);
+  background-size: auto, 48px 48px, 48px 48px;
+  clip-path: inset(0 100% 0 0);
+}
+.troca--ativa .troca__painel { animation: troca-painel .9s cubic-bezier(.7, 0, .3, 1) both; }
+
+@keyframes troca-painel {
+  0%   { clip-path: inset(0 100% 0 0); }
+  40%  { clip-path: inset(0 0 0 0); }
+  60%  { clip-path: inset(0 0 0 0); }
+  100% { clip-path: inset(0 0 0 100%); }
+}
+
+/* Feixe cobre na borda que varre, com rastro luminoso */
+.troca__feixe {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  margin-left: -2px;
+  background: var(--cor-destaque);
+  box-shadow: 0 0 14px 3px rgba(228, 167, 115, .75), 0 0 48px 10px rgba(228, 167, 115, .25);
+  opacity: 0;
+}
+.troca__feixe::before {           /* rastro atrás do feixe */
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 3px;
+  width: 140px;
+  background: linear-gradient(90deg, transparent, rgba(228, 167, 115, .18));
+}
+.troca--ativa .troca__feixe { animation: troca-feixe .9s cubic-bezier(.7, 0, .3, 1) both; }
+
+@keyframes troca-feixe {
+  0%    { transform: translateX(0);     opacity: 1; }
+  40%   { transform: translateX(100vw); opacity: 1; }
+  41%   { transform: translateX(100vw); opacity: 0; }
+  59%   { transform: translateX(0);     opacity: 0; }
+  60%   { transform: translateX(0);     opacity: 1; }
+  100%  { transform: translateX(100vw); opacity: 1; }
+}
+
+/* Rótulo central: ">_ TI CORPORATIVO" + barra de carregamento */
+.troca__rotulo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--fonte-mono);
+  font-size: clamp(16px, 2.4vw, 24px);
+  letter-spacing: .18em;
+  color: var(--cor-destaque);
+  white-space: nowrap;
+  text-shadow: 0 0 18px rgba(228, 167, 115, .55);
+  opacity: 0;
+}
+.troca--ativa .troca__rotulo { animation: troca-rotulo .9s linear both; }
+.troca__prompt { animation: troca-cursor .3s steps(1) infinite; }
+.troca__barra {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -14px;
+  height: 2px;
+  background: var(--cor-destaque);
+  box-shadow: 0 0 10px rgba(228, 167, 115, .7);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.troca--ativa .troca__barra { animation: troca-barra .9s cubic-bezier(.4, 0, .2, 1) both; }
+
+@keyframes troca-rotulo {
+  0%, 30% { opacity: 0; letter-spacing: .5em; }
+  42%     { opacity: 1; letter-spacing: .18em; }
+  62%     { opacity: 1; }
+  72%, 100% { opacity: 0; }
+}
+@keyframes troca-barra {
+  0%, 35% { transform: scaleX(0); }
+  60%     { transform: scaleX(1); }
+  100%    { transform: scaleX(1); }
+}
+@keyframes troca-cursor {
+  50% { opacity: .2; }
+}
+
+/* Topo da nova página entra com um leve "foco" depois da varredura */
+.pagina-entrando .hero__texto { animation: pagina-entrada .7s .2s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes pagina-entrada {
+  from { opacity: 0; transform: translateY(18px); filter: blur(6px); }
+  to   { opacity: 1; transform: none;             filter: none; }
+}
+
+/* Quem prefere menos movimento: o script troca a página sem animação */
+@media (prefers-reduced-motion: reduce) {
+  .troca { display: none; }
+  .pagina-entrando .hero__texto { animation: none; }
+}
 
 
 /* ==========================================================================
@@ -1675,6 +1952,21 @@ body.mostrar-residencial #pagina-corporativa { display: none !important; }
     color: var(--cor-texto);
   }
   .menu__num { font-size: 22px; }
+
+  /* Links de troca de página no painel: faixa salmão, sem a linha de baixo */
+  .menu .menu__link--trocar,
+  .menu .menu__link--trocar:hover {
+    align-items: center;
+    padding: 16px 18px;
+    margin: 8px 0;
+    border-bottom: 0;
+    border-radius: 12px;
+    color: #131519;
+  }
+  /* Mantém a entrada em cascata do painel (abaixo) também nestes links */
+  .menu .menu__link--trocar {
+    transition: opacity .45s ease, transform .45s cubic-bezier(.2, .8, .2, 1), background .2s ease;
+  }
 
   /* WhatsApp preso no fim do painel */
   .menu__whatsapp {
@@ -1817,6 +2109,23 @@ body.mostrar-residencial #pagina-corporativa { display: none !important; }
 
   /* Com botões separados, o chip deslizante não é usado */
   .menu--vidro .menu__indicador { display: none; }
+
+  /* Botões de troca de página ("← Automação" / "TI Corporativo →"):
+     destacados em salmão, sólidos (sem vidro) */
+  .menu--vidro .menu__link.menu__link--trocar {
+    background: var(--cor-destaque);
+    border-color: var(--cor-destaque);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+    transition: background .2s ease, box-shadow .25s ease;
+  }
+  .menu--vidro .menu__link.menu__link--trocar:hover,
+  .menu--vidro .menu__link.menu__link--trocar:focus-visible {
+    background: #F0BE92;
+    border-color: #F0BE92;
+    box-shadow: 0 0 20px rgba(228, 167, 115, .45);
+  }
 }
 /* Telas médias: botões mais próximos para caber na linha */
 @media (min-width: 1081px) and (max-width: 1200px) {
