@@ -14,10 +14,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- JetBrains Mono: fonte monoespaçada do cabeçalho (setas dos botões) -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Sora:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Sora:wght@300;500;600;700;800&amp;display=swap" rel="stylesheet">
 
   <!-- Estilos do site -->
-  <link rel="stylesheet" href="styles.css?v=20261210f">
+  <link rel="stylesheet" href="styles.css?v=20261211">
 
   <!-- Agaessi: assistente virtual (chat) -->
   <link rel="stylesheet" href="agaessi.css?v=20261209">
@@ -32,6 +32,8 @@
     2. #pagina-corporativa  → soluções de TI para empresas
   A troca entre elas é feita pelo script no fim do arquivo
   e pelas regras da seção 21 do styles.css.
+  A seção #quem-somos fica na página residencial (estilos: seção 24 do styles.css);
+  o link \"Quem Somos\" do menu de TI troca para ela.
 
   Imagens: pasta img/
 -->
@@ -67,8 +69,7 @@
         <a class="menu__link" href="#led"><span class="menu__nome">Painéis de LED</span></a>
         <a class="menu__link" href="#arquitetos"><span class="menu__nome">Arquitetos</span></a>
         <a class="menu__link" href="#duvidas"><span class="menu__nome">Dúvidas</span></a>
-        <!-- Página separada: quem-somos/index.html (URL /quem-somos) -->
-        <a class="menu__link" href="quem-somos/index.html"><span class="menu__nome">Quem Somos</span></a>
+        <a class="menu__link" href="#quem-somos"><span class="menu__nome">Quem Somos</span></a>
         <a class="menu__link" href="#contato"><span class="menu__nome">Contato</span></a>
         <!-- Troca para a página de TI corporativo (fica à direita: seta →) -->
         <a class="menu__link menu__link--trocar menu__link--trocar-dir" href="#corporativo"><span class="menu__nome">TI Corporativo</span><span class="menu__num" aria-hidden="true">→</span></a>
@@ -549,6 +550,99 @@
   </section>
 
 
+
+  <!-- ==================== 1. QUEM SOMOS ====================
+       Layout da página 2 da "Apresentação HSS" (PDF), nas cores do site.
+       Estilos: seção 24 do styles.css.
+       Foto: recortada do próprio PDF; o recorte em seta é feito no CSS. -->
+  <section id="quem-somos" class="qs-intro" aria-labelledby="qs-titulo">
+    <div class="container qs-intro__grade">
+      <div class="qs-intro__texto qs-anima">
+        <h2 class="qs-titulo" id="qs-titulo">
+          <span class="qs-titulo__fino">Quem</span>
+          <span class="qs-titulo__forte">Somos</span>
+        </h2>
+        <p class="qs-intro__paragrafo">Somos uma empresa de tecnologia situada em Santos/SP, especializada em automação residencial e empresarial, sonorização premium, cabeamento estruturado, CFTV e tecnologia.</p>
+        <p class="qs-intro__paragrafo">Executamos projetos tecnológicos com eficiência e competitividade.</p>
+      </div>
+
+      <figure class="qs-intro__imagem qs-anima">
+        <img loading="lazy" decoding="async" src="img/quem-somos-predios.jpg" width="535" height="600" alt="Prédios ao pôr do sol com linhas de luz conectando os pontos entre eles">
+      </figure>
+    </div>
+  </section>
+
+
+  <!-- ==================== 2. NÚMEROS ====================
+       O número final já está no HTML (funciona sem JavaScript).
+       O script "QUEM SOMOS" (fim do arquivo) zera e conta até ele quando a faixa aparece.
+       Leitores de tela leem só o texto do .qs-sr (sem a contagem). -->
+  <section class="qs-numeros" aria-label="A HSS em números">
+    <div class="container qs-numeros__grade">
+
+      <div class="qs-numero">
+        <svg class="qs-numero__icone" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path><path d="M9 15.5l2 2 4-4"></path></svg>
+        <span class="qs-numero__linha" aria-hidden="true"></span>
+        <div class="qs-numero__texto">
+          <p class="qs-numero__valor" aria-hidden="true"><span class="qs-numero__mais">+ de</span> <span class="qs-contador" data-alvo="900">900</span></p>
+          <p class="qs-numero__rotulo" aria-hidden="true">Projetos entregues</p>
+          <p class="qs-sr">Mais de 900 projetos entregues</p>
+        </div>
+      </div>
+
+      <span class="qs-numeros__divisor" aria-hidden="true"></span>
+
+      <div class="qs-numero">
+        <svg class="qs-numero__icone" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.5" r="2.8"></circle><circle cx="5.5" cy="9.5" r="2.3"></circle><circle cx="18.5" cy="9.5" r="2.3"></circle><path d="M7 19.5a5 5 0 0 1 10 0z"></path><path d="M1.5 19.5a4 4 0 0 1 5.6-3.6M22.5 19.5a4 4 0 0 0-5.6-3.6"></path></svg>
+        <div class="qs-numero__texto">
+          <p class="qs-numero__valor" aria-hidden="true"><span class="qs-numero__mais">+ de</span> <span class="qs-contador" data-alvo="400">400</span></p>
+          <p class="qs-numero__rotulo" aria-hidden="true">Clientes satisfeitos</p>
+          <p class="qs-sr">Mais de 400 clientes satisfeitos</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ==================== 3. NOSSOS DIFERENCIAIS ==================== -->
+  <section class="qs-diferenciais" aria-labelledby="qs-diferenciais-titulo">
+    <!-- Linhas de circuito no canto (decorativas, como no PDF) -->
+    <svg class="qs-circuito" viewBox="0 0 340 90" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+        <path d="M190 6h150M130 26h80l20-20M100 46h130l40-40M60 66h70l20 20h190M150 46h190"/>
+      </g>
+      <g fill="currentColor"><circle cx="190" cy="6" r="3.5"/><circle cx="130" cy="26" r="3.5"/><circle cx="100" cy="46" r="3.5"/><circle cx="60" cy="66" r="3.5"/><circle cx="330" cy="46" r="3.5"/></g>
+    </svg>
+
+    <div class="container qs-diferenciais__conteudo">
+      <h2 class="qs-titulo qs-titulo--secao" id="qs-diferenciais-titulo">
+        <span class="qs-titulo__fino">Nossos</span>
+        <span class="qs-titulo__forte">Diferenciais</span>
+      </h2>
+
+      <ul class="qs-diferenciais__grade">
+        <li class="qs-diferencial qs-anima">
+          <span class="qs-hexagono" aria-hidden="true"><svg class="qs-hexagono__forma" viewBox="0 0 80 92"><polygon points="40,3 77,24.5 77,67.5 40,89 3,67.5 3,24.5"/></svg><svg class="qs-hexagono__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></span>
+          <p class="qs-diferencial__texto"><strong>Profissionais especializados,</strong> com ampla experiência na execução de projetos.</p>
+        </li>
+        <li class="qs-diferencial qs-anima">
+          <span class="qs-hexagono" aria-hidden="true"><svg class="qs-hexagono__forma" viewBox="0 0 80 92"><polygon points="40,3 77,24.5 77,67.5 40,89 3,67.5 3,24.5"/></svg><svg class="qs-hexagono__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.8A8 8 0 1 1 21 12z"></path><path d="M9 10.5h6M9 13.5h4"></path></svg></span>
+          <p class="qs-diferencial__texto"><strong>Nossa comunicação é assertiva,</strong> resolutiva e transparente. Estamos aqui para criar soluções.</p>
+        </li>
+        <li class="qs-diferencial qs-anima">
+          <span class="qs-hexagono" aria-hidden="true"><svg class="qs-hexagono__forma" viewBox="0 0 80 92"><polygon points="40,3 77,24.5 77,67.5 40,89 3,67.5 3,24.5"/></svg><svg class="qs-hexagono__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.5 2"></path></svg></span>
+          <p class="qs-diferencial__texto"><strong>Prazo para nós é regra.</strong> Entregamos nossos projetos na data estipulada.</p>
+        </li>
+        <li class="qs-diferencial qs-anima">
+          <span class="qs-hexagono" aria-hidden="true"><svg class="qs-hexagono__forma" viewBox="0 0 80 92"><polygon points="40,3 77,24.5 77,67.5 40,89 3,67.5 3,24.5"/></svg><svg class="qs-hexagono__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg></span>
+          <p class="qs-diferencial__texto"><strong>Executamos o projeto com qualidade,</strong> buscando sempre superar expectativas.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+
   <!-- ==================== CONTATO (dados + formulário) ==================== -->
   <!-- ATENÇÃO: o formulário ainda não envia os dados para lugar nenhum -->
   <section id="contato" class="secao">
@@ -713,7 +807,7 @@
         <a class="menu__link" href="#corp-racks"><span class="menu__nome">Nossos racks</span></a>
         <a class="menu__link" href="#corp-contrato"><span class="menu__nome">Contrato de TI</span></a>
         <a class="menu__link" href="#corp-etapas"><span class="menu__nome">Como trabalhamos</span></a>
-        <a class="menu__link" href="quem-somos/index.html"><span class="menu__nome">Quem Somos</span></a>
+        <a class="menu__link" href="#quem-somos"><span class="menu__nome">Quem Somos</span></a>
         <a class="menu__link" href="#corp-contato"><span class="menu__nome">Contato</span></a>
         <a class="menu__whatsapp" href="http://suporte.hardsystemsantos.com.br/glpi/" target="_blank" rel="noopener">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"></path><rect x="3" y="14" width="4" height="6" rx="1.5"></rect><rect x="17" y="14" width="4" height="6" rx="1.5"></rect></svg>
@@ -1505,6 +1599,62 @@
   atualizarRolagem();
   reposicionarTodos();
 
+})();
+</script>
+
+<!-- ######################################################################
+     SCRIPT — QUEM SOMOS (números e entrada suave dos blocos)
+     ###################################################################### -->
+<script>
+(function () {
+  'use strict';
+  /* ---------- 1. Contagem dos números ----------
+     Conta de zero até o valor, uma única vez, quando a faixa aparece.
+     Sem animação (movimento reduzido ou navegador antigo): os números
+     ficam como estão no HTML. */
+  var semAnimacao = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var faixa = document.querySelector('.qs-numeros');
+  var contadores = Array.prototype.slice.call(document.querySelectorAll('.qs-contador'));
+  var DURACAO_CONTAGEM = 1800;   // ms
+
+  function contar(el) {
+    var alvo = parseInt(el.getAttribute('data-alvo'), 10) || 0;
+    var inicio = null;
+    function passo(agora) {
+      if (inicio === null) inicio = agora;
+      var t = Math.min((agora - inicio) / DURACAO_CONTAGEM, 1);
+      el.textContent = Math.round(alvo * (1 - Math.pow(1 - t, 3)));   // desacelera no fim
+      if (t < 1) requestAnimationFrame(passo);
+    }
+    requestAnimationFrame(passo);
+  }
+
+  if (faixa && contadores.length && !semAnimacao && 'IntersectionObserver' in window) {
+    contadores.forEach(function (el) { el.textContent = '0'; });
+    var observadorNumeros = new IntersectionObserver(function (entradas) {
+      if (!entradas.some(function (e) { return e.isIntersecting; })) return;
+      contadores.forEach(contar);
+      observadorNumeros.disconnect();   // só uma vez
+    }, { threshold: .4 });
+    observadorNumeros.observe(faixa);
+  }
+
+  /* ---------- 2. Entrada suave dos blocos ---------- */
+  var blocos = Array.prototype.slice.call(document.querySelectorAll('.qs-anima'));
+  if (blocos.length && !semAnimacao && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('qs-js');
+    var observadorBlocos = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (entrada) {
+        if (!entrada.isIntersecting) return;
+        entrada.target.classList.add('qs-anima--visivel');
+        observadorBlocos.unobserve(entrada.target);
+      });
+    }, { threshold: .15 });
+    blocos.forEach(function (bloco, i) {
+      if (bloco.classList.contains('qs-diferencial')) bloco.style.transitionDelay = ((i % 2) * 120) + 'ms';
+      observadorBlocos.observe(bloco);
+    });
+  }
 })();
 </script>
 
