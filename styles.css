@@ -657,7 +657,7 @@ section { scroll-margin-top: 100px; }
   box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
 }
 /* Perfil: botão com ícone de pessoa que abre "Solicitar orçamento" e
-   "Área restrita" (script "PERFIL" no fim do index.html) */
+   "Já sou cliente" / "Abrir chamado" (script "PERFIL" no fim do index.html) */
 .perfil { position: relative; }
 .perfil__botao {
   display: flex;
