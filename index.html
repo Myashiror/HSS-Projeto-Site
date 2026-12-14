@@ -33,8 +33,8 @@
     2. #pagina-corporativa  → soluções de TI para empresas
   A troca entre elas é feita pelo script no fim do arquivo
   e pelas regras da seção 21 do styles.css.
-  A seção #quem-somos fica na página residencial (estilos: seção 24 do styles.css);
-  o link \"Quem Somos\" do menu de TI troca para ela.
+  A seção #quem-somos existe uma vez só (estilos: seção 24 do styles.css);
+  o script da troca a move para a página que estiver aberta.
 
   Imagens: pasta img/
 -->
@@ -75,7 +75,7 @@
         <!-- Troca para a página de TI corporativo (fica à direita: seta →) -->
         <a class="menu__link menu__link--trocar menu__link--trocar-dir" href="#corporativo"><span class="menu__nome">TI Corporativo</span><span class="menu__num" aria-hidden="true">→</span></a>
         <!-- Só aparece no painel do celular, fixo no fim -->
-        <a class="menu__whatsapp" href="https://wa.me/551333947707">
+        <a class="menu__whatsapp" href="https://wa.me/551333947707" target="_blank" rel="noopener">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"></path><path d="M9.2 9.3c.3 2.3 2.2 4.3 4.6 4.8l1.1-1.1 1.8.8-.4 1.6c-3.6.4-7.6-3.4-7.3-7.2l1.6-.4.8 1.8z"></path></svg>
           WhatsApp (13) 3394-7707 <span class="seta" aria-hidden="true">↗</span>
         </a>
@@ -90,10 +90,10 @@
              (classe cabecalho--rolado) saem do cabeçalho e viram botões
              flutuantes no canto inferior direito (seção 20 do styles.css). -->
         <div class="cabecalho__redes">
-          <a class="rede-botao rede-botao--instagram" href="https://www.instagram.com/hssoficial" aria-label="Instagram da HSS (@hssoficial)" title="Instagram @hssoficial">
+          <a class="rede-botao rede-botao--instagram" href="https://www.instagram.com/hssoficial" target="_blank" rel="noopener" aria-label="Instagram da HSS (@hssoficial)" title="Instagram @hssoficial">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"></circle></svg>
           </a>
-          <a class="rede-botao rede-botao--whatsapp" href="https://wa.me/551333947707" aria-label="Falar com a HSS pelo WhatsApp (13) 3394-7707" title="WhatsApp (13) 3394-7707">
+          <a class="rede-botao rede-botao--whatsapp" href="https://wa.me/551333947707" target="_blank" rel="noopener" aria-label="Falar com a HSS pelo WhatsApp (13) 3394-7707" title="WhatsApp (13) 3394-7707">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"></path></svg>
           </a>
         </div>
@@ -480,7 +480,7 @@
           <li class="lista-check__item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E4A773" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>Visitas técnicas nas etapas de infraestrutura</li>
           <li class="lista-check__item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E4A773" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>Um único fornecedor para rede, automação e segurança</li>
         </ul>
-        <a class="btn btn-pri arquitetos__botao" href="https://wa.me/551333947707">Quero ser parceiro HSS</a>
+        <a class="btn btn-pri arquitetos__botao" href="https://wa.me/551333947707" target="_blank" rel="noopener">Quero ser parceiro HSS</a>
       </div>
 
       <img loading="lazy" decoding="async" class="foto-destaque arquitetos__foto" src="img/arquitetos-celular-piscina.jpg" alt="Controle da automação pelo celular, à beira da piscina">
@@ -556,7 +556,7 @@
        Conteúdo da página 2 da "Apresentação HSS" (PDF), nas cores do site.
        Um único <section id="quem-somos"> com três partes, para o menu
        marcar "Quem Somos" em toda a seção. Estilos: seção 24 do styles.css.
-         1. Texto | foto (recortada do PDF; recorte em seta no CSS)
+         1. Título e texto num painel de vidro sobre a imagem de fundo
          2. Faixa de números
          3. Nossos diferenciais -->
   <section id="quem-somos" class="quem-somos" aria-labelledby="qs-titulo">
@@ -661,12 +661,14 @@
         </div>
       </div>
 
-      <form class="formulario">
+      <!-- Ao enviar, abre o WhatsApp da HSS com os dados já escritos
+           (script "FORMULÁRIOS" no fim do arquivo) -->
+      <form class="formulario" data-assunto="automação">
         <label class="formulario__campo">Nome
-          <input class="formulario__entrada" type="text" name="nome">
+          <input class="formulario__entrada" type="text" name="nome" autocomplete="name" required>
         </label>
         <label class="formulario__campo">WhatsApp
-          <input class="formulario__entrada" type="tel" name="whatsapp">
+          <input class="formulario__entrada" type="tel" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="(13) 99999-9999" required>
         </label>
         <label class="formulario__campo">O que você precisa?
           <select class="formulario__entrada" name="interesse">
@@ -822,10 +824,10 @@
         <!-- Redes: mesmo comportamento da página residencial (viram
              flutuantes ao rolar; seção 20 do styles.css) -->
         <div class="cabecalho__redes">
-          <a class="rede-botao rede-botao--instagram" href="https://www.instagram.com/hssoficial" aria-label="Instagram da HSS (@hssoficial)" title="Instagram @hssoficial">
+          <a class="rede-botao rede-botao--instagram" href="https://www.instagram.com/hssoficial" target="_blank" rel="noopener" aria-label="Instagram da HSS (@hssoficial)" title="Instagram @hssoficial">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"></circle></svg>
           </a>
-          <a class="rede-botao rede-botao--whatsapp" href="https://wa.me/551333947707" aria-label="Falar com a HSS pelo WhatsApp (13) 3394-7707" title="WhatsApp (13) 3394-7707">
+          <a class="rede-botao rede-botao--whatsapp" href="https://wa.me/551333947707" target="_blank" rel="noopener" aria-label="Falar com a HSS pelo WhatsApp (13) 3394-7707" title="WhatsApp (13) 3394-7707">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"></path></svg>
           </a>
         </div>
@@ -870,7 +872,7 @@
         <p class="hero__descricao">Suporte de TI, cabeamento, Wi-Fi, servidores e segurança com um só parceiro. Da consultoria à manutenção, para escritórios, lojas, clínicas, condomínios e hotéis.</p>
 
         <div class="grupo-botoes">
-          <a class="btn btn-pri" href="https://wa.me/551333947707">Falar com um especialista</a>
+          <a class="btn btn-pri" href="https://wa.me/551333947707" target="_blank" rel="noopener">Falar com um especialista</a>
           <a class="btn btn-sec" href="#corp-solucoes">Ver soluções</a>
         </div>
 
@@ -1002,7 +1004,7 @@
         </ul>
 
         <div class="grupo-botoes contrato__botoes">
-          <a class="btn btn-pri" href="https://wa.me/551333947707">Quero um contrato de TI</a>
+          <a class="btn btn-pri" href="https://wa.me/551333947707" target="_blank" rel="noopener">Quero um contrato de TI</a>
           <a class="btn btn-sec" href="http://suporte.hardsystemsantos.com.br/glpi/" target="_blank" rel="noopener">Já sou cliente: abrir chamado</a>
         </div>
       </div>
@@ -1083,15 +1085,17 @@
         </div>
       </div>
 
-      <form class="formulario">
+      <!-- Ao enviar, abre o WhatsApp da HSS com os dados já escritos
+           (script "FORMULÁRIOS" no fim do arquivo) -->
+      <form class="formulario" data-assunto="TI corporativo">
         <label class="formulario__campo">Nome
-          <input class="formulario__entrada" type="text" name="nome">
+          <input class="formulario__entrada" type="text" name="nome" autocomplete="name" required>
         </label>
         <label class="formulario__campo">Empresa
-          <input class="formulario__entrada" type="text" name="empresa">
+          <input class="formulario__entrada" type="text" name="empresa" autocomplete="organization">
         </label>
         <label class="formulario__campo">WhatsApp
-          <input class="formulario__entrada" type="tel" name="whatsapp">
+          <input class="formulario__entrada" type="tel" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="(13) 99999-9999" required>
         </label>
         <label class="formulario__campo">O que você precisa?
           <select class="formulario__entrada" name="interesse">
@@ -1224,6 +1228,36 @@
 
 
 <!-- ######################################################################
+     SCRIPT — FORMULÁRIOS DE CONTATO
+     O site não tem servidor para receber os dados: ao enviar, o formulário
+     monta uma mensagem com o que foi preenchido e abre o WhatsApp da HSS
+     (nova aba; no celular, o app). Nome e WhatsApp são obrigatórios.
+     ###################################################################### -->
+<script>
+(function () {
+  var NUMERO = '551333947707';
+  document.querySelectorAll('.formulario').forEach(function (form) {
+    form.addEventListener('submit', function (evento) {
+      evento.preventDefault();
+      function valor(nome) {
+        var campo = form.elements[nome];
+        return campo ? campo.value.trim() : '';
+      }
+      var linhas = ['Olá! Vim pelo site da HSS (' + (form.getAttribute('data-assunto') || 'contato') + ').'];
+      linhas.push('Nome: ' + valor('nome'));
+      if (valor('empresa')) linhas.push('Empresa: ' + valor('empresa'));
+      linhas.push('WhatsApp: ' + valor('whatsapp'));
+      linhas.push('Preciso de: ' + valor('interesse'));
+      var endereco = 'https://wa.me/' + NUMERO + '?text=' + encodeURIComponent(linhas.join('\n'));
+      var aba = window.open(endereco, '_blank');
+      if (aba) { aba.opener = null; } else { window.location.href = endereco; }   // bloqueador de pop-up: abre na mesma aba
+    });
+  });
+})();
+</script>
+
+
+<!-- ######################################################################
      SCRIPT — PERFIL (botão com ícone de pessoa no cabeçalho)
      ######################################################################
      - Clicar no botão abre/fecha o menu (Solicitar orçamento / Já sou cliente ou Abrir chamado).
@@ -1329,8 +1363,15 @@
   function atualizarTitulo(corporativa) {
     document.title = (corporativa ? 'TI Corporativo' : 'Automação Inteligente') + ' | HSS Tecnologia Integrada';
   }
-  atualizarTitulo(corporativaVisivel());   // abriu direto em #corporativo ou #corp-...
-  posicionarQuemSomos(corporativaVisivel());
+  /* Abriu direto em #corporativo ou #corp-... (link compartilhado):
+     o :target do CSS ainda não vale enquanto este script roda, então
+     o endereço é lido aqui e a página corporativa é ligada pela classe. */
+  if (ehDestinoCorporativo(location.hash) || corporativaVisivel()) {
+    mostrarPagina(true);
+  } else {
+    atualizarTitulo(false);
+    posicionarQuemSomos(false);
+  }
 
   /* Troca de página de fato + rolagem + endereço */
   function irPara(destino, vaiParaCorporativa) {
@@ -1602,7 +1643,7 @@
 
   /* ---------- 5. "Brilho" no título da seção de destino ---------- */
   function destacarSecao(destino) {
-    // Só âncoras desta página (o link "Quem Somos" leva para outra página)
+    // Só âncoras de seções (o topo das páginas não tem título para destacar)
     if (!destino || destino.charAt(0) !== '#' || destino === '#inicio' || destino === '#corporativo') return;
     var secao = document.querySelector(destino);
     if (!secao) return;
